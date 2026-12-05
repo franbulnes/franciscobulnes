@@ -145,6 +145,10 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .dialog-toc a:is(:hover, [aria-current="location"]) { color: var(--body-color); }
 .dialog-anchor { scroll-margin-top: 40px; outline: none; }
 .dialog-article { max-width: 560px; margin: 0 auto; }
+.project-cover, .project-figure .progressive-image { border-radius: 12px; }
+.project-figure { margin-top: 22px; }
+.project-figure figcaption { color: #777; font-size: 12px; margin-top: 8px; }
+.dialog-language-switch { top: 17px; right: 56px; left: auto; z-index: 4; border-color: var(--line); background: var(--body-bg); box-shadow: none; }
 .dialog-doodles { position: absolute; inset: 0; pointer-events: none; }
 .dialog-doodle { position: absolute; width: 92px; height: auto; }
 .doodle-ink { color: var(--body-color); }

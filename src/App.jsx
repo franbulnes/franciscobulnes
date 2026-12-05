@@ -17,6 +17,16 @@ const CLOCK_FLIP_INTERVAL = 75;
 const avatar = Object.values(import.meta.glob('./assets/photos/avatar.webp', { eager: true, query: '?progressive', import: 'default' }))[0];
 const homeBanner = Object.values(import.meta.glob('./assets/photos/home-banner.webp', { eager: true, query: '?progressive', import: 'default' }))[0];
 
+function LanguageSwitch({ language, onChange, label, className = '' }) {
+  return (
+    <nav className={`language-switch ${className}`} aria-label={label}>
+      <button type="button" lang="es" aria-pressed={language === 'es'} onClick={() => onChange('es')}>ES</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => onChange('en')}>EN</button>
+    </nav>
+  );
+}
+
 function SocialLinks() {
   return (
     <nav className="social-links" aria-label="Social media">
@@ -56,24 +66,42 @@ function WeatherCloud() {
   return <span className="footer-weather" aria-hidden="true">☁︎</span>;
 }
 
-function EntryDialog({ entry, open, copy }) {
+function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
   const { scrollRef, sections, activeSection, navigate } = useProjectIndex(entry, open, copy);
   return (
     <DialogContent lang={entry.language}>
       <DialogClose asChild><button className="dialog-close" aria-label={copy.closeDialog}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10 M15 5 5 15" /></svg></button></DialogClose>
+      {!entry.language && <LanguageSwitch language={language} onChange={onLanguageChange} label={copy.languageLabel} className="dialog-language-switch" />}
       <div className="dialog-scroll" ref={scrollRef}>
         <div className="dialog-inner">
           <ProjectIndex entry={entry} sections={sections} activeSection={activeSection} navigate={navigate} copy={copy} />
           <article className="dialog-article">
-            <header id={sections[0].id} tabIndex={-1} className="dialog-anchor"><p className="eyebrow">{entry.category} · {entry.year}</p>
-            <DialogTitle asChild><h2>{entry.title}</h2></DialogTitle></header>
+            <header id={sections[0].id} tabIndex={-1} className="dialog-anchor">
+              <p className="eyebrow">{entry.category} · {entry.year}</p>
+              <DialogTitle asChild><h2>{entry.title}</h2></DialogTitle>
+              {entry.cover && <ProgressiveImage {...entry.cover} className="project-cover" loading="eager" fallback={copy.projectImageUnavailable} />}
+            </header>
             <div className="dialog-doodles" aria-hidden="true">
               {entry.doodles?.map((doodle, index) => <Sketch key={doodle.kind} kind={doodle.kind} className={`dialog-doodle doodle-slot-${index + 1} doodle-${doodle.tone}`} />)}
             </div>
             <DialogDescription asChild><p className="dialog-lead">{entry.body}</p></DialogDescription>
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
-            <section className="dialog-section dialog-anchor" id={sections[1].id} tabIndex={-1}><h3>{copy.projectStartingPoint}</h3><p>{entry.details}</p></section>
-            {entry.sections?.map((section, index) => <section className="dialog-section dialog-anchor" id={sections[index + 2].id} tabIndex={-1} key={section.title}><h3>{section.title}</h3>{section.paragraphs.map(text => <p key={text}>{text}</p>)}</section>)}
+            <section className="dialog-section dialog-anchor" id={sections[1].id} tabIndex={-1}>
+              <h3>{copy.projectStartingPoint}</h3>
+              {[entry.details].flat().map(text => <p key={text}>{text}</p>)}
+            </section>
+            {entry.sections?.map((section, index) => (
+              <section className="dialog-section dialog-anchor" id={sections[index + 2].id} tabIndex={-1} key={sections[index + 2].id}>
+                <h3>{section.title}</h3>
+                {section.paragraphs.map(text => <p key={text}>{text}</p>)}
+                {section.image && (
+                  <figure className="project-figure">
+                    <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
+                    <figcaption>{section.image.caption}</figcaption>
+                  </figure>
+                )}
+              </section>
+            ))}
           </article>
         </div>
       </div>
@@ -106,11 +134,7 @@ function App() {
         <div className="site-topbar" aria-hidden="true" />
         <div className="home-cover">
           {homeBanner && <ProgressiveImage image={homeBanner} alt="" className="home-cover-image" loading="eager" fetchPriority="high" />}
-          <nav className="language-switch" aria-label={copy.languageLabel}>
-            <button type="button" lang="es" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>ES</button>
-            <span aria-hidden="true">/</span>
-            <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
-          </nav>
+          <LanguageSwitch label={copy.languageLabel} language={language} onChange={setLanguage} />
           <SocialLinks />
         </div>
         <div className="home-copy">
@@ -144,7 +168,7 @@ function App() {
               <DialogTrigger asChild><a className="project-row" href={`#${p.id}`} lang={p.language}>
                 <time className="project-number" dateTime={p.year}>{p.year}</time><div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>
-              <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} />
+              <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={setLanguage} />
             </Dialog>)}</div>}
           </section>
           </main>
