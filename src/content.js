@@ -14,6 +14,7 @@ const justoProject = {
 const justoEn = {
   ...justoProject,
   category: 'Brand, Web & Product Design',
+  skills: ['New features development', 'UX/UI', 'Front-end', 'Design Strategy', 'Business Decisions'],
   cover: { image: justoCover, alt: 'Blue-toned painting of a Justo delivery rider on a motorcycle' },
   website: { label: 'Visit Justo', href: 'https://www.getjusto.com/' },
   body: 'In 2025, I refreshed Justo’s visual identity across its website and marketing and worked on product experiences for restaurants. The new direction gave Justo a more minimal, elegant look and made it easier to understand how AI could support everyday restaurant operations.',
@@ -50,6 +51,7 @@ const justoEn = {
 const justoEs = {
   ...justoProject,
   category: 'Diseño de marca, web y producto',
+  skills: ['Desarrollo de nuevas funcionalidades', 'UX/UI', 'Front-end', 'Estrategia de diseño', 'Decisiones de negocio'],
   cover: { image: justoCover, alt: 'Pintura en tonos azules de un repartidor de Justo en moto' },
   website: { label: 'Visitar Justo', href: 'https://www.getjusto.com/' },
   body: 'En 2025 renové la identidad visual de Justo en su sitio web y sus materiales de marketing, y trabajé en experiencias de producto para restaurantes. La nueva dirección buscaba una marca más minimalista y elegante, capaz de explicar cómo la IA podía ayudar en la operación diaria de un restaurante.',
@@ -87,7 +89,8 @@ const justoEs = {
 export const content = {
   es: {
     languageLabel: 'Idioma',
-    cvLabel: 'Descargar CV (PDF)',
+    cvLabel: 'Ver CV (PDF, se abre en otra pestaña)',
+    projectSkills: 'Habilidades',
     avatarAlt: 'Avatar de',
     name: 'fran bulnes',
     location: 'Santiago, Chile',
@@ -147,7 +150,8 @@ export const content = {
   },
   en: {
     languageLabel: 'Language',
-    cvLabel: 'Download CV (PDF)',
+    cvLabel: 'View CV (PDF, opens in a new tab)',
+    projectSkills: 'Skills',
     avatarAlt: 'Avatar of',
     name: 'fran bulnes',
     location: 'Santiago, Chile',

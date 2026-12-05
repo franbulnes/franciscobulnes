@@ -28,6 +28,16 @@ function LanguageSwitch({ language, onChange, label, className = '' }) {
   );
 }
 
+function openEmbeddedCv(event) {
+  const link = event.currentTarget;
+  if (link.protocol !== 'data:') return;
+
+  // Browsers block opening data URLs in a new tab. Use the same embedded PDF as a blob.
+  const base64 = link.href.slice(link.href.indexOf(',') + 1);
+  const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+  link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+}
+
 function SocialLinks() {
   return (
     <nav className="social-links" aria-label="Social media">
@@ -86,6 +96,14 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
               {entry.doodles?.map((doodle, index) => <Sketch key={doodle.kind} kind={doodle.kind} className={`dialog-doodle doodle-slot-${index + 1} doodle-${doodle.tone}`} />)}
             </div>
             <DialogDescription asChild><p className="dialog-lead">{entry.body}</p></DialogDescription>
+            {entry.skills?.length > 0 && (
+              <div className="project-skills">
+                <h3 id={`${entry.id}-skills`}>{copy.projectSkills}</h3>
+                <ul aria-labelledby={`${entry.id}-skills`}>
+                  {entry.skills.map(skill => <li key={skill}>{skill}</li>)}
+                </ul>
+              </div>
+            )}
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
             <section className="dialog-section dialog-anchor" id={sections[1].id} tabIndex={-1}>
               <h3>{copy.projectStartingPoint}</h3>
@@ -155,7 +173,9 @@ function App() {
             <a
               className="cv-link"
               href={cvUrl}
-              download="Francisco-Bulnes-CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={openEmbeddedCv}
               aria-label={copy.cvLabel}
             >CV</a>
           </div>
