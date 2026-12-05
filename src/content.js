@@ -18,32 +18,41 @@ const justoEn = {
   cover: { image: justoCover, alt: 'Blue-toned painting of a Justo delivery rider on a motorcycle' },
   website: { label: 'Visit Justo', href: 'https://www.getjusto.com/' },
   body: 'In 2025, I refreshed Justo’s visual identity across its website and marketing and worked on product experiences for restaurants. The new direction gave Justo a more minimal, elegant look and made it easier to understand how AI could support everyday restaurant operations.',
-  details: [
-    'The challenge was to replace the previous visual direction across the website and marketing. I simplified layouts and gave the typography and imagery more room so the benefits of each product were easier to spot. The site needed to show what Justo’s tools could do for a restaurant, from managing stock to handling orders.',
-    'I used AI-generated imagery with a contemporary painting aesthetic to give the website a distinctive look. Scenes inspired by the world of restaurants brought texture and warmth to a visual identity built around simpler layouts.',
-  ],
   sections: [
     {
+      anchor: 'seccion-5',
+      title: 'Building the website',
+      paragraphs: ['This was one of my first projects using vibe coding. I built the website with Cursor, v0, and React components. Working in code let me try design ideas on the page itself and see how the typography, imagery, and spacing worked together across layouts.'],
+      video: { ...justoWebsiteVideo, caption: 'Screen recording of the redesigned Justo website' },
+    },
+    {
+      anchor: 'punto-de-partida',
+      title: 'The starting point',
+      paragraphs: [
+        'The challenge was to replace the previous visual direction across the website and marketing. I simplified layouts and gave the typography and imagery more room so the benefits of each product were easier to spot. The site needed to show what Justo’s tools could do for a restaurant, from managing stock to handling orders.',
+        'I used AI-generated imagery with a contemporary painting aesthetic to give the website a distinctive look. Scenes inspired by the world of restaurants brought texture and warmth to a visual identity built around simpler layouts.',
+      ],
+    },
+    {
+      anchor: 'seccion-1',
       title: 'AI-powered inventory',
       paragraphs: ['I worked on the design of Justo’s AI-powered inventory tool. Inventory made the broader promise of AI concrete. It gave the work a real question to address from the perspective of a restaurant team: how can AI help me keep track of stock during a busy day?'],
     },
     {
+      anchor: 'seccion-2',
       title: 'Plan upgrades',
       paragraphs: ['I worked on the flow that lets customers upgrade their Justo subscription. I focused on explaining what changes when a restaurant moves to a different plan, so owners can judge whether the added tools fit the way their business operates before deciding.'],
     },
     {
+      anchor: 'seccion-3',
       title: 'Restaurant self-service kiosk',
       paragraphs: ['I worked on the interface for a self-service kiosk that lets guests place orders inside the restaurant. Designing for a shared screen meant thinking about someone using it for the first time, often while others were waiting. I focused on making it easy to browse the menu, review a selection, and see what to do next.'],
     },
     {
+      anchor: 'seccion-4',
       title: 'Social media and marketing',
       paragraphs: ['I carried the new visual direction into Justo’s social feed. I simplified the grid and used AI-generated assets alongside restaurant photography, product screens, and customer stories. A clearer hierarchy helped give each post one main idea while keeping the feed recognizable as Justo.'],
       image: { image: justoSocialGrid, alt: 'Grid of 24 Justo posts showing product features, restaurant photography, and customer stories', caption: 'Justo’s refreshed social media grid' },
-    },
-    {
-      title: 'Building the website',
-      paragraphs: ['This was one of my first projects using vibe coding. I built the website with Cursor, v0, and React components. Working in code let me try design ideas on the page itself and see how the typography, imagery, and spacing worked together across layouts.'],
-      video: { ...justoWebsiteVideo, caption: 'Screen recording of the redesigned Justo website' },
     },
   ],
 };
@@ -55,32 +64,41 @@ const justoEs = {
   cover: { image: justoCover, alt: 'Pintura en tonos azules de un repartidor de Justo en moto' },
   website: { label: 'Visitar Justo', href: 'https://www.getjusto.com/' },
   body: 'En 2025 renové la identidad visual de Justo en su sitio web y sus materiales de marketing, y trabajé en experiencias de producto para restaurantes. La nueva dirección buscaba una marca más minimalista y elegante, capaz de explicar cómo la IA podía ayudar en la operación diaria de un restaurante.',
-  details: [
-    'El desafío era reemplazar la línea gráfica anterior tanto en la web como en marketing. Simplifiqué las composiciones y les di más espacio a la tipografía y a las imágenes para que se entendiera mejor el aporte de cada herramienta. El sitio tenía que mostrar qué podía hacer Justo por un restaurante, desde gestionar el stock hasta recibir pedidos.',
-    'Para la web usé imágenes generadas con IA e inspiradas en la pintura contemporánea. Las escenas del mundo de los restaurantes aportaban textura y calidez a una identidad construida sobre composiciones más simples.',
-  ],
   sections: [
     {
+      anchor: 'seccion-5',
+      title: 'Cómo construí la web',
+      paragraphs: ['Este fue uno de mis primeros proyectos con vibe coding. Construí el sitio con Cursor, v0 y componentes React. Trabajar directamente en código me permitió probar decisiones de diseño en la propia página y ver cómo convivían la tipografía, las imágenes y el espaciado en distintas composiciones.'],
+      video: { ...justoWebsiteVideo, caption: 'Grabación de pantalla del nuevo sitio de Justo' },
+    },
+    {
+      anchor: 'punto-de-partida',
+      title: 'El punto de partida',
+      paragraphs: [
+        'El desafío era reemplazar la línea gráfica anterior tanto en la web como en marketing. Simplifiqué las composiciones y les di más espacio a la tipografía y a las imágenes para que se entendiera mejor el aporte de cada herramienta. El sitio tenía que mostrar qué podía hacer Justo por un restaurante, desde gestionar el stock hasta recibir pedidos.',
+        'Para la web usé imágenes generadas con IA e inspiradas en la pintura contemporánea. Las escenas del mundo de los restaurantes aportaban textura y calidez a una identidad construida sobre composiciones más simples.',
+      ],
+    },
+    {
+      anchor: 'seccion-1',
       title: 'Inventario con IA',
       paragraphs: ['Trabajé en el diseño de la herramienta de inventario con IA de Justo. El inventario aterrizaba la promesa de la IA en una tarea concreta. La pregunta, desde el punto de vista del equipo de un restaurante, era cómo la IA podía ayudar a llevar el control del stock en medio de una jornada agitada.'],
     },
     {
+      anchor: 'seccion-2',
       title: 'Actualización de planes',
       paragraphs: ['Trabajé en el flujo que permite a los clientes actualizar su suscripción a Justo. Me enfoqué en explicar qué cambia al pasar a otro plan, para que cada restaurante pudiera evaluar si las herramientas adicionales le servían antes de decidir.'],
     },
     {
+      anchor: 'seccion-3',
       title: 'Tótem de autoatención',
       paragraphs: ['Trabajé en la interfaz de un tótem que permite hacer pedidos dentro del restaurante. Diseñar para una pantalla compartida implicaba pensar en alguien que la usa por primera vez, muchas veces con otras personas esperando. Me enfoqué en que fuera fácil recorrer el menú, revisar la selección y entender cómo seguir.'],
     },
     {
+      anchor: 'seccion-4',
       title: 'Redes sociales y marketing',
       paragraphs: ['Llevé la nueva línea gráfica a las redes sociales de Justo. Simplifiqué la grilla y usé recursos generados con IA junto con fotografías de restaurantes, pantallas del producto e historias de clientes. Una jerarquía más clara permitió darle una idea principal a cada pieza y mantener una identidad reconocible en el conjunto.'],
       image: { image: justoSocialGrid, alt: 'Grilla de 24 publicaciones de Justo con funciones del producto, fotos de restaurantes e historias de clientes', caption: 'La nueva grilla de redes sociales de Justo' },
-    },
-    {
-      title: 'Cómo construí la web',
-      paragraphs: ['Este fue uno de mis primeros proyectos con vibe coding. Construí el sitio con Cursor, v0 y componentes React. Trabajar directamente en código me permitió probar decisiones de diseño en la propia página y ver cómo convivían la tipografía, las imágenes y el espaciado en distintas composiciones.'],
-      video: { ...justoWebsiteVideo, caption: 'Grabación de pantalla del nuevo sitio de Justo' },
     },
   ],
 };
@@ -139,7 +157,6 @@ export const content = {
     home: 'Inicio',
     projectSections: 'Secciones de',
     projectIntroduction: 'Introducción',
-    projectStartingPoint: 'El punto de partida',
     projectImageUnavailable: 'Imagen no disponible',
     projects: [justoEs],
     notes: [
@@ -200,7 +217,6 @@ export const content = {
     home: 'Home',
     projectSections: 'Sections in',
     projectIntroduction: 'Introduction',
-    projectStartingPoint: 'The starting point',
     projectImageUnavailable: 'Image unavailable',
     projects: [justoEn],
     notes: [

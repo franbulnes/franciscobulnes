@@ -105,12 +105,8 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
               </div>
             )}
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
-            <section className="dialog-section dialog-anchor" id={sections[1].id} tabIndex={-1}>
-              <h3>{copy.projectStartingPoint}</h3>
-              {[entry.details].flat().map(text => <p key={text}>{text}</p>)}
-            </section>
             {entry.sections?.map((section, index) => (
-              <section className="dialog-section dialog-anchor" id={sections[index + 2].id} tabIndex={-1} key={sections[index + 2].id}>
+              <section className="dialog-section dialog-anchor" id={sections[index + 1].id} tabIndex={-1} key={section.anchor}>
                 <h3>{section.title}</h3>
                 {section.paragraphs.map(text => <p key={text}>{text}</p>)}
                 {section.image && (
