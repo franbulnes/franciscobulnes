@@ -88,7 +88,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
           <ProjectIndex entry={entry} sections={sections} activeSection={activeSection} navigate={navigate} copy={copy} />
           <article className="dialog-article">
             <header id={sections[0].id} tabIndex={-1} className="dialog-anchor">
-              <p className="eyebrow">{entry.category} · {entry.year}</p>
+              <p className="eyebrow">{entry.category}{entry.year && ` · ${entry.year}`}</p>
               <DialogTitle asChild><h2>{entry.title}</h2></DialogTitle>
               {entry.cover && <ProgressiveImage {...entry.cover} className="project-cover" loading="eager" fallback={copy.projectImageUnavailable} />}
             </header>
@@ -206,7 +206,8 @@ function App() {
               <div className="projects-empty-label">{copy.projectsEmptyLabel}</div>
             </div> : <div className="project-list">{copy.projects.map((p) => <Dialog key={p.id} open={active?.id === p.id} onOpenChange={open => open ? setActive(p) : close()}>
               <DialogTrigger asChild><a className="project-row" href={`#${p.id}`} lang={p.language}>
-                <time className="project-number" dateTime={p.year}>{p.year}</time><div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
+                {p.year ? <time className="project-number" dateTime={p.year}>{p.year}</time> : <span className="project-number" aria-hidden="true" />}
+                <div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>
               <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={setLanguage} />
             </Dialog>)}</div>}

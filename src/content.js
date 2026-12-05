@@ -103,6 +103,107 @@ const justoEs = {
   ],
 };
 
+const cornershopProject = {
+  id: 'cornershop',
+  title: 'Cornershop by Uber',
+};
+
+const cornershopEn = {
+  ...cornershopProject,
+  category: 'Product Design · Account Verification',
+  skills: ['UX/UI', 'Design decisions', 'UI components', 'Flow design', 'Prototyping'],
+  body: 'I designed an email verification step for Cornershop’s grocery app. The goal was to make it harder for someone else to access an account while keeping sign-in familiar for customers who just wanted to get back to their order.',
+  sections: [
+    {
+      anchor: 'context',
+      title: 'The challenge',
+      paragraphs: [
+        'The team’s initial analysis estimated that about 15% of sign-ins came from someone other than the account owner. At least half of those were flagged as potentially fraudulent. About 25% of users struggled to remember the email address or password they had registered with.',
+        'We had less than two months to launch an MVP. The verification step had to fit into the existing flow and preserve its steps. The design phase took one month.',
+      ],
+    },
+    {
+      anchor: 'discovery',
+      title: 'Discovery and alignment',
+      paragraphs: [
+        'I started by meeting with the customer design lead, product owners, and product managers to define the scope. I reviewed the sign-in funnel and user behavior to see how people arrived at sign-in and where they might get stuck. The same flow could start from onboarding, a store or cart, or the account screen.',
+        'I worked in a team of four with a design assistant, a product manager, and an engineer. I used Figma and Maze during the design phase and made UX/UI decisions for the flow and its new components.',
+      ],
+    },
+    {
+      anchor: 'verification',
+      title: 'Designing email verification',
+      paragraphs: [
+        'The proposal added a screen for entering a one-time code sent by email. I designed a reusable code field and gave customers clear feedback while verification was in progress and when it succeeded. The flow also covered incorrect or expired codes, resending a code, and a temporary pause after repeated failed attempts.',
+        'The first drafts leaned on text to explain what was happening. I simplified the final proposal so the code field and messaging made the next action clear. The component could also support a future passwordless sign-in flow.',
+      ],
+    },
+    {
+      anchor: 'prototyping',
+      title: 'Prototyping and handoff',
+      paragraphs: [
+        'I started with iOS to learn how Cornershop’s existing sign-in screens behaved, reviewed the first drafts with the team, and prototyped the success and error states. I then adapted the flow for Android and prepared a web proposal that brought the same verification step into the browser.',
+        'I reviewed the proposal with design, engineering, and product to agree on the MVP and identify other work that could be affected by the new step.',
+      ],
+    },
+    {
+      anchor: 'validation',
+      title: 'Early feedback',
+      paragraphs: [
+        'In a few rounds of internal interviews, Cornershop colleagues said the extra verification step made sign-in feel more secure. The design was in peer review and the project was in late development at the time of this case study, with launch and production measurement still ahead.',
+      ],
+    },
+  ],
+};
+
+const cornershopEs = {
+  ...cornershopProject,
+  category: 'Diseño de producto · Verificación de cuentas',
+  skills: ['UX/UI', 'Decisiones de diseño', 'Componentes de interfaz', 'Diseño de flujos', 'Prototipado'],
+  body: 'Diseñé un paso de verificación por correo para la app de compras de Cornershop. Buscábamos proteger el acceso a las cuentas y mantener un inicio de sesión familiar para quienes solo querían retomar su pedido.',
+  sections: [
+    {
+      anchor: 'context',
+      title: 'El desafío',
+      paragraphs: [
+        'El análisis inicial del equipo estimaba que cerca del 15% de los inicios de sesión provenía de alguien distinto del titular de la cuenta. Al menos la mitad de esos accesos se consideraba potencialmente fraudulenta. Cerca del 25% de los usuarios tenía dificultades para recordar el correo o la contraseña con los que se había registrado.',
+        'Teníamos menos de dos meses para lanzar un MVP. La verificación debía integrarse al flujo existente y respetar sus pasos. La etapa de diseño duró un mes.',
+      ],
+    },
+    {
+      anchor: 'discovery',
+      title: 'Descubrimiento y alcance',
+      paragraphs: [
+        'Partí reuniéndome con la persona a cargo del diseño de la app para clientes, product owners y product managers para definir el alcance. Revisé el embudo de inicio de sesión y el comportamiento de los usuarios para entender desde dónde llegaban y dónde podían trabarse. Al mismo flujo se podía llegar desde la bienvenida, una tienda, el carrito o la pantalla de cuenta.',
+        'Trabajé en un equipo de cuatro personas con un asistente de diseño, un product manager y un desarrollador. Usé Figma y Maze durante la etapa de diseño y tomé decisiones de UX/UI sobre el flujo y sus nuevos componentes.',
+      ],
+    },
+    {
+      anchor: 'verification',
+      title: 'Diseño de la verificación por correo',
+      paragraphs: [
+        'La propuesta sumaba una pantalla para ingresar un código de un solo uso enviado por correo. Diseñé un campo reutilizable y estados que indicaban cuándo se estaba verificando el código y cuándo la verificación había sido exitosa. El flujo también contemplaba códigos incorrectos o vencidos, el reenvío del código y una pausa temporal tras varios intentos fallidos.',
+        'Los primeros bocetos dependían de mucho texto para explicar qué estaba pasando. Simplifiqué la propuesta final para que el campo y los mensajes dejaran clara la siguiente acción. El componente también podía servir como base para un futuro inicio de sesión sin contraseña.',
+      ],
+    },
+    {
+      anchor: 'prototyping',
+      title: 'Prototipado y entrega',
+      paragraphs: [
+        'Partí por iOS para entender cómo se comportaban las pantallas de Cornershop, revisé los primeros bocetos con el equipo y prototipé los estados de éxito y error. Luego adapté el flujo a Android y preparé una propuesta web con el mismo paso de verificación en el navegador.',
+        'Revisé la propuesta con diseño, desarrollo y producto para acordar el alcance del MVP e identificar otros proyectos que podían verse afectados por el nuevo paso.',
+      ],
+    },
+    {
+      anchor: 'validation',
+      title: 'Primeras impresiones',
+      paragraphs: [
+        'En varias rondas de entrevistas internas, colegas de Cornershop comentaron que el paso de verificación les daba más confianza al iniciar sesión. Cuando documenté el caso, el diseño estaba en revisión por pares y el proyecto se encontraba en su etapa final de desarrollo, con el lanzamiento y la medición en producción aún pendientes.',
+      ],
+    },
+  ],
+};
+
 // Keep project IDs aligned across languages, including projects with a single language.
 export const content = {
   es: {
@@ -158,7 +259,7 @@ export const content = {
     projectSections: 'Secciones de',
     projectIntroduction: 'Introducción',
     projectImageUnavailable: 'Imagen no disponible',
-    projects: [justoEs],
+    projects: [justoEs, cornershopEs],
     notes: [
       { id: 'nota-uno', title: 'Sobre hacer espacio para lo inesperado', date: '12 oct, 2026', readingTime: '3 min', body: 'Hay días en los que la mejor idea aparece justo cuando dejamos de buscarla.', details: 'Este texto es un placeholder para una futura nota. Aquí podremos escribir sobre el proceso creativo, compartir una observación o guardar algo que merezca una segunda mirada.', type: 'note' },
       { id: 'nota-dos', title: 'Las cosas pequeñas también cuentan', date: '28 sep, 2026', readingTime: '2 min', body: 'Un detalle casi invisible puede cambiar cómo se siente una experiencia entera.', details: 'Una nota de ejemplo sobre prestar atención: a los espacios, a los silencios y a las pequeñas decisiones que hacen que algo se sienta bien.', type: 'note' },
@@ -218,7 +319,7 @@ export const content = {
     projectSections: 'Sections in',
     projectIntroduction: 'Introduction',
     projectImageUnavailable: 'Image unavailable',
-    projects: [justoEn],
+    projects: [justoEn, cornershopEn],
     notes: [
       { id: 'note-one', title: 'Making room for the unexpected', date: 'Oct 12, 2026', readingTime: '3 min', body: 'Some days, the best idea shows up just after we stop looking for it.', details: 'This is sample copy for a future note. It can hold a thought about the creative process, an observation, or something worth a second look.', type: 'note' },
       { id: 'note-two', title: 'Small things matter too', date: 'Sep 28, 2026', readingTime: '2 min', body: 'A nearly invisible detail can change how an entire experience feels.', details: 'A sample note about paying attention to spaces, pauses, and the small decisions that make something feel right.', type: 'note' },
