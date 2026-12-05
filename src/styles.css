@@ -155,6 +155,7 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .project-skills ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 8px 0 0; padding: 0; }
 .project-skills li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: #555; font-size: 12px; }
 .project-figure { margin-top: 22px; }
+.project-figure-portrait { max-width: 340px; margin-inline: auto; }
 .project-figure video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--line); }
 .project-figure figcaption { color: #777; font-size: 12px; margin-top: 8px; }
 .dialog-language-switch { position: absolute; top: 17px; right: 56px; z-index: 4; border-color: var(--line); background: var(--body-bg); box-shadow: none; }

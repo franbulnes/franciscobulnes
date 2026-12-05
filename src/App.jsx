@@ -110,7 +110,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                 <h3>{section.title}</h3>
                 {section.paragraphs.map(text => <p key={text}>{text}</p>)}
                 {section.image && (
-                  <figure className="project-figure">
+                  <figure className={section.image.image.height > section.image.image.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
                     <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
                     <figcaption>{section.image.caption}</figcaption>
                   </figure>

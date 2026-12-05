@@ -2,6 +2,10 @@ import justoCover from './assets/projects/justo-cover.webp?progressive';
 import justoSocialGrid from './assets/projects/justo-social-grid.webp?progressive';
 import justoWebsite from './assets/projects/justo-website.mp4';
 import justoWebsitePoster from './assets/projects/justo-website-poster.webp';
+import cornershopCover from './assets/projects/cornershop-cover.webp?progressive';
+import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
+import cornershopVerification from './assets/projects/cornershop-verification.webp?progressive';
+import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
 
 const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
 
@@ -110,9 +114,10 @@ const cornershopProject = {
 
 const cornershopEn = {
   ...cornershopProject,
-  category: 'Product Design · Account Verification',
+  category: 'Product Design · Account Security & Quick Commerce',
+  cover: { image: cornershopCover, alt: 'Cornershop wordmark over two watermelon halves on a pink background' },
   skills: ['UX/UI', 'Design decisions', 'UI components', 'Flow design', 'Prototyping'],
-  body: 'I designed an email verification step for Cornershop’s grocery app. The goal was to make it harder for someone else to access an account while keeping sign-in familiar for customers who just wanted to get back to their order.',
+  body: 'At Cornershop by Uber, I designed an email verification step to make account access safer while keeping sign-in familiar. I also worked on Spid, a quick-commerce project that brought fast-delivery retailers into the app for shoppers in Santiago through a partnership with Cencosud.',
   sections: [
     {
       anchor: 'context',
@@ -129,14 +134,16 @@ const cornershopEn = {
         'I started by meeting with the customer design lead, product owners, and product managers to define the scope. I reviewed the sign-in funnel and user behavior to see how people arrived at sign-in and where they might get stuck. The same flow could start from onboarding, a store or cart, or the account screen.',
         'I worked in a team of four with a design assistant, a product manager, and an engineer. I used Figma and Maze during the design phase and made UX/UI decisions for the flow and its new components.',
       ],
+      image: { image: cornershopFlow, alt: 'Flow map from onboarding, store, cart, and account screens through email verification', caption: 'Entry points and paths through email verification' },
     },
     {
       anchor: 'verification',
       title: 'Designing email verification',
       paragraphs: [
-        'The proposal added a screen for entering a one-time code sent by email. I designed a reusable code field and gave customers clear feedback while verification was in progress and when it succeeded. The flow also covered incorrect or expired codes, resending a code, and a temporary pause after repeated failed attempts.',
-        'The first drafts leaned on text to explain what was happening. I simplified the final proposal so the code field and messaging made the next action clear. The component could also support a future passwordless sign-in flow.',
+        'I designed a screen for entering a one-time code sent by email. The reusable code field gave customers clear feedback while verification was in progress and when it succeeded. The flow also covered incorrect or expired codes, resending a code, and a temporary pause after repeated failed attempts.',
+        'The first drafts leaned on text to explain what was happening. I simplified the screen so the code field and messaging made the next action clear.',
       ],
+      image: { image: cornershopVerification, alt: 'Cornershop mobile screen for entering an email verification code', caption: 'Email verification in the Cornershop app' },
     },
     {
       anchor: 'prototyping',
@@ -148,19 +155,29 @@ const cornershopEn = {
     },
     {
       anchor: 'validation',
-      title: 'Early feedback',
+      title: 'Security impact',
       paragraphs: [
-        'In a few rounds of internal interviews, Cornershop colleagues said the extra verification step made sign-in feel more secure. The design was in peer review and the project was in late development at the time of this case study, with launch and production measurement still ahead.',
+        'In internal interviews, Cornershop colleagues said the extra verification step made sign-in feel more secure. Adding email verification ultimately helped strengthen account security in the app for millions of users.',
       ],
+    },
+    {
+      anchor: 'spid',
+      title: 'Spid Quick Commerce',
+      paragraphs: [
+        'I helped integrate fast-delivery retailers into Cornershop for shoppers in Santiago through a partnership with Cencosud. The work brought Spid into the existing store directory, alongside the retailers customers already browsed.',
+        'The store cards surfaced delivery estimates before shoppers chose a retailer. The Spid card showed a 15-minute estimate, so customers could compare it with the other options at a glance.',
+      ],
+      image: { image: cornershopSpid, alt: 'Cornershop store directory in Santiago with a 15-minute estimate on the Spid card', caption: 'Spid in the Cornershop store directory in Santiago' },
     },
   ],
 };
 
 const cornershopEs = {
   ...cornershopProject,
-  category: 'Diseño de producto · Verificación de cuentas',
+  category: 'Diseño de producto · Seguridad y Quick Commerce',
+  cover: { image: cornershopCover, alt: 'Logotipo de Cornershop sobre dos mitades de sandía y un fondo rosado' },
   skills: ['UX/UI', 'Decisiones de diseño', 'Componentes de interfaz', 'Diseño de flujos', 'Prototipado'],
-  body: 'Diseñé un paso de verificación por correo para la app de compras de Cornershop. Buscábamos proteger el acceso a las cuentas y mantener un inicio de sesión familiar para quienes solo querían retomar su pedido.',
+  body: 'En Cornershop by Uber diseñé un paso de verificación por correo para proteger el acceso a las cuentas y mantener un inicio de sesión familiar. También trabajé en Spid, un proyecto de Quick Commerce que sumó comercios con despacho rápido para usuarios de Santiago a través de una alianza con Cencosud.',
   sections: [
     {
       anchor: 'context',
@@ -177,14 +194,16 @@ const cornershopEs = {
         'Partí reuniéndome con la persona a cargo del diseño de la app para clientes, product owners y product managers para definir el alcance. Revisé el embudo de inicio de sesión y el comportamiento de los usuarios para entender desde dónde llegaban y dónde podían trabarse. Al mismo flujo se podía llegar desde la bienvenida, una tienda, el carrito o la pantalla de cuenta.',
         'Trabajé en un equipo de cuatro personas con un asistente de diseño, un product manager y un desarrollador. Usé Figma y Maze durante la etapa de diseño y tomé decisiones de UX/UI sobre el flujo y sus nuevos componentes.',
       ],
+      image: { image: cornershopFlow, alt: 'Mapa del flujo desde la bienvenida, la tienda, el carrito y la cuenta hasta la verificación por correo', caption: 'Puntos de entrada y recorridos de la verificación por correo' },
     },
     {
       anchor: 'verification',
       title: 'Diseño de la verificación por correo',
       paragraphs: [
-        'La propuesta sumaba una pantalla para ingresar un código de un solo uso enviado por correo. Diseñé un campo reutilizable y estados que indicaban cuándo se estaba verificando el código y cuándo la verificación había sido exitosa. El flujo también contemplaba códigos incorrectos o vencidos, el reenvío del código y una pausa temporal tras varios intentos fallidos.',
-        'Los primeros bocetos dependían de mucho texto para explicar qué estaba pasando. Simplifiqué la propuesta final para que el campo y los mensajes dejaran clara la siguiente acción. El componente también podía servir como base para un futuro inicio de sesión sin contraseña.',
+        'Diseñé una pantalla para ingresar un código de un solo uso enviado por correo. El campo reutilizable indicaba cuándo se estaba verificando el código y cuándo la verificación había sido exitosa. El flujo también contemplaba códigos incorrectos o vencidos, el reenvío del código y una pausa temporal tras varios intentos fallidos.',
+        'Los primeros bocetos dependían de mucho texto para explicar qué estaba pasando. Simplifiqué la pantalla para que el campo y los mensajes dejaran clara la siguiente acción.',
       ],
+      image: { image: cornershopVerification, alt: 'Pantalla móvil de Cornershop para ingresar un código de verificación por correo', caption: 'Verificación por correo en la app de Cornershop' },
     },
     {
       anchor: 'prototyping',
@@ -196,10 +215,19 @@ const cornershopEs = {
     },
     {
       anchor: 'validation',
-      title: 'Primeras impresiones',
+      title: 'Impacto en la seguridad',
       paragraphs: [
-        'En varias rondas de entrevistas internas, colegas de Cornershop comentaron que el paso de verificación les daba más confianza al iniciar sesión. Cuando documenté el caso, el diseño estaba en revisión por pares y el proyecto se encontraba en su etapa final de desarrollo, con el lanzamiento y la medición en producción aún pendientes.',
+        'En entrevistas internas, colegas de Cornershop comentaron que el paso de verificación les daba más confianza al iniciar sesión. La incorporación de la verificación por correo ayudó a reforzar la seguridad de las cuentas en la app para millones de usuarios.',
       ],
+    },
+    {
+      anchor: 'spid',
+      title: 'Spid Quick Commerce',
+      paragraphs: [
+        'Ayudé a integrar comercios con despacho rápido en Cornershop para usuarios de Santiago, a través de una alianza con Cencosud. El trabajo incorporó Spid al catálogo de tiendas de la app, junto a los comercios que los usuarios ya conocían.',
+        'Las tarjetas mostraban el tiempo estimado de entrega antes de elegir una tienda. La tarjeta de Spid indicaba un estimado de 15 minutos, para que los usuarios pudieran compararlo de un vistazo con las demás opciones.',
+      ],
+      image: { image: cornershopSpid, alt: 'Catálogo de tiendas de Cornershop en Santiago con un estimado de entrega de 15 minutos en la tarjeta de Spid', caption: 'Spid en el catálogo de tiendas de Cornershop en Santiago' },
     },
   ],
 };
