@@ -9,6 +9,7 @@ import ProgressiveImage from './components/ProgressiveImage';
 import ProjectIndex, { useProjectIndex } from './components/ProjectIndex';
 import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog';
 import './styles.css';
+import cvUrl from './assets/francisco-bulnes-cv.pdf?url';
 import sleepingMaltese from './assets/photos/sleeping-maltese.webp';
 
 const showAgentation = import.meta.env.DEV || import.meta.env.MODE === 'review';
@@ -149,7 +150,15 @@ function App() {
         <div className="site-topbar" aria-hidden="true" />
         <div className="home-cover">
           {homeBanner && <ProgressiveImage image={homeBanner} alt="" className="home-cover-image" loading="eager" fetchPriority="high" />}
-          <LanguageSwitch label={copy.languageLabel} language={language} onChange={setLanguage} />
+          <div className="header-actions">
+            <LanguageSwitch label={copy.languageLabel} language={language} onChange={setLanguage} />
+            <a
+              className="cv-link"
+              href={cvUrl}
+              download="Francisco-Bulnes-CV.pdf"
+              aria-label={copy.cvLabel}
+            >CV</a>
+          </div>
           <SocialLinks />
         </div>
         <div className="home-copy">

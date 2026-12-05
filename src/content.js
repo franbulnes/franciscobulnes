@@ -87,6 +87,7 @@ const justoEs = {
 export const content = {
   es: {
     languageLabel: 'Idioma',
+    cvLabel: 'Descargar CV (PDF)',
     avatarAlt: 'Avatar de',
     name: 'fran bulnes',
     location: 'Santiago, Chile',
@@ -146,6 +147,7 @@ export const content = {
   },
   en: {
     languageLabel: 'Language',
+    cvLabel: 'Download CV (PDF)',
     avatarAlt: 'Avatar of',
     name: 'fran bulnes',
     location: 'Santiago, Chile',

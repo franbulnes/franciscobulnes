@@ -9,7 +9,7 @@ const stylesheet = html.match(/<link[^>]+href="([^"]+\.css)"[^>]*>/);
 if (!script || !stylesheet) throw new Error('Build assets were not found. Run npm run build first.');
 const asset = (url) => resolve(root, buildDirectory, url.replace(/^\//, ''));
 let js = await readFile(asset(script[1]), 'utf8');
-const mediaTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.mp4': 'video/mp4' };
+const mediaTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 for (const file of await readdir(resolve(root, buildDirectory, 'assets'))) {
   const extension = file.slice(file.lastIndexOf('.')).toLowerCase();
   if (!mediaTypes[extension]) continue;
