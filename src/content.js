@@ -1,4 +1,29 @@
-// Edit both locales together. Keep project IDs aligned across languages.
+const justo = {
+  id: 'justo',
+  language: 'en',
+  title: 'Justo',
+  year: '2025',
+  category: 'Brand, Web & Product Design',
+  website: { label: 'Visit Justo', href: 'https://www.getjusto.com/' },
+  body: 'In 2025, I refreshed Justo’s visual identity across its website and marketing and worked on product design for restaurants.',
+  details: 'I updated the visual direction for Justo’s website and marketing materials to give both a consistent look.',
+  sections: [
+    {
+      title: 'AI-powered inventory',
+      paragraphs: ['I worked on the design of Justo’s AI-powered inventory management tool for restaurants.'],
+    },
+    {
+      title: 'Plan upgrades',
+      paragraphs: ['I worked on the experience that lets customers upgrade their Justo subscription.'],
+    },
+    {
+      title: 'Restaurant self-service kiosk',
+      paragraphs: ['I worked on the interface for an in-restaurant kiosk that lets guests place their own orders.'],
+    },
+  ],
+};
+
+// Keep project IDs aligned across languages, including projects with a single language.
 export const content = {
   es: {
     languageLabel: 'Idioma',
@@ -51,10 +76,7 @@ export const content = {
     projectSections: 'Secciones de',
     projectIntroduction: 'Introducción',
     projectStartingPoint: 'El punto de partida',
-    projectHero: 'Imagen del proyecto',
-    projectHeroAria: 'Imagen de portada provisional para',
-    draftNote: 'Una historia por escribir. Contenido de ejemplo.',
-    projects: [],
+    projects: [justo],
     notes: [
       { id: 'nota-uno', title: 'Sobre hacer espacio para lo inesperado', date: '12 oct, 2026', readingTime: '3 min', body: 'Hay días en los que la mejor idea aparece justo cuando dejamos de buscarla.', details: 'Este texto es un placeholder para una futura nota. Aquí podremos escribir sobre el proceso creativo, compartir una observación o guardar algo que merezca una segunda mirada.', type: 'note' },
       { id: 'nota-dos', title: 'Las cosas pequeñas también cuentan', date: '28 sep, 2026', readingTime: '2 min', body: 'Un detalle casi invisible puede cambiar cómo se siente una experiencia entera.', details: 'Una nota de ejemplo sobre prestar atención: a los espacios, a los silencios y a las pequeñas decisiones que hacen que algo se sienta bien.', type: 'note' },
@@ -112,10 +134,7 @@ export const content = {
     projectSections: 'Sections in',
     projectIntroduction: 'Introduction',
     projectStartingPoint: 'The starting point',
-    projectHero: 'Project image',
-    projectHeroAria: 'Temporary cover image for',
-    draftNote: 'A story waiting to be written. Sample content.',
-    projects: [],
+    projects: [justo],
     notes: [
       { id: 'note-one', title: 'Making room for the unexpected', date: 'Oct 12, 2026', readingTime: '3 min', body: 'Some days, the best idea shows up just after we stop looking for it.', details: 'This is sample copy for a future note. It can hold a thought about the creative process, an observation, or something worth a second look.', type: 'note' },
       { id: 'note-two', title: 'Small things matter too', date: 'Sep 28, 2026', readingTime: '2 min', body: 'A nearly invisible detail can change how an entire experience feels.', details: 'A sample note about paying attention to spaces, pauses, and the small decisions that make something feel right.', type: 'note' },
