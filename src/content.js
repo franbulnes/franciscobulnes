@@ -1,5 +1,9 @@
 import justoCover from './assets/projects/justo-cover.webp?progressive';
 import justoSocialGrid from './assets/projects/justo-social-grid.webp?progressive';
+import justoWebsite from './assets/projects/justo-website.mp4';
+import justoWebsitePoster from './assets/projects/justo-website-poster.webp';
+
+const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
 
 const justoProject = {
   id: 'justo',
@@ -38,6 +42,7 @@ const justoEn = {
     {
       title: 'Building the website',
       paragraphs: ['This was one of my first projects using vibe coding. I built the website with Cursor, v0, and React components. Working in code let me try design ideas on the page itself and see how the typography, imagery, and spacing worked together across layouts.'],
+      video: { ...justoWebsiteVideo, caption: 'Screen recording of the redesigned Justo website' },
     },
   ],
 };
@@ -73,6 +78,7 @@ const justoEs = {
     {
       title: 'Cómo construí la web',
       paragraphs: ['Este fue uno de mis primeros proyectos con vibe coding. Construí el sitio con Cursor, v0 y componentes React. Trabajar directamente en código me permitió probar decisiones de diseño en la propia página y ver cómo convivían la tipografía, las imágenes y el espaciado en distintas composiciones.'],
+      video: { ...justoWebsiteVideo, caption: 'Grabación de pantalla del nuevo sitio de Justo' },
     },
   ],
 };

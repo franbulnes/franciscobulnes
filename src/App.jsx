@@ -100,6 +100,21 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                     <figcaption>{section.image.caption}</figcaption>
                   </figure>
                 )}
+                {section.video && (
+                  <figure className="project-figure">
+                    <video
+                      src={section.video.src}
+                      poster={section.video.poster}
+                      width={section.video.width}
+                      height={section.video.height}
+                      aria-label={section.video.caption}
+                      controls
+                      playsInline
+                      preload="none"
+                    />
+                    <figcaption>{section.video.caption}</figcaption>
+                  </figure>
+                )}
               </section>
             ))}
           </article>
