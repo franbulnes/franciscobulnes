@@ -116,7 +116,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                   </figure>
                 )}
                 {section.video && (
-                  <figure className="project-figure">
+                  <figure className={section.video.height > section.video.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
                     <video
                       src={section.video.src}
                       poster={section.video.poster}

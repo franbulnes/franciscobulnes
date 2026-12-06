@@ -2,12 +2,15 @@ import justoCover from './assets/projects/justo-cover.webp?progressive';
 import justoSocialGrid from './assets/projects/justo-social-grid.webp?progressive';
 import justoWebsite from './assets/projects/justo-website.mp4';
 import justoWebsitePoster from './assets/projects/justo-website-poster.webp';
+import justoStandaloneApp from './assets/projects/justo-standalone-app.mp4';
+import justoStandaloneAppPoster from './assets/projects/justo-standalone-app-poster.webp';
 import cornershopCover from './assets/projects/cornershop-cover.webp?progressive';
 import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
 import cornershopVerification from './assets/projects/cornershop-verification.webp?progressive';
 import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
 
 const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
+const justoStandaloneAppVideo = { src: justoStandaloneApp, poster: justoStandaloneAppPoster, width: 720, height: 1564 };
 
 const justoProject = {
   id: 'justo',
@@ -28,6 +31,12 @@ const justoEn = {
       title: 'Building the website',
       paragraphs: ['This was one of my first projects using vibe coding. I built the website with Cursor, v0, and React components. Working in code let me try design ideas on the page itself and see how the typography, imagery, and spacing worked together across layouts.'],
       video: { ...justoWebsiteVideo, caption: 'Screen recording of the redesigned Justo website' },
+    },
+    {
+      anchor: 'standalone-app',
+      title: 'Justo’s standalone app',
+      paragraphs: ['Justo’s standalone app carried forward the design decisions I made during the refresh. I simplified the interface, gave imagery more room, and made key information easier to scan. The recording shows how those choices came together in the app’s promotions and restaurant cards, where users can see ratings, delivery times, and fees as they browse.'],
+      video: { ...justoStandaloneAppVideo, caption: 'Screen recording of Justo’s standalone app' },
     },
     {
       anchor: 'punto-de-partida',
@@ -74,6 +83,12 @@ const justoEs = {
       title: 'Cómo construí la web',
       paragraphs: ['Este fue uno de mis primeros proyectos con vibe coding. Construí el sitio con Cursor, v0 y componentes React. Trabajar directamente en código me permitió probar decisiones de diseño en la propia página y ver cómo convivían la tipografía, las imágenes y el espaciado en distintas composiciones.'],
       video: { ...justoWebsiteVideo, caption: 'Grabación de pantalla del nuevo sitio de Justo' },
+    },
+    {
+      anchor: 'standalone-app',
+      title: 'La app independiente de Justo',
+      paragraphs: ['La app independiente de Justo reflejó las decisiones de diseño que tomé durante la renovación. Simplifiqué la interfaz, le di más espacio a las imágenes e hice que la información clave fuera más fácil de encontrar. En la grabación se ve cómo esas decisiones llegaron a las promociones y las tarjetas de restaurantes, donde los usuarios pueden ver calificaciones, tiempos y costos de entrega mientras exploran.'],
+      video: { ...justoStandaloneAppVideo, caption: 'Grabación de pantalla de la app independiente de Justo' },
     },
     {
       anchor: 'punto-de-partida',
