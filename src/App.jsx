@@ -132,6 +132,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                 )}
               </section>
             ))}
+            <footer className="project-rights">{copy.projectRights}</footer>
           </article>
         </div>
       </div>
