@@ -8,7 +8,7 @@ import justoStandaloneAppPoster from './assets/projects/justo-standalone-app-pos
 import cornershopCover from './assets/projects/cornershop-cover.webp?progressive';
 import cornershopLogo from './assets/projects/cornershop-logo.webp';
 import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
-import cornershopVerification from './assets/projects/cornershop-verification.webp?progressive';
+import cornershopVerification from './assets/projects/cornershop-verification.gif?progressive';
 import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
 
 const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
@@ -163,7 +163,7 @@ const cornershopEn = {
         'I designed a screen for entering a one-time code sent by email. The reusable code field gave customers clear feedback while verification was in progress and when it succeeded. The flow also covered incorrect or expired codes, resending a code, and a temporary pause after repeated failed attempts.',
         'The first drafts leaned on text to explain what was happening. I simplified the screen so the code field and messaging made the next action clear.',
       ],
-      image: { image: cornershopVerification, alt: 'Cornershop mobile screen for entering an email verification code', caption: 'Screenshot of email verification in the Cornershop app' },
+      image: { image: cornershopVerification, alt: 'Email verification animation in the Cornershop mobile app', caption: 'Email verification in the Cornershop app' },
     },
     {
       anchor: 'prototyping',
@@ -223,7 +223,7 @@ const cornershopEs = {
         'Diseñé una pantalla para ingresar un código de un solo uso enviado por correo. El campo reutilizable indicaba cuándo se estaba verificando el código y cuándo la verificación había sido exitosa. El flujo también contemplaba códigos incorrectos o vencidos, el reenvío del código y una pausa temporal tras varios intentos fallidos.',
         'Los primeros bocetos dependían de mucho texto para explicar qué estaba pasando. Simplifiqué la pantalla para que el campo y los mensajes dejaran clara la siguiente acción.',
       ],
-      image: { image: cornershopVerification, alt: 'Pantalla móvil de Cornershop para ingresar un código de verificación por correo', caption: 'Captura de la verificación por correo en la app de Cornershop' },
+      image: { image: cornershopVerification, alt: 'Animación de la verificación por correo en la app móvil de Cornershop', caption: 'Verificación por correo en la app de Cornershop' },
     },
     {
       anchor: 'prototyping',
