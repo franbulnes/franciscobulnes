@@ -1,3 +1,7 @@
+import topsortLogo from './assets/projects/topsort-logo.webp';
+import topsortCover from './assets/projects/topsort-cover.webp?progressive';
+import topsortBrand from './assets/projects/topsort-brand.webp?progressive';
+import topsortDashboard from './assets/projects/topsort-dashboard.webp?progressive';
 import justoCover from './assets/projects/justo-cover.webp?progressive';
 import justoLogo from './assets/projects/justo-logo.webp';
 import justoSocialGrid from './assets/projects/justo-social-grid.webp?progressive';
@@ -257,6 +261,78 @@ const cornershopEs = {
   ],
 };
 
+const topsortProject = { id: 'topsort', title: 'Topsort', year: '2026', logo: topsortLogo };
+
+const topsortEn = {
+  ...topsortProject,
+  category: 'Design Leadership · Brand & Product Systems',
+  skills: ['Design leadership', 'Brand strategy', 'Product design', 'Design systems'],
+  cover: { image: topsortCover, alt: 'Soft blue and lavender gradients from the Topsort brand exploration' },
+  website: { label: 'Visit Topsort', href: 'https://www.topsort.com/' },
+  body: 'As Design Lead at Topsort, I worked on turning the brand identity into a system that could serve both marketing and product. The challenge was to make a growing family of commerce tools feel like one company while keeping dense interfaces easy to use.',
+  sections: [
+    {
+      anchor: 'brand',
+      title: 'A brand across more surfaces',
+      paragraphs: [
+        'Topsort was appearing across more places, from the website and events to dashboards and AI tools. We explored a bolder, lighter visual direction inspired by connected signals. The constellation became a way to express what ties Topsort together across those surfaces: data, intelligence, and commerce infrastructure.',
+        'The system gave the family room for distinct personalities, including Tomi, the AI agent, and Toppie, the agency network. Early conversations about how far to move from the previous identity helped clarify which elements needed to feel shared.',
+      ],
+      image: { image: topsortBrand, alt: 'Topsort visual identity board with wordmark variations and a color palette', caption: 'Visual identity exploration for Topsort' },
+    },
+    {
+      anchor: 'product',
+      title: 'From brand to dashboard',
+      paragraphs: [
+        'Features such as sponsored listings, banners, and reporting had grown at different speeds. I worked on translating the brand into the dashboard through lighter surfaces, clearer typography, and more visible primary actions. In a data-heavy interface, those decisions help users scan information and find the next step.',
+      ],
+      image: { image: topsortDashboard, alt: 'Topsort dashboard concept with navigation and a campaign setup flow', caption: 'Applying the new visual direction to a campaign workflow' },
+    },
+    {
+      anchor: 'foundations',
+      title: 'Shared design foundations',
+      paragraphs: [
+        'We built around design tokens, primitives, reusable components, and shared patterns so decisions could carry across features. This foundation also gave engineering and AI-assisted workflows a common set of rules to work from. The goal was a clearer experience for customers and fewer one-off interface decisions for design and engineering.',
+      ],
+    },
+  ],
+};
+
+const topsortEs = {
+  ...topsortProject,
+  category: 'Liderazgo de diseño · Marca y sistemas de producto',
+  skills: ['Liderazgo de diseño', 'Estrategia de marca', 'Diseño de producto', 'Sistemas de diseño'],
+  cover: { image: topsortCover, alt: 'Degradados suaves en azul y lavanda de la exploración de marca de Topsort' },
+  website: { label: 'Visitar Topsort', href: 'https://www.topsort.com/' },
+  body: 'Como Design Lead en Topsort, trabajé en convertir la identidad de marca en un sistema para marketing y producto. El desafío era darle coherencia a una familia de herramientas de comercio en crecimiento y facilitar el uso de interfaces con mucha información.',
+  sections: [
+    {
+      anchor: 'brand',
+      title: 'Una marca en más puntos de contacto',
+      paragraphs: [
+        'Topsort aparecía en cada vez más espacios, desde el sitio web y los eventos hasta los dashboards y las herramientas de IA. Exploramos una dirección visual más ligera y expresiva, inspirada en señales conectadas. La constelación nos permitió representar lo que une esos espacios: los datos, la inteligencia y la infraestructura de comercio.',
+        'El sistema dio espacio a identidades propias dentro de la familia, como Tomi, el agente de IA, y Toppie, la red de agencias. Las conversaciones sobre cuánto alejarnos de la identidad anterior ayudaron a definir qué elementos debían mantenerse en común.',
+      ],
+      image: { image: topsortBrand, alt: 'Exploración de la identidad visual de Topsort con variantes del logotipo y paleta de color', caption: 'Exploración de la identidad visual de Topsort' },
+    },
+    {
+      anchor: 'product',
+      title: 'De la marca al dashboard',
+      paragraphs: [
+        'Funciones como los anuncios patrocinados, los banners y los reportes habían crecido a ritmos distintos. Trabajé en llevar la marca al dashboard con superficies más ligeras, una tipografía más clara y acciones principales más visibles. En una interfaz con muchos datos, estas decisiones facilitan encontrar la información y entender cómo seguir.',
+      ],
+      image: { image: topsortDashboard, alt: 'Concepto del dashboard de Topsort con navegación y un flujo de configuración de campaña', caption: 'La nueva dirección visual aplicada a un flujo de campañas' },
+    },
+    {
+      anchor: 'foundations',
+      title: 'Bases compartidas de diseño',
+      paragraphs: [
+        'Trabajamos con tokens de diseño, componentes básicos y reutilizables, y patrones compartidos para extender las decisiones entre funcionalidades. Estas bases también le dieron a ingeniería y al trabajo asistido por IA un conjunto común de reglas. El objetivo era que el producto fuera más claro para los clientes y que diseño e ingeniería tuvieran que resolver menos decisiones de interfaz desde cero.',
+      ],
+    },
+  ],
+};
+
 // Keep project IDs aligned across languages, including projects with a single language.
 export const content = {
   es: {
@@ -312,7 +388,7 @@ export const content = {
     projectSections: 'Secciones de',
     projectIntroduction: 'Introducción',
     projectImageUnavailable: 'Imagen no disponible',
-    projects: [justoEs, cornershopEs],
+    projects: [topsortEs, justoEs, cornershopEs],
     notes: [
       { id: 'nota-uno', title: 'Sobre hacer espacio para lo inesperado', date: '12 oct, 2026', readingTime: '3 min', body: 'Hay días en los que la mejor idea aparece justo cuando dejamos de buscarla.', details: 'Este texto es un placeholder para una futura nota. Aquí podremos escribir sobre el proceso creativo, compartir una observación o guardar algo que merezca una segunda mirada.', type: 'note' },
       { id: 'nota-dos', title: 'Las cosas pequeñas también cuentan', date: '28 sep, 2026', readingTime: '2 min', body: 'Un detalle casi invisible puede cambiar cómo se siente una experiencia entera.', details: 'Una nota de ejemplo sobre prestar atención: a los espacios, a los silencios y a las pequeñas decisiones que hacen que algo se sienta bien.', type: 'note' },
@@ -372,7 +448,7 @@ export const content = {
     projectSections: 'Sections in',
     projectIntroduction: 'Introduction',
     projectImageUnavailable: 'Image unavailable',
-    projects: [justoEn, cornershopEn],
+    projects: [topsortEn, justoEn, cornershopEn],
     notes: [
       { id: 'note-one', title: 'Making room for the unexpected', date: 'Oct 12, 2026', readingTime: '3 min', body: 'Some days, the best idea shows up just after we stop looking for it.', details: 'This is sample copy for a future note. It can hold a thought about the creative process, an observation, or something worth a second look.', type: 'note' },
       { id: 'note-two', title: 'Small things matter too', date: 'Sep 28, 2026', readingTime: '2 min', body: 'A nearly invisible detail can change how an entire experience feels.', details: 'A sample note about paying attention to spaces, pauses, and the small decisions that make something feel right.', type: 'note' },
