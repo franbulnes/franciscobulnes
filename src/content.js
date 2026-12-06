@@ -1,3 +1,8 @@
+import topsortCampaigns from './assets/projects/topsort-campaigns.webp?progressive';
+import topsortPreviousBrand from './assets/projects/topsort-previous-brand.webp?progressive';
+import topsortMoodboard from './assets/projects/topsort-moodboard.webp?progressive';
+import topsortComponents from './assets/projects/topsort-components.webp?progressive';
+import topsortExperience from './assets/projects/topsort-experience.webp?progressive';
 import topsortLogo from './assets/projects/topsort-logo.webp';
 import topsortCover from './assets/projects/topsort-cover.webp?progressive';
 import topsortBrand from './assets/projects/topsort-brand.webp?progressive';
@@ -267,10 +272,16 @@ const topsortEn = {
   ...topsortProject,
   category: 'Design Leadership · Brand & Product Systems',
   skills: ['Design leadership', 'Brand strategy', 'Product design', 'Design systems'],
-  cover: { image: topsortCover, alt: 'Soft blue and lavender gradients from the Topsort brand exploration' },
+  cover: { image: topsortCover, alt: 'Person jumping against a blue sky with pink balloons' },
   website: { label: 'Visit Topsort', href: 'https://www.topsort.com/' },
   body: 'As Design Lead at Topsort, I worked on turning the brand identity into a system that could serve both marketing and product. The challenge was to make a growing family of commerce tools feel like one company while keeping dense interfaces easy to use.',
   sections: [
+    {
+      anchor: 'previous-brand',
+      title: 'The previous identity',
+      paragraphs: ['The previous identity used saturated blue and orange, dark interfaces, and an angular wordmark. Reviewing the campaign material and navigation together showed where that expressive style worked and where dense product screens needed a calmer hierarchy.'],
+      image: { image: topsortPreviousBrand, alt: 'Previous Topsort campaign graphics, dark navigation, and wordmark', caption: 'The identity before the refresh' },
+    },
     {
       anchor: 'brand',
       title: 'A brand across more surfaces',
@@ -281,6 +292,18 @@ const topsortEn = {
       image: { image: topsortBrand, alt: 'Topsort visual identity board with wordmark variations and a color palette', caption: 'Visual identity exploration for Topsort' },
     },
     {
+      anchor: 'moodboard',
+      title: 'Exploring the visual direction',
+      paragraphs: ['The moodboard explored how the brand could change tone by context. Soft gradients and clouds gave Tomi a more approachable starting point, pink references gave Toppie a brighter palette, and night-sky imagery informed the darker visual language around T-Brain.'],
+      image: { image: topsortMoodboard, alt: 'Moodboard with color references, clouds, and night skies', caption: 'Visual exploration for Tomi, Toppie, and T-Brain' },
+    },
+    {
+      anchor: 'campaigns',
+      title: 'The identity in campaigns',
+      paragraphs: ['I explored how photography, gradient typography, and characters could work together across campaign cards. The jumping portrait brought a human moment into a story about discovery, while the character-led layouts gave separate messages a different emphasis within the same identity.'],
+      image: { image: topsortCampaigns, alt: 'Campaign cards with the jumping portrait, gradient headlines, and illustrated characters', caption: 'Campaign explorations for the new identity' },
+    },
+    {
       anchor: 'product',
       title: 'From brand to dashboard',
       paragraphs: [
@@ -289,11 +312,19 @@ const topsortEn = {
       image: { image: topsortDashboard, alt: 'Topsort dashboard concept with navigation and a campaign setup flow', caption: 'Applying the new visual direction to a campaign workflow' },
     },
     {
+      anchor: 'product-experience',
+      title: 'Sign-in and dashboard',
+      paragraphs: ['The sign-in screen has room for the brand’s softer gradients and character illustration. Inside the dashboard, charts, campaign status, and shortcuts take priority. The two screens use the same visual language at different levels of intensity.'],
+      image: { image: topsortExperience, alt: 'Topsort dashboard and sign-in screen with the Tomi character', caption: 'The visual system across sign-in and the dashboard' },
+    },
+    {
       anchor: 'foundations',
       title: 'Shared design foundations',
       paragraphs: [
         'We built around design tokens, primitives, reusable components, and shared patterns so decisions could carry across features. This foundation also gave engineering and AI-assisted workflows a common set of rules to work from. The goal was a clearer experience for customers and fewer one-off interface decisions for design and engineering.',
+        'The component examples show named gradients for different contexts and shared patterns for navigation, account menus, and switching between marketplace and vendor views.',
       ],
+      image: { image: topsortComponents, alt: 'Design tokens, navigation states, and account menus for Topsort', caption: 'Color tokens and reusable navigation components' },
     },
   ],
 };
@@ -302,10 +333,16 @@ const topsortEs = {
   ...topsortProject,
   category: 'Liderazgo de diseño · Marca y sistemas de producto',
   skills: ['Liderazgo de diseño', 'Estrategia de marca', 'Diseño de producto', 'Sistemas de diseño'],
-  cover: { image: topsortCover, alt: 'Degradados suaves en azul y lavanda de la exploración de marca de Topsort' },
+  cover: { image: topsortCover, alt: 'Persona saltando con globos rosados sobre un cielo azul' },
   website: { label: 'Visitar Topsort', href: 'https://www.topsort.com/' },
   body: 'Como Design Lead en Topsort, trabajé en convertir la identidad de marca en un sistema para marketing y producto. El desafío era darle coherencia a una familia de herramientas de comercio en crecimiento y facilitar el uso de interfaces con mucha información.',
   sections: [
+    {
+      anchor: 'previous-brand',
+      title: 'La identidad anterior',
+      paragraphs: ['La identidad anterior usaba azules y naranjas saturados, interfaces oscuras y un logotipo angular. Revisar juntas las piezas de campaña y la navegación ayudó a ver dónde funcionaba ese lenguaje expresivo y dónde las pantallas con más información necesitaban una jerarquía más tranquila.'],
+      image: { image: topsortPreviousBrand, alt: 'Piezas de campaña, navegación oscura y logotipo anterior de Topsort', caption: 'La identidad antes de la renovación' },
+    },
     {
       anchor: 'brand',
       title: 'Una marca en más puntos de contacto',
@@ -316,6 +353,18 @@ const topsortEs = {
       image: { image: topsortBrand, alt: 'Exploración de la identidad visual de Topsort con variantes del logotipo y paleta de color', caption: 'Exploración de la identidad visual de Topsort' },
     },
     {
+      anchor: 'moodboard',
+      title: 'Exploración de la dirección visual',
+      paragraphs: ['El tablero de referencias exploró cómo podía cambiar el tono según el contexto. Los degradados suaves y las nubes acercaban a Tomi, las referencias rosadas le daban a Toppie una paleta más enérgica y los cielos nocturnos ayudaron a definir el lenguaje más oscuro de T-Brain.'],
+      image: { image: topsortMoodboard, alt: 'Tablero de referencias con paletas de color, nubes y cielos nocturnos', caption: 'Exploración visual para Tomi, Toppie y T-Brain' },
+    },
+    {
+      anchor: 'campaigns',
+      title: 'La identidad en campañas',
+      paragraphs: ['Exploré cómo combinar fotografía, tipografía con degradados y personajes en las piezas de campaña. La foto del salto aportaba una escena humana al hablar de descubrimiento, mientras que las piezas con personajes daban énfasis a mensajes distintos dentro de la misma identidad.'],
+      image: { image: topsortCampaigns, alt: 'Piezas de campaña con la foto del salto, titulares con degradados y personajes', caption: 'Exploraciones de campaña con la nueva identidad' },
+    },
+    {
       anchor: 'product',
       title: 'De la marca al dashboard',
       paragraphs: [
@@ -324,11 +373,19 @@ const topsortEs = {
       image: { image: topsortDashboard, alt: 'Concepto del dashboard de Topsort con navegación y un flujo de configuración de campaña', caption: 'La nueva dirección visual aplicada a un flujo de campañas' },
     },
     {
+      anchor: 'product-experience',
+      title: 'Inicio de sesión y dashboard',
+      paragraphs: ['La pantalla de inicio de sesión da espacio a los degradados suaves y a la ilustración del personaje. En el dashboard, la prioridad pasa a los gráficos, los estados de campaña y los accesos directos. Las dos pantallas comparten el lenguaje visual con distinta intensidad.'],
+      image: { image: topsortExperience, alt: 'Dashboard y pantalla de inicio de sesión de Topsort con el personaje Tomi', caption: 'El sistema visual en el inicio de sesión y el dashboard' },
+    },
+    {
       anchor: 'foundations',
       title: 'Bases compartidas de diseño',
       paragraphs: [
         'Trabajamos con tokens de diseño, componentes básicos y reutilizables, y patrones compartidos para extender las decisiones entre funcionalidades. Estas bases también le dieron a ingeniería y al trabajo asistido por IA un conjunto común de reglas. El objetivo era que el producto fuera más claro para los clientes y que diseño e ingeniería tuvieran que resolver menos decisiones de interfaz desde cero.',
+        'Los ejemplos muestran degradados con nombres para distintos contextos y patrones compartidos para la navegación, los menús de cuenta y el cambio entre las vistas de marketplace y vendedor.',
       ],
+      image: { image: topsortComponents, alt: 'Tokens de diseño, estados de navegación y menús de cuenta de Topsort', caption: 'Tokens de color y componentes reutilizables de navegación' },
     },
   ],
 };
