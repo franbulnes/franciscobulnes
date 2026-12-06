@@ -208,7 +208,7 @@ function App() {
               <DialogTrigger asChild><a className="project-row" href={`#${p.id}`} lang={p.language}>
                 <span className="project-number">
                   {p.year && <time dateTime={p.year}>{p.year}</time>}
-                  {p.logo && <img className="project-logo" src={p.logo} alt="" width="48" height="48" />}
+                  {p.logo && <img className="project-logo" src={p.logo} alt="" width="32" height="32" />}
                 </span>
                 <div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>

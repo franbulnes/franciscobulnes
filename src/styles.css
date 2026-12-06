@@ -93,8 +93,8 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .skeleton-category { width: min(38%, 118px); height: 6px; margin-top: 7px; background: #e6e6e3; }
 .skeleton-date { width: 37px; height: 6px; flex: 0 0 37px; }
 .projects-empty-label { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: #888; font-size: 13px; letter-spacing: .01em; pointer-events: none; }
-.project-number { display: flex; align-items: center; gap: 8px; width: 88px; flex-shrink: 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.project-logo { display: block; width: 48px; height: 48px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; object-fit: contain; }
+.project-number { display: flex; align-items: center; gap: 8px; width: 72px; flex-shrink: 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.project-logo { display: block; width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 7px; background: #fff; object-fit: contain; }
 .project-text { flex: 1; min-width: 0; }
 .project-text h3 { font-size: 13px; font-weight: 450; line-height: 1.45; transition: color 280ms cubic-bezier(.2, .65, .3, 1); }
 .project-text p { font-size: 10px; color: #999; line-height: 1.5; margin-top: 4px; }
@@ -213,8 +213,8 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
   .updated { font-size: 12px; }
   .section-heading h2 { font-size: 12px; }
   .project-row { gap: 10px; padding: 13px 0; }
-  .project-number { gap: 6px; width: 74px; font-size: 10px; }
-  .project-logo { width: 42px; height: 42px; border-radius: 8px; }
+  .project-number { gap: 6px; width: 60px; font-size: 10px; }
+  .project-logo { width: 28px; height: 28px; border-radius: 6px; }
   .project-text h3 { font-size: 12px; }
   .project-text p { font-size: 9px; }
   .project-date { font-size: 9px; }
