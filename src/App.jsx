@@ -206,7 +206,10 @@ function App() {
               <div className="projects-empty-label">{copy.projectsEmptyLabel}</div>
             </div> : <div className="project-list">{copy.projects.map((p) => <Dialog key={p.id} open={active?.id === p.id} onOpenChange={open => open ? setActive(p) : close()}>
               <DialogTrigger asChild><a className="project-row" href={`#${p.id}`} lang={p.language}>
-                {p.year ? <time className="project-number" dateTime={p.year}>{p.year}</time> : <span className="project-number" aria-hidden="true" />}
+                <span className="project-number">
+                  {p.year && <time dateTime={p.year}>{p.year}</time>}
+                  {p.logo && <img className="project-logo" src={p.logo} alt="" width="48" height="48" />}
+                </span>
                 <div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>
               <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={setLanguage} />

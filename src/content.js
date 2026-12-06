@@ -1,10 +1,12 @@
 import justoCover from './assets/projects/justo-cover.webp?progressive';
+import justoLogo from './assets/projects/justo-logo.webp';
 import justoSocialGrid from './assets/projects/justo-social-grid.webp?progressive';
 import justoWebsite from './assets/projects/justo-website.mp4';
 import justoWebsitePoster from './assets/projects/justo-website-poster.webp';
 import justoStandaloneApp from './assets/projects/justo-standalone-app.mp4';
 import justoStandaloneAppPoster from './assets/projects/justo-standalone-app-poster.webp';
 import cornershopCover from './assets/projects/cornershop-cover.webp?progressive';
+import cornershopLogo from './assets/projects/cornershop-logo.webp';
 import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
 import cornershopVerification from './assets/projects/cornershop-verification.webp?progressive';
 import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
@@ -16,6 +18,7 @@ const justoProject = {
   id: 'justo',
   title: 'Justo',
   year: '2025',
+  logo: justoLogo,
 };
 
 const justoEn = {
@@ -126,6 +129,7 @@ const cornershopProject = {
   id: 'cornershop',
   title: 'Cornershop by Uber',
   year: '2022',
+  logo: cornershopLogo,
 };
 
 const cornershopEn = {
