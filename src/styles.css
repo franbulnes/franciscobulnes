@@ -109,6 +109,7 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .time-dot { width: 3px; height: 3px; margin-right: 2px; border-radius: 50%; background: #aaa; }
 .local-time time { color: #888; }
 .flip-clock { display: inline-flex; justify-content: center; min-width: 30px; perspective: 70px; }
+.clock-period { margin-inline-start: 4px; }
 .flip-digit { display: inline-block; min-width: .58em; text-align: center; transform-origin: 50% 55%; backface-visibility: hidden; will-change: transform, opacity, filter; animation: clock-flip 150ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--flip-delay); }
 .flip-separator { display: inline-block; min-width: .38em; text-align: center; }
 @keyframes clock-flip {

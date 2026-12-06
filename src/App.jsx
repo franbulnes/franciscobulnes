@@ -68,9 +68,13 @@ function LocalClock({ locale }) {
     }, CLOCK_FLIP_INTERVAL);
     return () => { clearInterval(interval); clearInterval(flip); };
   }, []);
-  const actualTime = new Intl.DateTimeFormat(locale === 'es' ? 'es-CL' : 'en-GB', { timeZone: content[locale].timeZone, hour: '2-digit', minute: '2-digit' }).format(time);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: content[locale].timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h12' }).formatToParts(time);
+  const hour = parts.find(part => part.type === 'hour').value;
+  const minute = parts.find(part => part.type === 'minute').value;
+  const period = parts.find(part => part.type === 'dayPeriod').value;
+  const actualTime = `${hour}:${minute}`;
   const displayTime = actualTime.split('').map((character, index) => character === ':' || flipFrame >= CLOCK_FLIP_STEPS ? character : String((Number(character) + CLOCK_FLIP_STEPS - flipFrame + index * 2) % 10));
-  return <span className="local-time"><span className="time-dot" /><time className="flip-clock" dateTime={time.toISOString()} aria-label={actualTime}>{displayTime.map((character, index) => character === ':' ? <span className="flip-separator" key="separator">:</span> : <span className="flip-digit" style={{ '--flip-delay': `${index * 8}ms` }} key={`${index}-${flipFrame}`}>{character}</span>)}</time><span>{content[locale].location}</span></span>;
+  return <span className="local-time"><span className="time-dot" /><time className="flip-clock" dateTime={time.toISOString()} aria-label={`${actualTime} ${period}`}>{displayTime.map((character, index) => character === ':' ? <span className="flip-separator" key="separator">:</span> : <span className="flip-digit" style={{ '--flip-delay': `${index * 8}ms` }} key={`${index}-${flipFrame}`}>{character}</span>)}<span className="clock-period">{period}</span></time><span>{content[locale].location}</span></span>;
 }
 
 function WeatherCloud() {
@@ -143,6 +147,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
 function App() {
   const [language, setLanguage] = useState(() => window.localStorage.getItem('site-language-choice') || 'en');
   const copy = content[language];
+  const updatedDate = new Intl.DateTimeFormat(language === 'es' ? 'es-CL' : 'en-US', { dateStyle: 'long', timeZone: copy.timeZone }).format(new Date(__SITE_UPDATED_AT__));
   const [active, setActive] = useState(null);
   useEffect(() => {
     const sync = () => setActive(content[language].projects.find(e => e.id === window.location.hash.slice(1).split('/')[0]) || null);
@@ -152,11 +157,9 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem('site-language-choice', language);
-    document.title = 'Francisco Bulnes - Designer';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'es'
-      ? 'Un pequeño espacio para el diseño, los proyectos y las ideas de Fran Bulnes.'
-      : 'A small space for Fran Bulnes’s design work, projects, and ideas.');
-  }, [language]);
+    document.title = copy.pageTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', copy.pageDescription);
+  }, [language, copy]);
   const close = () => { setActive(null); window.history.replaceState(null, '', window.location.pathname + window.location.search); };
   return (
     <>
@@ -181,7 +184,7 @@ function App() {
         <div className="home-copy">
           <header className="site-header">
             {avatar && <div className="avatar-scene"><img src={sleepingMaltese} className="avatar-sleeping-dog" alt="" aria-hidden="true" /><ProgressiveImage image={avatar} alt={`${copy.avatarAlt} ${copy.name}`} className="site-avatar" loading="eager" fetchPriority="high" fallback="FB" /></div>}
-            <div className="profile-copy"><h1>{copy.name}</h1><p className="updated">{copy.updated}</p></div>
+            <div className="profile-copy"><h1>{copy.name}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
           </header>
           <main id="contenido">
           <section className="intro" aria-label={copy.sectionLabel}>
