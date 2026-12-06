@@ -50,7 +50,7 @@ const justoEn = {
     {
       anchor: 'standalone-app',
       title: 'Justo’s standalone app',
-      paragraphs: ['Justo’s standalone app carried forward the design decisions I made during the refresh. I simplified the interface, gave imagery more room, and made key information easier to scan. The recording shows how those choices came together in the app’s promotions and restaurant cards, where users can see ratings, delivery times, and fees as they browse.'],
+      paragraphs: ['For Justo’s standalone app, I helped shape the final design by setting guidelines for a simpler interface, giving imagery more room, and making key information easier to scan. I proposed how to apply those decisions to promotions and restaurant cards. The recording shows the result, including ratings, delivery times, and fees that users can see as they browse.'],
       video: { ...justoStandaloneAppVideo, caption: 'Screen recording of Justo’s standalone app' },
     },
     {
@@ -80,7 +80,7 @@ const justoEn = {
     {
       anchor: 'seccion-4',
       title: 'Social media and marketing',
-      paragraphs: ['I carried the new visual direction into Justo’s social feed. I simplified the grid and used AI-generated assets alongside restaurant photography, product screens, and customer stories. A clearer hierarchy helped give each post one main idea while keeping the feed recognizable as Justo.'],
+      paragraphs: ['For Justo’s social media grid, I defined visual guidelines and proposed the final direction for a simpler layout. I helped decide how to combine AI-generated assets with restaurant photography, product screens, and customer stories. The resulting hierarchy gave each post one main idea and kept the feed recognizable as Justo.'],
       image: { image: justoSocialGrid, alt: 'Grid of 24 Justo posts showing product features, restaurant photography, and customer stories', caption: 'Justo’s refreshed social media grid' },
     },
   ],
@@ -103,7 +103,7 @@ const justoEs = {
     {
       anchor: 'standalone-app',
       title: 'La app independiente de Justo',
-      paragraphs: ['La app independiente de Justo reflejó las decisiones de diseño que tomé durante la renovación. Simplifiqué la interfaz, le di más espacio a las imágenes e hice que la información clave fuera más fácil de encontrar. En la grabación se ve cómo esas decisiones llegaron a las promociones y las tarjetas de restaurantes, donde los usuarios pueden ver calificaciones, tiempos y costos de entrega mientras exploran.'],
+      paragraphs: ['Para la app independiente de Justo, definí lineamientos para simplificar la interfaz, dar más espacio a las imágenes y facilitar la lectura de la información clave. Propuse cómo aplicar esas decisiones en las promociones y las tarjetas de restaurantes. La grabación muestra el resultado: al explorar, los usuarios pueden ver calificaciones, tiempos y costos de entrega.'],
       video: { ...justoStandaloneAppVideo, caption: 'Grabación de pantalla de la app independiente de Justo' },
     },
     {
@@ -133,7 +133,7 @@ const justoEs = {
     {
       anchor: 'seccion-4',
       title: 'Redes sociales y marketing',
-      paragraphs: ['Llevé la nueva línea gráfica a las redes sociales de Justo. Simplifiqué la grilla y usé recursos generados con IA junto con fotografías de restaurantes, pantallas del producto e historias de clientes. Una jerarquía más clara permitió darle una idea principal a cada pieza y mantener una identidad reconocible en el conjunto.'],
+      paragraphs: ['Para la grilla de redes sociales de Justo, definí lineamientos visuales y propuse la dirección final para simplificar las composiciones. Participé en las decisiones sobre cómo combinar recursos generados con IA con fotografías de restaurantes, pantallas del producto e historias de clientes. La jerarquía resultante dio una idea principal a cada pieza y mantuvo una identidad reconocible en toda la grilla.'],
       image: { image: justoSocialGrid, alt: 'Grilla de 24 publicaciones de Justo con funciones del producto, fotos de restaurantes e historias de clientes', caption: 'La nueva grilla de redes sociales de Justo' },
     },
   ],
