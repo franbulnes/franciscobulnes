@@ -64,7 +64,7 @@ const justoEn = {
     {
       anchor: 'seccion-1',
       title: 'AI-powered inventory',
-      paragraphs: ['I worked on the design of Justo’s AI-powered inventory tool. Inventory made the broader promise of AI concrete. It gave the work a real question to address from the perspective of a restaurant team: how can AI help me keep track of stock during a busy day?'],
+      paragraphs: ['I worked on the design of Justo’s AI-powered inventory tool. Inventory made the broader promise of AI concrete. It gave the work a real question to address from the perspective of a restaurant team: how can AI help me keep track of stock during a busy day?', 'I visited La Birra and Just Burger to understand how their teams managed inventory day to day. I also visited Mama Chau’s to learn where the team ran into problems and explore which of those problems Justo’s AI could help solve.'],
     },
     {
       anchor: 'seccion-2',
@@ -117,7 +117,7 @@ const justoEs = {
     {
       anchor: 'seccion-1',
       title: 'Inventario con IA',
-      paragraphs: ['Trabajé en el diseño de la herramienta de inventario con IA de Justo. El inventario aterrizaba la promesa de la IA en una tarea concreta. La pregunta, desde el punto de vista del equipo de un restaurante, era cómo la IA podía ayudar a llevar el control del stock en medio de una jornada agitada.'],
+      paragraphs: ['Trabajé en el diseño de la herramienta de inventario con IA de Justo. El inventario aterrizaba la promesa de la IA en una tarea concreta. La pregunta, desde el punto de vista del equipo de un restaurante, era cómo la IA podía ayudar a llevar el control del stock en medio de una jornada agitada.', 'Visité La Birra y Just Burger para entender cómo sus equipos llevaban el inventario en el día a día. También fui a Mama Chau’s para conocer sus dificultades y explorar cuáles podía ayudar a resolver la IA de Justo.'],
     },
     {
       anchor: 'seccion-2',
