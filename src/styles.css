@@ -150,6 +150,7 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .dialog-toc a:is(:hover, [aria-current="location"]) { color: var(--body-color); }
 .dialog-anchor { scroll-margin-top: 40px; outline: none; }
 .dialog-article { max-width: 560px; margin: 0 auto; }
+.project-rights { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: #666; font-size: 12px; }
 .project-cover, .project-figure .progressive-image { border-radius: 12px; }
 .project-skills { margin-top: 22px; }
 .project-skills h3 { font-size: 13px; font-weight: 500; }
