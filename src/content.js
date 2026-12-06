@@ -5,6 +5,8 @@ import justoWebsite from './assets/projects/justo-website.mp4';
 import justoWebsitePoster from './assets/projects/justo-website-poster.webp';
 import justoStandaloneApp from './assets/projects/justo-standalone-app.mp4';
 import justoStandaloneAppPoster from './assets/projects/justo-standalone-app-poster.webp';
+import justoKiosk from './assets/projects/justo-kiosk.mp4';
+import justoKioskPoster from './assets/projects/justo-kiosk-poster.webp';
 import cornershopCover from './assets/projects/cornershop-cover.webp?progressive';
 import cornershopLogo from './assets/projects/cornershop-logo.webp';
 import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
@@ -13,6 +15,7 @@ import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
 
 const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
 const justoStandaloneAppVideo = { src: justoStandaloneApp, poster: justoStandaloneAppPoster, width: 720, height: 1564 };
+const justoKioskVideo = { src: justoKiosk, poster: justoKioskPoster, width: 480, height: 848 };
 
 const justoProject = {
   id: 'justo',
@@ -62,6 +65,7 @@ const justoEn = {
     {
       anchor: 'seccion-3',
       title: 'Restaurant self-service kiosk',
+      video: { ...justoKioskVideo, caption: 'Justo’s restaurant self-service kiosk' },
       paragraphs: ['I worked on the interface for a self-service kiosk that lets guests place orders inside the restaurant. Designing for a shared screen meant thinking about someone using it for the first time, often while others were waiting. I focused on making it easy to browse the menu, review a selection, and see what to do next.'],
     },
     {
@@ -114,6 +118,7 @@ const justoEs = {
     {
       anchor: 'seccion-3',
       title: 'Tótem de autoatención',
+      video: { ...justoKioskVideo, caption: 'Tótem de autoatención de Justo' },
       paragraphs: ['Trabajé en la interfaz de un tótem que permite hacer pedidos dentro del restaurante. Diseñar para una pantalla compartida implicaba pensar en alguien que la usa por primera vez, muchas veces con otras personas esperando. Me enfoqué en que fuera fácil recorrer el menú, revisar la selección y entender cómo seguir.'],
     },
     {
