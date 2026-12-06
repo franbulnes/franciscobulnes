@@ -9,12 +9,12 @@ const stylesheet = html.match(/<link[^>]+href="([^"]+\.css)"[^>]*>/);
 if (!script || !stylesheet) throw new Error('Build assets were not found. Run npm run build first.');
 const asset = (url) => resolve(root, buildDirectory, url.replace(/^\//, ''));
 let js = await readFile(asset(script[1]), 'utf8');
-const imageTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif' };
+const mediaTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 for (const file of await readdir(resolve(root, buildDirectory, 'assets'))) {
   const extension = file.slice(file.lastIndexOf('.')).toLowerCase();
-  if (!imageTypes[extension]) continue;
+  if (!mediaTypes[extension]) continue;
   const bytes = await readFile(resolve(root, buildDirectory, 'assets', file));
-  js = js.replaceAll(`/assets/${file}`, `data:${imageTypes[extension]};base64,${bytes.toString('base64')}`);
+  js = js.replaceAll(`/assets/${file}`, `data:${mediaTypes[extension]};base64,${bytes.toString('base64')}`);
 }
 let css = await readFile(asset(stylesheet[1]), 'utf8');
 const font = await readFile(resolve(root, 'public/fonts/inter-latin-wght-normal.woff2'));

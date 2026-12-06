@@ -17,7 +17,7 @@ Agentation está disponible en desarrollo y en la exportación de revisión. La 
 
 Edita `src/content.js` para actualizar los dos idiomas. Mantén la estructura sincronizada y conserva el mismo `id` para cada proyecto en ambas versiones. Los textos con enlaces se escriben como segmentos `{ text, href }`; los párrafos sin enlace pueden ser un único segmento.
 
-Los proyectos son arreglos vacíos por ahora. Cuando agregues uno, crea su contenido en `es.projects` y `en.projects`, con títulos, fechas, cuerpo y secciones traducidos. Al agregar la primera entrada, el estado «En construcción» / «Coming soon» se reemplaza automáticamente por la lista. Cada proyecto puede declarar tres dibujos fijos en `doodles`; usa dibujos distintos para cada proyecto y elige tonos `ink`, `blue` o `pink`.
+Agrega cada proyecto a `es.projects` y `en.projects`. Si un proyecto debe mostrarse en un solo idioma, comparte la misma entrada en ambos arreglos e indica su idioma en `language`. Cada proyecto puede declarar tres dibujos fijos en `doodles`. Usa dibujos distintos para cada proyecto y elige tonos `ink`, `blue` o `pink`.
 
 Las notas también están en `src/content.js`; actualmente no se muestran en la página.
 

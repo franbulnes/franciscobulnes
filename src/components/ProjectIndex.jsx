@@ -16,8 +16,7 @@ export function useProjectIndex(entry, open, copy) {
   const selectedByNavigation = useRef(null);
   const sections = useMemo(() => [
     { id: `${entry.id}-introduccion`, title: copy.projectIntroduction },
-    { id: `${entry.id}-punto-de-partida`, title: copy.projectStartingPoint },
-    ...(entry.sections || []).map((section, index) => ({ id: `${entry.id}-seccion-${index + 1}`, title: section.title })),
+    ...(entry.sections || []).map(section => ({ id: `${entry.id}-${section.anchor}`, title: section.title })),
   ], [entry, copy]);
   const [activeSection, setActiveSection] = useState(sections[0].id);
 
