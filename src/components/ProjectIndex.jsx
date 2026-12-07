@@ -45,7 +45,11 @@ export function useProjectIndex(entry, open, copy) {
         update();
       };
       readHash();
-      const manualScroll = () => { selectedByNavigation.current = null; update(); };
+      const manualScroll = event => {
+        if (event.type !== 'wheel' && event.target.closest('.dialog-sidebar')) return;
+        selectedByNavigation.current = null;
+        update();
+      };
       container.addEventListener('scroll', update, { passive: true });
       container.addEventListener('wheel', manualScroll, { passive: true });
       container.addEventListener('touchstart', manualScroll, { passive: true });
@@ -82,6 +86,19 @@ export default function ProjectIndex({ entry, sections, activeSection, navigate,
     toc.addEventListener('scroll', update, { passive: true });
     return () => { cancelAnimationFrame(frame); observer.disconnect(); toc.removeEventListener('scroll', update); };
   }, [sections]);
+
+  useEffect(() => {
+    const toc = tocRef.current;
+    const activeLink = toc?.querySelector('[aria-current="location"]');
+    if (!activeLink || !window.matchMedia('(max-width: 760px)').matches) return;
+
+    const tocBounds = toc.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    toc.scrollTo({
+      left: toc.scrollLeft + linkBounds.left - tocBounds.left - (toc.clientWidth - linkBounds.width) / 2,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }, [activeSection, sections]);
 
   return (
     <aside className="dialog-sidebar">
