@@ -394,6 +394,7 @@ const topsortEs = {
 export const content = {
   es: {
     languageLabel: 'Idioma',
+    cvButton: 'CV',
     cvLabel: 'Ver CV (PDF, se abre en otra pestaña)',
     projectSkills: 'Habilidades',
     projectRights: 'Las marcas, los logotipos y los materiales visuales de este caso pertenecen a sus respectivas empresas y titulares de derechos.',
@@ -405,9 +406,9 @@ export const content = {
     introduction: 'Diseño cosas para la pantalla y, a veces, para fuera de ella.',
     biography: [
       [
-        { text: 'Nacído y criado en Santiago de Chile (donde vivo actualmente). Hoy trabajo en ' },
+        { text: 'Nací y crecí en Santiago de Chile, donde sigo viviendo. Mi último rol fue en ' },
         { text: 'Topsort', href: 'https://www.topsort.com' },
-        { text: ' como Lider de Diseño.' },
+        { text: ' como líder de diseño, donde lideré un equipo de cuatro diseñadores.' },
       ],
       [
         { text: 'Anteriormente trabajé en ' },
@@ -457,7 +458,8 @@ export const content = {
   },
   en: {
     languageLabel: 'Language',
-    cvLabel: 'View CV (PDF, opens in a new tab)',
+    cvButton: 'Résumé',
+    cvLabel: 'View résumé (PDF, opens in a new tab)',
     projectSkills: 'Skills',
     projectRights: 'The trademarks, logos, and visual materials in this case study belong to their respective companies and rights holders.',
     avatarAlt: 'Avatar of',
@@ -468,9 +470,9 @@ export const content = {
     introduction: 'I design things for screens and, sometimes, beyond them.',
     biography: [
       [
-        { text: 'Born and raised in Santiago, Chile, where I still live. I currently work at ' },
+        { text: 'Born and raised in Santiago, Chile, where I still live. Most recently, I worked at ' },
         { text: 'Topsort', href: 'https://www.topsort.com' },
-        { text: ' as a Design Lead.' },
+        { text: ' as Design Lead, where I led a team of four designers.' },
       ],
       [
         { text: 'Previously, I worked at ' },

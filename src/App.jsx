@@ -9,7 +9,8 @@ import ProgressiveImage from './components/ProgressiveImage';
 import ProjectIndex, { useProjectIndex } from './components/ProjectIndex';
 import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog';
 import './styles.css';
-import cvUrl from './assets/francisco-bulnes-cv.pdf?url';
+import resumeEnUrl from './assets/francisco-bulnes-resume-en.pdf?url';
+import cvEsUrl from './assets/francisco-bulnes-cv-es.pdf?url';
 import sleepingMaltese from './assets/photos/sleeping-maltese.webp';
 
 const showAgentation = import.meta.env.DEV || import.meta.env.MODE === 'review';
@@ -172,12 +173,12 @@ function App() {
             <LanguageSwitch label={copy.languageLabel} language={language} onChange={setLanguage} />
             <a
               className="cv-link"
-              href={cvUrl}
+              href={language === 'es' ? cvEsUrl : resumeEnUrl}
               target="_blank"
               rel="noreferrer"
               onClick={openEmbeddedCv}
               aria-label={copy.cvLabel}
-            >CV</a>
+            >{copy.cvButton}</a>
           </div>
           <SocialLinks />
         </div>
