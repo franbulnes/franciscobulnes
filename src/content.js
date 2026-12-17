@@ -21,6 +21,146 @@ import cornershopLogo from './assets/projects/cornershop-logo.webp';
 import cornershopFlow from './assets/projects/cornershop-flow.webp?progressive';
 import cornershopVerification from './assets/projects/cornershop-verification.gif?progressive';
 import cornershopSpid from './assets/projects/cornershop-spid.webp?progressive';
+import auroraLogo from './assets/projects/aurora-logo.webp';
+import auroraCover from './assets/projects/aurora-cover.webp?progressive';
+import auroraChange from './assets/projects/aurora-change.webp?progressive';
+import auroraTrip from './assets/projects/aurora-trip.webp?progressive';
+import auroraPhone from './assets/projects/aurora-phone.mp4';
+import auroraPhonePoster from './assets/projects/aurora-phone-poster.webp';
+import auroraDesktop from './assets/projects/aurora-imac.mp4';
+import auroraDesktopPoster from './assets/projects/aurora-imac-poster.webp';
+
+const auroraProject = {
+  id: 'aurora',
+  title: 'Aurora',
+  year: '2026',
+  logo: auroraLogo,
+};
+
+const auroraPhoneVideo = { device: 'phone', src: auroraPhone, poster: auroraPhonePoster, width: 792, height: 1512 };
+const auroraDesktopVideo = { device: 'imac', src: auroraDesktop, poster: auroraDesktopPoster, width: 1920, height: 1080 };
+
+const auroraEs = {
+  ...auroraProject,
+  category: 'Diseño de producto y accesibilidad en salud',
+  skills: ['UX/UI', 'Diseño de interacción', 'Accesibilidad', 'Prototipado', 'Front-end'],
+  cover: { image: auroraCover, alt: 'Aurora y la guía de preparación de Elena en un celular' },
+  website: { label: 'Probar Aurora con datos de ejemplo', href: 'https://franciscobulnes.cl/aurora/' },
+  body: 'Si me operan el 12 de enero a las 8:30 de la mañana y tengo que dejar de comer ocho horas antes, ¿a qué hora es mi última comida? Con esa pregunta empecé a diseñar Aurora, una guía para preparar una cirugía ambulatoria. Quería que alguien que usa poco el celular pudiera abrir su guía y leer directamente “Desde las 00:30 del 12 de enero sin comer”.',
+  sections: [
+    {
+      anchor: 'guia',
+      title: 'El próximo paso',
+      paragraphs: [
+        'Mi primera idea fue una agenda semanal. El problema aparecía si Elena abría la guía el día antes de su cirugía. ¿Cómo iba a saber que tenía que volver a la semana anterior para encontrar una indicación que le quedaba pendiente?',
+        'Decidí darle el primer espacio de la pantalla a esa tarea. Al marcarla como hecha, se tacha y se abre la siguiente. Dejé el resto de los pasos en orden, con la hora siempre visible, para que fuera fácil volver atrás si se equivocaba.',
+      ],
+      video: { ...auroraPhoneVideo, caption: 'La preparación de Elena en el celular, desde el primer paso hasta la coordinación del traslado con Rosa.' },
+    },
+    {
+      anchor: 'fecha',
+      title: 'Cambio de fecha',
+      paragraphs: [
+        'Al mover la cirugía de Elena al día siguiente a las 10:00, también cambiaban las horas que ya podía haber anotado. Diseñé un aviso con las dos fechas y llevé la comparación a cada paso. Así, al revisar la hora de llegada, podía ver que había pasado de las 6:30 a las 8:00 sin tener que buscar el mensaje original.',
+      ],
+      image: { image: auroraChange, alt: 'El ayuno cambia de las 00:30 a las 02:00 y la llegada de las 06:30 a las 08:00 del día siguiente.', caption: 'Detalle de dos pasos que se recalculan al reprogramar la cirugía.' },
+    },
+    {
+      anchor: 'traslado',
+      title: 'Quién la acompaña',
+      paragraphs: [
+        'Para Rosa, la hija de Elena, la pregunta era otra. ¿A qué hora tenemos que salir de la casa? En su versión de la guía puse el traslado primero. Al elegir entre auto, bus o caminata, cambia la hora de salida y se mantiene la de llegada.',
+        'Dejé los pasos en modo de lectura para que solo Elena pudiera confirmar lo que había hecho. También separé el resumen que se puede compartir de los archivos del centro. El código de acceso y los documentos quedan fuera del resumen.',
+      ],
+      image: { image: auroraTrip, alt: 'Guía de Rosa junto al mapa con las opciones de transporte, la salida de casa y la llegada al centro.', caption: 'La vista de acompañante y la planificación del viaje con tiempos simulados.' },
+    },
+    {
+      anchor: 'enfermeria',
+      title: 'Enfermería',
+      paragraphs: [
+        'Para diseñar el tablero de enfermería partí de una decisión que el equipo tenía que tomar al empezar el día. ¿A quién conviene llamar primero? Destaqué a las personas a menos de 24 horas de su cirugía que todavía tenían un paso crítico sin confirmar.',
+        'Separé lo que marcó el paciente de lo que revisó enfermería. Cuando Isabel confirma su último paso crítico, por ejemplo, su caso pasa a Resueltos aunque todavía le queden otras tareas. El equipo puede seguir los mismos casos en una lista o mover las tarjetas entre columnas.',
+      ],
+      video: { ...auroraDesktopVideo, caption: 'El seguimiento en escritorio. La lista y el tablero muestran el mismo avance.' },
+    },
+    {
+      anchor: 'documentos',
+      title: 'Los documentos',
+      paragraphs: [
+        'Al subir un archivo, enfermería tenía que volver a escribir datos que muchas veces ya estaban en el documento. Incorporé un lector de texto que sugiere el código de cirugía y el nombre que verá el paciente. Dejé ambos campos editables para que la persona que publica el archivo pueda revisarlos antes de compartirlo.',
+      ],
+    },
+    {
+      anchor: 'prototipo',
+      title: 'Probar el diseño',
+      paragraphs: [
+        'Construí el prototipo en React con ayuda de Codex. Al probarlo en una pantalla de 360 píxeles con el texto al 200 %, vi que el menú ocupaba demasiado espacio. Lo reduje a un botón que sigue a la persona mientras recorre el plan. También probé el flujo con teclado y revisé el contraste y los estados con axe.',
+        'Para recorrer la demo, abre los códigos de ejemplo y elige a Elena. Desde su perfil puedes cambiar de rol o simular una nueva fecha. La demo guarda el avance en el navegador y usa datos ficticios. Las indicaciones son solo ejemplos.',
+      ],
+    },
+  ],
+};
+
+const auroraEn = {
+  ...auroraProject,
+  category: 'Product Design & Accessibility in Healthcare',
+  skills: ['UX/UI', 'Interaction design', 'Accessibility', 'Prototyping', 'Front-end'],
+  cover: { image: auroraCover, alt: 'Aurora and Elena’s preparation guide on a phone' },
+  website: { label: 'Try Aurora with sample data (in Spanish)', href: 'https://franciscobulnes.cl/aurora/' },
+  body: 'If my surgery is at 8:30 a.m. on January 12 and I need to stop eating eight hours earlier, when can I have my last meal? That question was the starting point for Aurora, a guide I designed for people preparing for outpatient surgery. I wanted someone who rarely uses a smartphone to open their guide and see exactly when to stop eating, down to the date and time. In Elena’s example, that’s 12:30 a.m. on January 12.',
+  sections: [
+    {
+      anchor: 'guia',
+      title: 'The next step',
+      paragraphs: [
+        'My first idea was a weekly calendar. Then I pictured Elena opening the guide the day before surgery. How would she know to look back a week for a step she’d missed?',
+        'I gave the earliest unfinished task the most space on the screen. Checking it off crosses it out and opens the next one. I kept the steps in order and left the times visible so Elena could easily go back and correct a mistake.',
+      ],
+      video: { ...auroraPhoneVideo, caption: 'Elena’s guide on a phone, from the first step to planning the trip with her daughter, Rosa.' },
+    },
+    {
+      anchor: 'fecha',
+      title: 'A change of date',
+      paragraphs: [
+        'Moving Elena’s surgery to 10 a.m. the following day changed times she might already have written down. I put both dates in a notice and carried the comparison through to each step. When she checked her arrival time, she could see it had moved from 6:30 to 8 a.m. without digging up the original message.',
+      ],
+      image: { image: auroraChange, alt: 'The fasting time moves from 12:30 to 2 a.m. and arrival from 6:30 to 8 a.m. the following day.', caption: 'Two steps recalculated when the surgery moves to a new date.' },
+    },
+    {
+      anchor: 'traslado',
+      title: 'Planning the trip',
+      paragraphs: [
+        'Elena’s daughter, Rosa, had a different question. What time do we need to leave home? I put the trip first in her guide. Choosing between driving, taking the bus and walking changes the departure time while keeping the arrival time fixed.',
+        'I made the checklist read-only for Rosa so only Elena could confirm what she’d done. I also separated the shareable summary from the clinic’s files. The access code and documents stay out of the summary.',
+      ],
+      image: { image: auroraTrip, alt: 'Rosa’s guide alongside a map, transport options and departure and arrival times.', caption: 'The companion view and a trip planned with simulated travel times.' },
+    },
+    {
+      anchor: 'enfermeria',
+      title: 'Nursing follow-up',
+      paragraphs: [
+        'I designed the nursing board around a decision the team faces at the start of the day. Who should we call first? I highlighted patients with surgery less than 24 hours away who still had a critical step to confirm.',
+        'I kept patient confirmations separate from the team’s reviews. When Isabel confirms her last critical step, for example, her case moves to Resolved even if she still has other tasks left. Nurses can follow the same cases in a list or move cards between columns.',
+      ],
+      video: { ...auroraDesktopVideo, caption: 'The desktop workflow. The list and board reflect the same progress.' },
+    },
+    {
+      anchor: 'documentos',
+      title: 'Clinic documents',
+      paragraphs: [
+        'When uploading a file, nurses had to retype details that were often already in the document. I added text recognition to suggest the surgery code and the file name the patient would see. Both fields stay editable so the person uploading the file can review them before sharing it.',
+      ],
+    },
+    {
+      anchor: 'prototipo',
+      title: 'Testing the design',
+      paragraphs: [
+        'I built the React prototype with Codex. On a 360-pixel screen with text at 200%, the navigation took up too much space. I collapsed it into a single button that stays within reach as the person scrolls. I also tested the flow with a keyboard and ran accessibility checks with axe.',
+        'To try the Spanish demo, open “Códigos de ejemplo” and choose Elena. Her profile menu lets you switch roles or simulate a change of date. Progress stays in your browser. The patients are fictional and the sample instructions are for demonstration only.',
+      ],
+    },
+  ],
+};
 
 const justoWebsiteVideo = { src: justoWebsite, poster: justoWebsitePoster, width: 1280, height: 708 };
 const justoStandaloneAppVideo = { src: justoStandaloneApp, poster: justoStandaloneAppPoster, width: 720, height: 1564 };
@@ -443,13 +583,13 @@ export const content = {
     skipLink: 'Saltar al contenido',
     updated: 'Actualizado el',
     pageTitle: 'Francisco Bulnes | Design Lead y diseñador de producto',
-    pageDescription: 'Francisco (Fran) Bulnes es Design Lead y diseñador de producto en Santiago, Chile. Casos de UX/UI, sistemas de diseño y estrategia de marca para Topsort, Justo y Cornershop by Uber.',
+    pageDescription: 'Francisco (Fran) Bulnes es Design Lead y diseñador de producto en Santiago, Chile. Casos de UX/UI, sistemas de diseño y estrategia de marca en Aurora, Topsort, Justo y Cornershop by Uber.',
     closeDialog: 'Cerrar detalle',
     home: 'Volver al inicio',
     projectSections: 'Secciones de',
     projectIntroduction: 'Introducción',
     projectImageUnavailable: 'Imagen no disponible',
-    projects: [topsortEs, justoEs, cornershopEs],
+    projects: [auroraEs, topsortEs, justoEs, cornershopEs],
     notes: [
       { id: 'nota-uno', title: 'Sobre hacer espacio para lo inesperado', date: '12 oct, 2026', readingTime: '3 min', body: 'Hay días en los que la mejor idea aparece justo cuando dejamos de buscarla.', details: 'Este texto es un placeholder para una futura nota. Aquí podremos escribir sobre el proceso creativo, compartir una observación o guardar algo que merezca una segunda mirada.', type: 'note' },
       { id: 'nota-dos', title: 'Las cosas pequeñas también cuentan', date: '28 sep, 2026', readingTime: '2 min', body: 'Un detalle casi invisible puede cambiar cómo se siente una experiencia entera.', details: 'Una nota de ejemplo sobre prestar atención: a los espacios, a los silencios y a las pequeñas decisiones que hacen que algo se sienta bien.', type: 'note' },
@@ -507,13 +647,13 @@ export const content = {
     skipLink: 'Skip to content',
     updated: 'Updated',
     pageTitle: 'Francisco Bulnes | Design Lead & Product Designer',
-    pageDescription: 'Francisco (Fran) Bulnes is a Design Lead and product designer in Santiago, Chile. Explore UX/UI, design systems, and brand strategy case studies for Topsort, Justo, and Cornershop by Uber.',
+    pageDescription: 'Francisco (Fran) Bulnes is a Design Lead and product designer in Santiago, Chile. Explore UX/UI, design systems, and brand strategy case studies including Aurora, Topsort, Justo, and Cornershop by Uber.',
     closeDialog: 'Close project details',
     home: 'Back to Home',
     projectSections: 'Sections in',
     projectIntroduction: 'Introduction',
     projectImageUnavailable: 'Image unavailable',
-    projects: [topsortEn, justoEn, cornershopEn],
+    projects: [auroraEn, topsortEn, justoEn, cornershopEn],
     notes: [
       { id: 'note-one', title: 'Making room for the unexpected', date: 'Oct 12, 2026', readingTime: '3 min', body: 'Some days, the best idea shows up just after we stop looking for it.', details: 'This is sample copy for a future note. It can hold a thought about the creative process, an observation, or something worth a second look.', type: 'note' },
       { id: 'note-two', title: 'Small things matter too', date: 'Sep 28, 2026', readingTime: '2 min', body: 'A nearly invisible detail can change how an entire experience feels.', details: 'A sample note about paying attention to spaces, pauses, and the small decisions that make something feel right.', type: 'note' },

@@ -82,6 +82,28 @@ function WeatherCloud() {
   return <span className="footer-weather" aria-hidden="true">☁︎</span>;
 }
 
+function ProjectVideo({ video }) {
+  const player = (
+    <video
+      src={video.src}
+      poster={video.poster}
+      width={video.width}
+      height={video.height}
+      aria-label={video.caption}
+      controls
+      playsInline
+      preload="none"
+    />
+  );
+
+  if (!video.device) return player;
+  return (
+    <div className={`device-stage device-${video.device}`}>
+      <div className="device-shell">{player}</div>
+    </div>
+  );
+}
+
 function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
   const { scrollRef, sections, activeSection, navigate } = useProjectIndex(entry, open, copy);
   return (
@@ -121,17 +143,8 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                   </figure>
                 )}
                 {section.video && (
-                  <figure className={section.video.height > section.video.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
-                    <video
-                      src={section.video.src}
-                      poster={section.video.poster}
-                      width={section.video.width}
-                      height={section.video.height}
-                      aria-label={section.video.caption}
-                      controls
-                      playsInline
-                      preload="none"
-                    />
+                  <figure className={!section.video.device && section.video.height > section.video.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
+                    <ProjectVideo video={section.video} />
                     <figcaption>{section.video.caption}</figcaption>
                   </figure>
                 )}

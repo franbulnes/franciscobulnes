@@ -161,6 +161,72 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .project-figure-portrait { max-width: 340px; margin-inline: auto; }
 .project-figure video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--line); }
 .project-figure figcaption { color: #777; font-size: 12px; margin-top: 8px; }
+
+/* Device shells scale with the article. Native video controls stay inside the screen. */
+.device-stage {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(140deg, #eaf5fc, #cfebfa 58%, #d4f1ec);
+  container-type: inline-size;
+}
+.device-shell { position: relative; }
+.device-stage video { background: white; border-radius: 0; }
+.device-stage video:focus-visible { outline: 3px solid #006488; outline-offset: -3px; }
+.device-stage video:fullscreen { object-fit: contain; background: black; }
+.device-phone { padding: 6% 0; }
+.device-phone .device-shell {
+  width: min(82%, 280px);
+  border: 3px solid #7c858c;
+  border-radius: 15% / 7%;
+  overflow: hidden;
+  background: white;
+  box-shadow: inset 0 0 0 7px #131417, 0 15px 30px -8px #1d476d47, 0 0 0 1px #34383a;
+  padding: min(11cqw, 38px) 7px min(7cqw, 25px);
+}
+.device-phone .device-shell::before, .device-phone .device-shell::after {
+  content: '';
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  height: 3.4%;
+  border-radius: 30px;
+  background: #121315;
+  top: 2.4%;
+  pointer-events: none;
+}
+.device-phone .device-shell::after { height: .75%; top: auto; bottom: 2.2%; }
+.device-imac { padding: 6% 3% 18%; background: linear-gradient(145deg, #eff4fb, #d8e5f4 65%, #cedded); }
+.device-imac .device-shell {
+  width: 100%;
+  padding: 2.6% 2% 9%;
+  border-radius: 3% / 4.4%;
+  border: 1px solid #9daebd;
+  background: radial-gradient(circle at 50% 1.9%, #202934 .38%, transparent .54%),
+              linear-gradient(#fafbfc 87%, #b8cad9 87%, #cfdae5);
+  box-shadow: 0 9px 22px -8px #18345752, inset 0 0 0 1px #ffffff80;
+}
+.device-imac .device-shell::before, .device-imac .device-shell::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 40%;
+  width: 20%;
+  height: 15%;
+  background: linear-gradient(#879aab, #c3d2e0 47%, #e2eaf1 85%, #a3b6c9);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+.device-imac .device-shell::after {
+  top: 114%;
+  left: 36%;
+  width: 28%;
+  height: 1.8%;
+  border-radius: 40% 40% 3px 3px;
+  background: linear-gradient(#e1eaf3 45%, #a4b6c7 80%, #859bad);
+  box-shadow: 0 3px 5px #324e723d;
+}
+
 .dialog-language-switch { position: absolute; top: 17px; right: 56px; z-index: 4; border-color: var(--line); background: var(--body-bg); box-shadow: none; }
 .dialog-doodles { position: absolute; inset: 0; pointer-events: none; }
 .dialog-doodle { position: absolute; width: 92px; height: auto; }
