@@ -1,0 +1,2118 @@
+diff --git a/public/assets/documents.mjs b/public/assets/documents.mjs
+index c9973c8..b5eacd6 100644
+--- a/public/assets/documents.mjs
++++ b/public/assets/documents.mjs
+@@ -1,6 +1,6 @@
+ function openDocuments() {
+   return new Promise((resolve, reject) => {
+-    const request = indexedDB.open('guia-aurora-documentos', 1);
++    const request = indexedDB.open('aurora-portfolio-en-documents', 1);
+     request.onupgradeneeded = () => request.result.createObjectStore('documents', { keyPath: 'id' });
+     request.onsuccess = () => resolve(request.result);
+     request.onerror = () => reject(request.error);
+diff --git a/public/assets/follow-up.mjs b/public/assets/follow-up.mjs
+index 54dbcc0..3fc3eb5 100644
+--- a/public/assets/follow-up.mjs
++++ b/public/assets/follow-up.mjs
+@@ -2,9 +2,9 @@ import { needsHelp, chileInstant, buildPlan } from './plan.mjs';
+ 
+ // Extra codes let a phone open an actual CA7 case without conflating patient IDs.
+ const demos = {
+-  'PAC-063': ['CIR-0063', 'Isabel Soto', 'Lucía', 'hija'],
+-  'PAC-067': ['CIR-0067', 'Ricardo Díaz', 'Julia', 'hermana'],
+-  'PAC-070': ['CIR-0070', 'Teresa Vidal', 'Diego', 'hijo'],
++  'PAC-063': ['CIR-0063', 'Isabel Soto', 'Lucía', "daughter"],
++  'PAC-067': ['CIR-0067', 'Ricardo Díaz', 'Julia', "sister"],
++  'PAC-070': ['CIR-0070', 'Teresa Vidal', 'Diego', "son"],
+ };
+ export function guides(sample, changes, changed) {
+   const extra = sample.lista_enfermera.pacientes
+@@ -112,13 +112,13 @@ const withMark = (list, step, done) =>
+ export function applyEvent(data, flow, event) {
+   const { id, kind, step, done, status } = event;
+   const patient = data.patients.find((p) => p.paciente_id === id);
+-  if (!patient) throw Error('Código inválido');
++  if (!patient) throw Error("Invalid code");
+   const procedure = data.procedures.find((p) => p.procedimiento_id === patient.procedimiento_id);
+   const next = { ...flow, version: flow.version + 1 };
+   const state = flow.work[id] || { status: 'pending', checked: [] };
+   if (kind === 'mark') {
+     const target = procedure.pasos.find((s) => s.paso_id === step);
+-    if (!target || typeof done !== 'boolean') throw Error('Paso inválido');
++    if (!target || typeof done !== 'boolean') throw Error("Invalid step");
+     const old = flow.marks[id] ?? patient.pasos_marcados;
+     const marks = withMark(old, step, done);
+     next.marks = { ...flow.marks, [id]: marks };
+@@ -149,6 +149,6 @@ export function applyEvent(data, flow, event) {
+       ...flow.work,
+       [id]: { status: 'active', checked: withMark(record.checked, step, done) },
+     };
+-  } else throw Error('El caso cambió');
++  } else throw Error("The case changed");
+   return next;
+ }
+diff --git a/public/assets/plan.mjs b/public/assets/plan.mjs
+index e0c21f3..432fa01 100644
+--- a/public/assets/plan.mjs
++++ b/public/assets/plan.mjs
+@@ -4,13 +4,13 @@ const dateParts = new Intl.DateTimeFormat('sv-SE', {
+   timeZone: chile, year: 'numeric', month: '2-digit', day: '2-digit',
+   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+ });
+-const clock = new Intl.DateTimeFormat('es-CL', {
++const clock = new Intl.DateTimeFormat('en-GB', {
+   timeZone: chile, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+ });
+-const calendar = new Intl.DateTimeFormat('es-CL', {
++const calendar = new Intl.DateTimeFormat('en-GB', {
+   timeZone: chile, day: 'numeric', month: 'long'
+ });
+-const fullCalendar = new Intl.DateTimeFormat('es-CL', {
++const fullCalendar = new Intl.DateTimeFormat('en-GB', {
+   timeZone: chile, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+ });
+ 
+@@ -27,7 +27,7 @@ export function chileInstant(local) {
+     if (!offset) return candidate;
+     candidate += offset;
+   }
+-  throw new RangeError(`Hora local inexistente en Santiago: ${local}`);
++  throw new RangeError(`Invalid local time in Santiago: ${local}`);
+ }
+ 
+ export function displayTime(instant) {
+@@ -74,5 +74,5 @@ export function centerAddress(center, catalogs) {
+   const type = catalogs.road[address.tipo_via_codigo];
+   const road = address.nombre_via.toLocaleLowerCase('es-CL').startsWith(type.toLocaleLowerCase('es-CL') + ' ')
+     ? address.nombre_via : `${type} ${address.nombre_via}`;
+-  return `${road} ${address.numero}, ${catalogs.city[address.comuna_codigo]}, Región ${catalogs.region[address.region_codigo]}`;
++  return `${road} ${address.numero}, ${catalogs.city[address.comuna_codigo]}, Region ${catalogs.region[address.region_codigo]}`;
+ }
+diff --git a/public/datos/cambios_simulados.json b/public/datos/cambios_simulados.json
+index f761ba2..cd42127 100644
+--- a/public/datos/cambios_simulados.json
++++ b/public/datos/cambios_simulados.json
+@@ -1,12 +1 @@
+-[
+-  {
+-    "paciente_id": "PAC-061",
+-    "nuevo_inicio": "2027-01-13T10:00",
+-    "motivo": "Cambio de pabellón"
+-  },
+-  {
+-    "paciente_id": "PAC-062",
+-    "nuevo_inicio": "2027-01-14T09:30",
+-    "motivo": "Retraso en el pabellón"
+-  }
+-]
++[{"paciente_id": "PAC-061", "nuevo_inicio": "2027-01-13T10:00", "motivo": "Cambio de pabellón"}, {"paciente_id": "PAC-062", "nuevo_inicio": "2027-01-14T09:30", "motivo": "Retraso en el pabellón"}]
+\ No newline at end of file
+diff --git a/public/datos/establecimiento.json b/public/datos/establecimiento.json
+index 9947f69..d1a7e65 100644
+--- a/public/datos/establecimiento.json
++++ b/public/datos/establecimiento.json
+@@ -1,15 +1 @@
+-{
+-  "aviso": "DATOS 100 % FICTICIOS. No corresponden a personas, pacientes, notas ni registros reales.",
+-  "codigo_deis": 999001,
+-  "nombre": "Centro Médico Aurora Providencia (ficticio)",
+-  "region_codigo": 13,
+-  "comuna_codigo": 13123,
+-  "direccion": {
+-    "tipo_via_codigo": 2,
+-    "nombre_via": "Avenida Ficticia",
+-    "numero": "1234",
+-    "comuna_codigo": 13123,
+-    "region_codigo": 13
+-  },
+-  "recepcion": "Piso 1, mesón de admisión"
+-}
++{"aviso": "All data is fictional. It does not represent real patients, people, notes, or records.", "codigo_deis": 999001, "nombre": "Aurora Providencia Medical Center (fictional)", "region_codigo": 13, "comuna_codigo": 13123, "direccion": {"tipo_via_codigo": 2, "nombre_via": "Avenida Ficticia", "numero": "1234", "comuna_codigo": 13123, "region_codigo": 13}, "recepcion": "First floor, admissions desk"}
+\ No newline at end of file
+diff --git a/public/datos/pacientes_demo.json b/public/datos/pacientes_demo.json
+index a79b61b..fa3d975 100644
+--- a/public/datos/pacientes_demo.json
++++ b/public/datos/pacientes_demo.json
+@@ -1,115 +1 @@
+-{
+-  "aviso": "DATOS 100 % FICTICIOS. No corresponden a personas, pacientes, notas ni registros reales.",
+-  "pacientes": [
+-    {
+-      "paciente_id": "PAC-061",
+-      "tipo_identificador": 7,
+-      "codigo_cirugia": "CIR-4821",
+-      "procedimiento_id": "PROC-01",
+-      "inicio": "2027-01-12T08:30",
+-      "acompanante": {
+-        "nombre": "Rosa (acompañante ficticia)",
+-        "parentesco": "hija"
+-      },
+-      "pasos_marcados": []
+-    },
+-    {
+-      "paciente_id": "PAC-062",
+-      "tipo_identificador": 7,
+-      "codigo_cirugia": "CIR-5530",
+-      "procedimiento_id": "PROC-03",
+-      "inicio": "2027-01-14T07:00",
+-      "acompanante": {
+-        "nombre": "Luis (acompañante ficticio)",
+-        "parentesco": "esposo"
+-      },
+-      "pasos_marcados": [
+-        "S2"
+-      ]
+-    },
+-    {
+-      "paciente_id": "PAC-064",
+-      "tipo_identificador": 7,
+-      "codigo_cirugia": "CIR-6107",
+-      "procedimiento_id": "PROC-04",
+-      "inicio": "2027-01-13T09:30",
+-      "acompanante": {
+-        "nombre": "Marta (acompañante ficticia)",
+-        "parentesco": "hermana"
+-      },
+-      "pasos_marcados": []
+-    }
+-  ],
+-  "lista_enfermera": {
+-    "ahora": "2027-01-11T09:00",
+-    "pacientes": [
+-      {
+-        "paciente_id": "PAC-063",
+-        "procedimiento_id": "PROC-01",
+-        "inicio": "2027-01-12T08:30",
+-        "pasos_marcados": [
+-          "S2",
+-          "S3",
+-          "S4",
+-          "S5"
+-        ]
+-      },
+-      {
+-        "paciente_id": "PAC-065",
+-        "procedimiento_id": "PROC-01",
+-        "inicio": "2027-01-12T08:30",
+-        "pasos_marcados": [
+-          "S1",
+-          "S4",
+-          "S5"
+-        ]
+-      },
+-      {
+-        "paciente_id": "PAC-066",
+-        "procedimiento_id": "PROC-02",
+-        "inicio": "2027-01-12T10:00",
+-        "pasos_marcados": []
+-      },
+-      {
+-        "paciente_id": "PAC-067",
+-        "procedimiento_id": "PROC-04",
+-        "inicio": "2027-01-11T14:00",
+-        "pasos_marcados": [
+-          "S1",
+-          "S4"
+-        ]
+-      },
+-      {
+-        "paciente_id": "PAC-068",
+-        "procedimiento_id": "PROC-05",
+-        "inicio": "2027-01-13T08:00",
+-        "pasos_marcados": []
+-      },
+-      {
+-        "paciente_id": "PAC-069",
+-        "procedimiento_id": "PROC-06",
+-        "inicio": "2027-01-11T11:00",
+-        "pasos_marcados": [
+-          "S1",
+-          "S4",
+-          "S5"
+-        ]
+-      },
+-      {
+-        "paciente_id": "PAC-070",
+-        "procedimiento_id": "PROC-03",
+-        "inicio": "2027-01-12T07:30",
+-        "pasos_marcados": [
+-          "S2",
+-          "S7"
+-        ]
+-      },
+-      {
+-        "paciente_id": "PAC-071",
+-        "procedimiento_id": "PROC-01",
+-        "inicio": "2027-01-15T08:30",
+-        "pasos_marcados": []
+-      }
+-    ]
+-  }
+-}
++{"aviso": "All data is fictional. It does not represent real patients, people, notes, or records.", "pacientes": [{"paciente_id": "PAC-061", "tipo_identificador": 7, "codigo_cirugia": "CIR-4821", "procedimiento_id": "PROC-01", "inicio": "2027-01-12T08:30", "acompanante": {"nombre": "Rosa (fictional caregiver)", "parentesco": "daughter"}, "pasos_marcados": []}, {"paciente_id": "PAC-062", "tipo_identificador": 7, "codigo_cirugia": "CIR-5530", "procedimiento_id": "PROC-03", "inicio": "2027-01-14T07:00", "acompanante": {"nombre": "Luis (fictional caregiver)", "parentesco": "husband"}, "pasos_marcados": ["S2"]}, {"paciente_id": "PAC-064", "tipo_identificador": 7, "codigo_cirugia": "CIR-6107", "procedimiento_id": "PROC-04", "inicio": "2027-01-13T09:30", "acompanante": {"nombre": "Marta (fictional caregiver)", "parentesco": "sister"}, "pasos_marcados": []}], "lista_enfermera": {"ahora": "2027-01-11T09:00", "pacientes": [{"paciente_id": "PAC-063", "procedimiento_id": "PROC-01", "inicio": "2027-01-12T08:30", "pasos_marcados": ["S2", "S3", "S4", "S5"]}, {"paciente_id": "PAC-065", "procedimiento_id": "PROC-01", "inicio": "2027-01-12T08:30", "pasos_marcados": ["S1", "S4", "S5"]}, {"paciente_id": "PAC-066", "procedimiento_id": "PROC-02", "inicio": "2027-01-12T10:00", "pasos_marcados": []}, {"paciente_id": "PAC-067", "procedimiento_id": "PROC-04", "inicio": "2027-01-11T14:00", "pasos_marcados": ["S1", "S4"]}, {"paciente_id": "PAC-068", "procedimiento_id": "PROC-05", "inicio": "2027-01-13T08:00", "pasos_marcados": []}, {"paciente_id": "PAC-069", "procedimiento_id": "PROC-06", "inicio": "2027-01-11T11:00", "pasos_marcados": ["S1", "S4", "S5"]}, {"paciente_id": "PAC-070", "procedimiento_id": "PROC-03", "inicio": "2027-01-12T07:30", "pasos_marcados": ["S2", "S7"]}, {"paciente_id": "PAC-071", "procedimiento_id": "PROC-01", "inicio": "2027-01-15T08:30", "pasos_marcados": []}]}}
+\ No newline at end of file
+diff --git a/public/datos/procedimientos.json b/public/datos/procedimientos.json
+index db16caa..68f386e 100644
+--- a/public/datos/procedimientos.json
++++ b/public/datos/procedimientos.json
+@@ -1,379 +1 @@
+-{
+-  "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas. Todo es ficticio.",
+-  "procedimientos": [
+-    {
+-      "procedimiento_id": "PROC-01",
+-      "nombre": "Cirugía de vesícula ambulatoria",
+-      "especialidad_codigo": 4,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -168,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -8,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S9",
+-          "titulo": "Ropa cómoda",
+-          "texto_simple": "Usa ropa suelta y cómoda. No uses joyas ni esmalte de uñas.",
+-          "desfase_horas": -3,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -2,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -2,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    },
+-    {
+-      "procedimiento_id": "PROC-02",
+-      "nombre": "Cirugía de hernia ambulatoria",
+-      "especialidad_codigo": 4,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -120,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -8,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -2,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -2,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    },
+-    {
+-      "procedimiento_id": "PROC-03",
+-      "nombre": "Colonoscopía con sedación",
+-      "especialidad_codigo": 18,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -72,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S8",
+-          "titulo": "Dieta líquida",
+-          "texto_simple": "Solo líquidos claros durante este día.",
+-          "desfase_horas": -36,
+-          "tipo": "no hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S7",
+-          "titulo": "Preparación de limpieza",
+-          "texto_simple": "Toma la preparación de limpieza que te entregaron, en la hora indicada.",
+-          "desfase_horas": -16,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -12,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -1.5,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -1.5,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    },
+-    {
+-      "procedimiento_id": "PROC-04",
+-      "nombre": "Cirugía de cataratas",
+-      "especialidad_codigo": 44,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -72,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -6,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -1.5,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -1.5,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    },
+-    {
+-      "procedimiento_id": "PROC-05",
+-      "nombre": "Cirugía de rodilla ambulatoria",
+-      "especialidad_codigo": 53,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -168,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -8,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S9",
+-          "titulo": "Ropa cómoda",
+-          "texto_simple": "Usa ropa suelta y cómoda. No uses joyas ni esmalte de uñas.",
+-          "desfase_horas": -3,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -2,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -2,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    },
+-    {
+-      "procedimiento_id": "PROC-06",
+-      "nombre": "Biopsia con sedación",
+-      "especialidad_codigo": 4,
+-      "duracion_estimada_min": 60,
+-      "aviso": "Instrucciones de ejemplo del desafío, no son indicaciones médicas.",
+-      "pasos": [
+-        {
+-          "paso_id": "S1",
+-          "titulo": "Suspender el medicamento indicado",
+-          "texto_simple": "Deja de tomar el medicamento anticoagulante de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.",
+-          "desfase_horas": -120,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S2",
+-          "titulo": "Preparar tus documentos",
+-          "texto_simple": "Junta tu cédula, la orden médica y la lista de tus medicamentos.",
+-          "desfase_horas": -72,
+-          "tipo": "llevar",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S3",
+-          "titulo": "Ducha con jabón especial",
+-          "texto_simple": "Dúchate la noche anterior con el jabón que te entregaron.",
+-          "desfase_horas": -11.5,
+-          "tipo": "hacer",
+-          "critico": false
+-        },
+-        {
+-          "paso_id": "S4",
+-          "titulo": "Última comida",
+-          "texto_simple": "Después de esta hora no comas ni tomes líquidos, salvo agua en poca cantidad.",
+-          "desfase_horas": -8,
+-          "tipo": "no hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S5",
+-          "titulo": "Llegar al centro",
+-          "texto_simple": "Llega a la recepción del centro con tu acompañante.",
+-          "desfase_horas": -1.5,
+-          "tipo": "hacer",
+-          "critico": true
+-        },
+-        {
+-          "paso_id": "S6",
+-          "titulo": "Venir con acompañante",
+-          "texto_simple": "Ven con un adulto que te acompañe de vuelta a casa.",
+-          "desfase_horas": -1.5,
+-          "tipo": "llevar",
+-          "critico": false
+-        }
+-      ]
+-    }
+-  ]
+-}
++{"aviso": "Fictional sample instructions for this design challenge. Not medical advice.", "procedimientos": [{"procedimiento_id": "PROC-01", "nombre": "Outpatient gallbladder surgery", "especialidad_codigo": 4, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -168, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -8, "tipo": "no hacer", "critico": true}, {"paso_id": "S9", "titulo": "Comfortable clothes", "texto_simple": "Wear loose, comfortable clothes. Do not wear jewelry or nail polish.", "desfase_horas": -3, "tipo": "llevar", "critico": false}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -2, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -2, "tipo": "llevar", "critico": false}]}, {"procedimiento_id": "PROC-02", "nombre": "Outpatient hernia surgery", "especialidad_codigo": 4, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -120, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -8, "tipo": "no hacer", "critico": true}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -2, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -2, "tipo": "llevar", "critico": false}]}, {"procedimiento_id": "PROC-03", "nombre": "Colonoscopy under sedation", "especialidad_codigo": 18, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -72, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S8", "titulo": "Liquid diet", "texto_simple": "In this example, drink only clear liquids today.", "desfase_horas": -36, "tipo": "no hacer", "critico": false}, {"paso_id": "S7", "titulo": "Bowel preparation", "texto_simple": "In this example, take the bowel preparation you were given at the listed time.", "desfase_horas": -16, "tipo": "hacer", "critico": true}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -12, "tipo": "no hacer", "critico": true}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -1.5, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -1.5, "tipo": "llevar", "critico": false}]}, {"procedimiento_id": "PROC-04", "nombre": "Cataract surgery", "especialidad_codigo": 44, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -72, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -6, "tipo": "no hacer", "critico": true}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -1.5, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -1.5, "tipo": "llevar", "critico": false}]}, {"procedimiento_id": "PROC-05", "nombre": "Outpatient knee surgery", "especialidad_codigo": 53, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -168, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -8, "tipo": "no hacer", "critico": true}, {"paso_id": "S9", "titulo": "Comfortable clothes", "texto_simple": "Wear loose, comfortable clothes. Do not wear jewelry or nail polish.", "desfase_horas": -3, "tipo": "llevar", "critico": false}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -2, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -2, "tipo": "llevar", "critico": false}]}, {"procedimiento_id": "PROC-06", "nombre": "Biopsy under sedation", "especialidad_codigo": 4, "duracion_estimada_min": 60, "aviso": "Fictional sample instructions. Not medical advice.", "pasos": [{"paso_id": "S1", "titulo": "Pause the specified medication", "texto_simple": "In this simulation, pause the example blood thinner prescribed by your doctor. Call the center if you have questions.", "desfase_horas": -120, "tipo": "no hacer", "critico": true}, {"paso_id": "S2", "titulo": "Gather your documents", "texto_simple": "Gather your ID, medical order, and medication list.", "desfase_horas": -72, "tipo": "llevar", "critico": false}, {"paso_id": "S3", "titulo": "Shower with the special soap", "texto_simple": "Shower the night before with the soap provided to you.", "desfase_horas": -11.5, "tipo": "hacer", "critico": false}, {"paso_id": "S4", "titulo": "Last meal", "texto_simple": "In this example, do not eat or drink after this time, except for small amounts of water.", "desfase_horas": -8, "tipo": "no hacer", "critico": true}, {"paso_id": "S5", "titulo": "Arrive at the center", "texto_simple": "Arrive at the center's front desk with your caregiver.", "desfase_horas": -1.5, "tipo": "hacer", "critico": true}, {"paso_id": "S6", "titulo": "Bring a caregiver", "texto_simple": "Bring an adult who can accompany you home.", "desfase_horas": -1.5, "tipo": "llevar", "critico": false}]}]}
+\ No newline at end of file
+diff --git a/public/index.html b/public/index.html
+index d005b0f..395f411 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -1,16 +1,16 @@
+ <!doctype html>
+-<html lang="es-CL">
++<html lang="en">
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#ffffff">
+-  <meta name="description" content="Guía de demostración para preparar un procedimiento ambulatorio.">
++  <meta name="description" content="An interactive demonstration of how to prepare for an outpatient procedure.">
+   <link rel="manifest" href="./app.webmanifest">
+   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+   <link rel="apple-touch-icon" href="./assets/icon-192.png">
+   <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+   <link rel="stylesheet" href="./assets/styles.css">
+-  <title>Mi preparación · Aurora</title>
++  <title>My preparation · Aurora</title>
+ </head>
+ <body>
+   <div id="root"></div>
+diff --git a/src/CaseBoard.jsx b/src/CaseBoard.jsx
+index 59fe6bf..21c67b3 100644
+--- a/src/CaseBoard.jsx
++++ b/src/CaseBoard.jsx
+@@ -36,16 +36,16 @@ import {
+ } from './components/ui/index.jsx';
+ 
+ const lanes = [
+-  { id: 'pending', name: 'Pendientes', Icon: CircleDashed, empty: 'No quedan casos por iniciar.' },
+-  { id: 'active', name: 'En curso', Icon: CircleDot, empty: 'Los casos que inicies aparecerán aquí.' },
++  { id: 'pending', name: "To do", Icon: CircleDashed, empty: "No cases awaiting follow-up." },
++  { id: 'active', name: "In progress", Icon: CircleDot, empty: "Cases appear here when you start follow-up." },
+   {
+     id: 'resolved',
+-    name: 'Resueltos',
++    name: "Resolved",
+     Icon: CircleCheck,
+-    empty: 'Aquí verás los casos que hayas resuelto.',
++    empty: "Resolved cases will appear here.",
+   },
+ ];
+-const priorityNames = ['', 'Alta', 'Media', 'Normal'];
++const priorityNames = ['', "High", "Medium", 'Normal'];
+ const icons = { S1: Pill, S4: Utensils, S5: MapPin };
+ 
+ // Compare layout coordinates, unaffected by scrolling or a running transform.
+@@ -168,8 +168,8 @@ function ReviewDrop({ record, cancel, confirm }) {
+   return (
+     <dialog ref={dialog} onCancel={cancel} aria-labelledby="review-title">
+       <div className="sheet">
+-        <h2 id="review-title">¿Resolver el caso {record.id}?</h2>
+-        <p>Confirma que revisaste estos pasos críticos con el paciente.</p>
++        <h2 id="review-title">Resolve case {record.id}?</h2>
++        <p>Confirm you reviewed these critical steps with the patient.</p>
+         <ul className="review-drop">
+           {record.pending
+             .filter((s) => !record.checked.includes(s.paso_id))
+@@ -179,11 +179,11 @@ function ReviewDrop({ record, cancel, confirm }) {
+               </li>
+             ))}
+         </ul>
+-        <p className="muted">Las marcas del paciente se mantienen.</p>
++        <p className="muted">The patient's checkmarks will be kept.</p>
+         <div className="actions">
+-          <Button onClick={confirm}>Confirmar revisión y resolver</Button>
++          <Button onClick={confirm}>Confirm review and resolve</Button>
+           <Button variant="outline" onClick={cancel}>
+-            Cancelar
++            Cancel
+           </Button>
+         </div>
+       </div>
+@@ -194,15 +194,15 @@ function ReviewDrop({ record, cancel, confirm }) {
+ function ChangedDate({ record }) {
+   return (
+     <span className="changed-date">
+-      <span>Antes · {fmt(chileInstant(record.patient.anterior))}</span>
+-      <strong>Ahora · {fmt(record.at)}</strong>
++      <span>Before · {fmt(chileInstant(record.patient.anterior))}</span>
++      <strong>Now · {fmt(record.at)}</strong>
+     </span>
+   );
+ }
+ function Priority({ level }) {
+   return (
+     <span className={'priority level' + level}>
+-      {level === 4 ? 'Reprogramada' : 'Prioridad ' + priorityNames[level].toLowerCase()}
++      {level === 4 ? "Rescheduled" : "Priority " + priorityNames[level].toLowerCase()}
+     </span>
+   );
+ }
+@@ -235,7 +235,7 @@ function CaseCard({ person, code, record, move, check, setDragging, dragging, gr
+       <div className="case-head">
+         <h3>
+           {!record.automatic && (
+-            <span className="drag-grip" aria-hidden="true" title="Arrastrar caso">
++            <span className="drag-grip" aria-hidden="true" title="Drag case">
+               <GripVertical size={21} />
+             </span>
+           )}
+@@ -244,7 +244,7 @@ function CaseCard({ person, code, record, move, check, setDragging, dragging, gr
+         {closed ? (
+           <span className="priority closed">
+             <Check size={15} />
+-            Resuelto
++            Resolved
+           </span>
+         ) : (
+           <Priority level={level} />
+@@ -263,7 +263,7 @@ function CaseCard({ person, code, record, move, check, setDragging, dragging, gr
+       {!closed && (
+         <div className="case-date countdown">
+           <Clock3 size={16} />
+-          Faltan {timeLeft}
++          In {timeLeft}
+         </div>
+       )}
+       <CaseDetails record={record} check={check} />
+@@ -284,28 +284,28 @@ function CaseDetails({ record, check, full = false }) {
+         <div className="case-tally">
+           <strong>
+             {full || showAll
+-              ? 'Plan del paciente'
++              ? "Patient's plan"
+               : closed
+-                ? 'Seguimiento finalizado'
++                ? "Follow-up completed"
+                 : record.scheduled
+-                  ? 'Pasos críticos pendientes'
+-                  : 'Necesita ayuda'}
++                  ? "Critical steps still pending"
++                  : "Needs follow-up"}
+           </strong>
+           <span>
+-            {steps.filter((step) => step.done).length} de {steps.length} hechos por el paciente
++            {steps.filter((step) => step.done).length} of {steps.length} completed by the patient
+           </span>
+         </div>
+         {active && (
+           <p className="case-review-count">
+-            {checked.length} de {pending.length} críticos revisados por enfermería
++            {checked.length} of {pending.length} critical steps reviewed by nursing
+           </p>
+         )}
+         {closed && (
+           <p className="case-success">
+             <ClipboardCheck size={20} />
+             {record.automatic
+-              ? 'Paciente confirmó todos los pasos críticos'
+-              : 'Revisión de enfermería completada'}
++              ? "Patient confirmed every critical step"
++              : "Nursing review completed"}
+           </p>
+         )}
+         <ul className="case-step-list">
+@@ -321,11 +321,11 @@ function CaseDetails({ record, check, full = false }) {
+                 <small>
+                   {fmt(step.at)} ·{' '}
+                   {step.done
+-                    ? 'Hecho por el paciente'
++                    ? "Completed by the patient"
+                     : reviewed
+-                      ? 'Revisado por enfermería'
+-                      : 'Pendiente'}
+-                  {step.critico ? ' · Crítico' : ''}
++                      ? "Reviewed by nursing"
++                      : "Pending"}
++                  {step.critico ? " · Critical" : ''}
+                 </small>
+               </span>
+             );
+@@ -336,7 +336,7 @@ function CaseDetails({ record, check, full = false }) {
+                     <Checkbox
+                       checked={reviewed}
+                       onCheckedChange={() => check(record, step.paso_id)}
+-                      aria-label={'Revisar ' + step.titulo + ' de ' + id}
++                      aria-label={"Review " + step.titulo + " of " + id}
+                     />
+                     {details}
+                   </label>
+@@ -358,10 +358,10 @@ function CaseDetails({ record, check, full = false }) {
+             onClick={() => setShowAll(!showAll)}
+           >
+             {showAll && record.automatic
+-              ? 'Ocultar pasos del paciente'
++              ? "Hide the patient's steps"
+               : showAll
+-                ? 'Ver solo los críticos pendientes del paciente'
+-                : 'Ver todos los pasos del paciente'}
++                ? "Show only the patient's pending critical steps"
++                : "Show all the patient's steps"}
+           </Button>
+         )}
+       </div>
+@@ -381,15 +381,15 @@ function CaseActions({ record, move, check }) {
+       {closed ? (
+         <Button variant="outline" onClick={() => move(record, 'active')}>
+           <RotateCcw size={17} />
+-          Reabrir caso
++          Reopen case
+         </Button>
+       ) : active ? (
+         <>
+           <Button
+             variant="outline"
+             className="back-case"
+-            aria-label={'Devolver ' + id + ' a pendientes'}
+-            title="Volver a pendientes"
++            aria-label={"Move " + id + " to the to-do list"}
++            title="Move back to to do"
+             onClick={() => move(record, 'pending')}
+           >
+             <Undo2 size={18} />
+@@ -397,18 +397,18 @@ function CaseActions({ record, move, check }) {
+           {!all && (
+             <Button variant="outline" className="review-remaining" onClick={() => check(record)}>
+               {reviewLeft === 1
+-                ? 'Confirmar 1 crítico revisado'
+-                : 'Confirmar ' + reviewLeft + ' críticos revisados'}
++                ? "Confirm 1 critical step reviewed"
++                : "Confirm " + reviewLeft + " critical steps reviewed"}
+             </Button>
+           )}
+           <Button className="resolve-case" disabled={!all} onClick={() => move(record, 'resolved')}>
+             <CircleCheck size={18} />
+-            Resolver caso
++            Resolve case
+           </Button>
+         </>
+       ) : (
+         <Button onClick={() => move(record, 'active')}>
+-          {checked.length ? 'Retomar seguimiento' : 'Iniciar seguimiento'}
++          {checked.length ? "Resume follow-up" : "Start follow-up"}
+           <ArrowRight size={18} />
+         </Button>
+       )}
+@@ -418,8 +418,8 @@ function CaseActions({ record, move, check }) {
+ 
+ const presentationKey = key + ':nurse-view';
+ const views = [
+-  { id: 'cards', label: 'Tarjetas', Icon: Columns3 },
+-  { id: 'list', label: 'Lista', Icon: List },
++  { id: 'cards', label: "Cards", Icon: Columns3 },
++  { id: 'list', label: "List", Icon: List },
+ ];
+ function defaultNurseView() {
+   const saved = localStorage.getItem(presentationKey);
+@@ -489,27 +489,27 @@ function CaseList({ cases, personFor, codeFor, move, check, expanded, setExpande
+                       <span>{procedure.nombre}</span>
+                       <span>
+                         {record.patient.anterior ? <ChangedDate record={record} /> : fmt(at)}
+-                        {!closed && ' · Faltan ' + timeLeft}
++                        {!closed && " · In " + timeLeft}
+                       </span>
+                     </span>
+                     <span className="row-status">
+                       <span>
+                         <Icon size={16} />
+-                        {closed ? 'Resuelto' : status === 'active' ? 'En curso' : 'Pendiente'}
++                        {closed ? "Resolved" : status === 'active' ? "In progress" : "Pending"}
+                       </span>
+                       {!closed && (
+                         <span>
+                           {status === 'active'
+-                            ? checked.length + ' de ' + pending.length + ' revisados'
++                            ? checked.length + " of " + pending.length + " reviewed"
+                             : pending.length === 1
+-                              ? '1 paso crítico'
+-                              : pending.length + ' pasos críticos'}
++                              ? "1 critical step"
++                              : pending.length + " critical steps"}
+                         </span>
+                       )}
+                     </span>
+                     <span className="row-priority">
+                       {!closed && !record.scheduled && (
+-                        <strong className="help-label">Necesita ayuda</strong>
++                        <strong className="help-label">Needs follow-up</strong>
+                       )}
+                       {!closed && <Priority level={level} />}
+                     </span>
+@@ -559,7 +559,7 @@ function FilterHelp() {
+     >
+       <button
+         type="button"
+-        aria-label="Qué incluye la lista original"
++        aria-label="What's in the original list"
+         aria-describedby="filter-hint"
+         aria-expanded={visible}
+         onFocus={(e) => {
+@@ -573,8 +573,7 @@ function FilterHelp() {
+         <Info size={19} />
+       </button>
+       <span id="filter-hint" role="tooltip" hidden={!visible}>
+-        Muestra solo los casos de la lista inicial de enfermería. Oculta los que se agregaron desde las
+-        guías de pacientes, como el de Elena. El avance se conserva.
++        Shows only the cases from the original nursing list. Cases added from patient guides, such as Elena's, are hidden. Progress is kept.
+       </span>
+     </div>
+   );
+@@ -610,10 +609,10 @@ export function CaseBoard({ data, sync, currentId }) {
+       setNotice({
+         id: record.id,
+         text: record.automatic
+-          ? 'Todos los pasos críticos confirmados'
++          ? "All critical steps confirmed"
+           : now.includes(changed.paso_id)
+-            ? 'Paso confirmado · ' + changed.titulo
+-            : 'Vuelve a estar pendiente · ' + changed.titulo,
++            ? "Step confirmed · " + changed.titulo
++            : "Pending again · " + changed.titulo,
+       });
+       break;
+     }
+@@ -662,7 +661,7 @@ export function CaseBoard({ data, sync, currentId }) {
+     if (!(viaDrop ? accepts : canMove)(record, status)) return;
+     sync.send({ kind: 'move', id: record.id, status });
+     setMessage(
+-      personFor(record.id) + ' · Caso movido a ' + lanes.find((l) => l.id === status).name + '.',
++      personFor(record.id) + " · Case moved to " + lanes.find((l) => l.id === status).name + '.',
+     );
+     showCase(record.id, status);
+   }
+@@ -732,35 +731,35 @@ export function CaseBoard({ data, sync, currentId }) {
+     }
+   }
+   return (
+-    <section className="case-board" aria-label="Tablero de seguimiento">
++    <section className="case-board" aria-label="Follow-up board">
+       <div className="board-title">
+         <div>
+-          <h2>Procedimientos</h2>
++          <h2>Procedures</h2>
+           <p className="muted">
+             {changedCount > 0 && (
+               <span>
+-                {changedCount} {changedCount === 1 ? 'cirugía reprogramada' : 'cirugías reprogramadas'}{' '}
++                {changedCount} {changedCount === 1 ? "rescheduled surgery" : "rescheduled surgeries"}{' '}
+                 ·{' '}
+               </span>
+             )}
+             {remaining
+               ? remaining +
+                 (remaining === 1
+-                  ? ' paciente con pasos críticos pendientes y cirugía en menos de 24 horas'
+-                  : ' pacientes con pasos críticos pendientes y cirugía en menos de 24 horas')
++                  ? " patient with pending critical steps and surgery in under 24 hours"
++                  : " patients with pending critical steps and surgery in under 24 hours")
+               : changedCount
+-                ? 'Sin alertas en las próximas 24 horas'
+-                : 'Todos los casos están resueltos.'}
++                ? "No alerts in the next 24 hours"
++                : "All cases are resolved."}
+           </p>
+         </div>
+         <div className="board-tools">
+           {high > 0 && (
+             <span className="urgent">
+               <AlarmClock size={18} />
+-              {high} de prioridad alta
++              {high} high priority
+             </span>
+           )}
+-          <div className="view-switch" role="group" aria-label="Vista de procedimientos">
++          <div className="view-switch" role="group" aria-label="Procedure view">
+             {views.map(({ id, label, Icon }) => (
+               <button key={id} type="button" aria-pressed={view === id} onClick={() => changeView(id)}>
+                 <Icon size={18} />
+@@ -772,7 +771,7 @@ export function CaseBoard({ data, sync, currentId }) {
+       </div>
+       <div className="case-filters">
+         <details className="demo-codes">
+-          <summary>Códigos de ejemplo</summary>
++          <summary>Sample codes</summary>
+           <ul>
+             {data.patients.map((patient) => {
+               const query = new URLSearchParams(location.search);
+@@ -799,7 +798,7 @@ export function CaseBoard({ data, sync, currentId }) {
+                 board.current?.scrollTo({ left: 0 });
+               }}
+             />
+-            Solo lista original de enfermería
++            Original nursing list only
+           </label>
+           <FilterHelp />
+         </div>
+@@ -825,7 +824,7 @@ export function CaseBoard({ data, sync, currentId }) {
+               setNotice(null);
+             }}
+           >
+-            Ver caso
++            View case
+           </button>
+         </div>
+       )}
+@@ -860,7 +859,7 @@ export function CaseBoard({ data, sync, currentId }) {
+             data-moving={!!dragging}
+             ref={board}
+             role="region"
+-            aria-label="Columnas de seguimiento"
++            aria-label="Follow-up columns"
+             onDragOver={(event) => {
+               if (!draggingId.current) return;
+               event.preventDefault();
+@@ -900,7 +899,7 @@ export function CaseBoard({ data, sync, currentId }) {
+                   {index > 0 && (
+                     <button
+                       className="lane-arrow"
+-                      aria-label={'Ir a ' + lanes[index - 1].name}
++                      aria-label={"Go to " + lanes[index - 1].name}
+                       onClick={(e) =>
+                         revealLane(e.currentTarget.closest('.lane').previousElementSibling, true)
+                       }
+@@ -916,7 +915,7 @@ export function CaseBoard({ data, sync, currentId }) {
+                   {index < lanes.length - 1 && (
+                     <button
+                       className="lane-arrow"
+-                      aria-label={'Ir a ' + lanes[index + 1].name}
++                      aria-label={"Go to " + lanes[index + 1].name}
+                       onClick={(e) =>
+                         revealLane(e.currentTarget.closest('.lane').nextElementSibling, true)
+                       }
+diff --git a/src/Documents.jsx b/src/Documents.jsx
+index 91a8ca5..81872e2 100644
+--- a/src/Documents.jsx
++++ b/src/Documents.jsx
+@@ -28,9 +28,9 @@ export function DocumentList({ items, download }) {
+         <span className="step-icon violet">
+           <FolderOpen />
+         </span>
+-        <strong>Aún no hay documentos</strong>
++        <strong>No documents yet</strong>
+         <p className="muted">
+-          Aquí podrás descargar los archivos que el centro publique para tu cirugía.
++          Files the center adds for your surgery will appear here.
+         </p>
+       </div>
+     );
+@@ -44,7 +44,7 @@ export function DocumentList({ items, download }) {
+             <p className="muted small">{item.name}</p>
+           </div>
+           <Button variant="outline" onClick={() => download(item.id)}>
+-            Descargar
++            Download
+           </Button>
+         </li>
+       ))}
+@@ -91,14 +91,14 @@ export function Nurse({
+       ];
+       const person = data.patients.find((p) => p.codigo_cirugia === codes[0]);
+       const label = text
+-        .match(/(?:nombre visible|t[ií]tulo|nombre del documento)\s*[:–-]\s*([^\r\n]+)/i)?.[1]
++        .match(/(?:display name|document name|title|nombre visible|t[ií]tulo|nombre del documento)\s*[:–-]\s*([^\r\n]+)/i)?.[1]
+         ?.trim();
+       if (person && codes.length === 1) recipient.value = person.paciente_id;
+       if (label) title.value = label.slice(0, 80);
+-      setFeedback('Lectura local terminada. Revisa el código y el nombre antes de publicar.');
++      setFeedback("Text read on this device. Check the code and name before publishing.");
+     } catch (err) {
+       console.warn(err.message);
+-      setFeedback('No se pudo leer el documento. Completa los campos manualmente.');
++      setFeedback("We couldn't read the document. Fill in the fields manually.");
+     } finally {
+       setReading(false);
+     }
+@@ -121,7 +121,7 @@ export function Nurse({
+     setError('');
+     setFeedback('');
+     if (!title || !patient || !file.size || !Object.hasOwn(types, extension) || file.size > 10000000) {
+-      setError('Elige un código, escribe un nombre y adjunta un archivo del tipo y tamaño indicados.');
++      setError("Choose a code, enter a name, and attach a supported file within the size limit.");
+       return;
+     }
+     setBusy(true);
+@@ -139,9 +139,9 @@ export function Nurse({
+       form.reset();
+       previous.current = null;
+       setFileName('');
+-      setFeedback(`Documento publicado para ${patient.codigo_cirugia}.`);
++      setFeedback(`Document added for ${patient.codigo_cirugia}.`);
+     } catch (err) {
+-      setError('No pudimos guardar el archivo. Vuelve a intentarlo.');
++      setError("We couldn't save the file. Try again.");
+     } finally {
+       setBusy(false);
+     }
+@@ -151,21 +151,21 @@ export function Nurse({
+       <Tabs value={tab} onValueChange={onTab}>
+         <header className="nurse-heading">
+           <div>
+-            <h1>Enfermería</h1>
++            <h1>Nursing</h1>
+             <p className="subtitle">
+               <CalendarDays size={18} />
+-              {displayDay(chileInstant(data.nurse.ahora))} de {data.nurse.ahora.slice(0, 4)} ·{' '}
+-              {displayTime(chileInstant(data.nurse.ahora))} <span>Hora simulada</span>
++              {displayDay(chileInstant(data.nurse.ahora))} {data.nurse.ahora.slice(0, 4)} ·{' '}
++              {displayTime(chileInstant(data.nurse.ahora))} <span>Simulated time</span>
+             </p>
+           </div>
+-          <TabsList aria-label="Secciones de enfermería">
++          <TabsList aria-label="Nursing sections">
+             <TabsTrigger value="queue">
+               <ClipboardList size={19} />
+-              Procedimientos
++              Procedures
+             </TabsTrigger>
+             <TabsTrigger value="publish">
+               <FileText size={19} />
+-              Documentos
++              Documents
+             </TabsTrigger>
+           </TabsList>
+         </header>
+@@ -176,21 +176,21 @@ export function Nurse({
+           <Card className="publish-card">
+             <div className="section-title">
+               <div>
+-                <h2>Publicar documento</h2>
+-                <p className="muted small">Quedará disponible para el código seleccionado.</p>
++                <h2>Add a document</h2>
++                <p className="muted small">It will appear in the guide for the selected code on this device.</p>
+               </div>
+               <span className="upload-symbol">
+                 <CloudUpload size={25} />
+               </span>
+             </div>
+             <p className="upload-note">
+-              Usa archivos de muestra. La lectura y el guardado se hacen en este dispositivo.
++              Use sample files only. Reading and storage happen on this device.
+             </p>
+             <form onSubmit={upload} className="publish-form">
+-              <label htmlFor="document-file">Archivo de muestra</label>
++              <label htmlFor="document-file">Sample file</label>
+               <div className="choose-file">
+                 <CloudUpload size={25} />
+-                <span>Elegir archivo</span>
++                <span>Choose file</span>
+                 <Input
+                   id="document-file"
+                   name="file"
+@@ -203,12 +203,12 @@ export function Nurse({
+                 />
+               </div>
+               <p id="file-help" className="muted small">
+-                PDF, PNG, JPG o TXT de hasta 10 MB. {fileName}
++                PDF, PNG, JPG, or TXT up to 10 MB. {fileName}
+               </p>
+-              <label htmlFor="recipient">Código de cirugía</label>
++              <label htmlFor="recipient">Surgery code</label>
+               <div className="recipient-select">
+                 <select className="ui-input" id="recipient" name="recipient" required defaultValue="">
+-                  <option value="">Elige un código</option>
++                  <option value="">Choose a code</option>
+                   {data.patients.map((patient) => (
+                     <option key={patient.paciente_id} value={patient.paciente_id}>
+                       {patient.codigo_cirugia}
+@@ -217,13 +217,13 @@ export function Nurse({
+                 </select>
+                 <ChevronDown size={20} aria-hidden="true" />
+               </div>
+-              <label htmlFor="document-title">Nombre visible</label>
++              <label htmlFor="document-title">Display name</label>
+               <Input
+                 id="document-title"
+                 name="title"
+                 required
+                 maxLength={80}
+-                placeholder="Ej. Croquis"
++                placeholder="Example: Arrival map"
+               />
+               {error && (
+                 <p className="error" role="alert">
+@@ -231,22 +231,22 @@ export function Nurse({
+                 </p>
+               )}
+               <Button type="submit" disabled={!documentsAvailable || busy || reading}>
+-                Publicar en la guía
++                Add to guide
+               </Button>
+               <p role="status" className="success">
+                 {reading
+-                  ? 'Leyendo documento en este dispositivo…'
++                  ? "Reading the document on this device…"
+                   : feedback ||
+-                    (!documentsAvailable ? 'Este navegador no permite guardar archivos.' : '')}
++                    (!documentsAvailable ? "This browser cannot save files." : '')}
+               </p>
+             </form>
+           </Card>
+           <section className="published">
+-            <h2>Publicados en este navegador</h2>
++            <h2>Added in this browser</h2>
+             {items.length ? (
+               <DocumentList items={items} download={download} />
+             ) : (
+-              <p className="empty-state muted">Aún no has publicado documentos.</p>
++              <p className="empty-state muted">No documents have been added yet.</p>
+             )}
+           </section>
+         </TabsContent>
+diff --git a/src/Plan.jsx b/src/Plan.jsx
+index bebe922..30234fd 100644
+--- a/src/Plan.jsx
++++ b/src/Plan.jsx
+@@ -45,28 +45,28 @@ function stepArt(step) {
+ }
+ export function instruction(step) {
+   return step.paso_id === 'S1'
+-    ? 'Deja de tomar el medicamento de ejemplo que te indicó tu médico. Si tienes dudas, llama al centro.'
++    ? "In this simulation, stop taking the example medication prescribed by your doctor. Call the center if you have questions."
+     : step.texto_simple;
+ }
+ function leadTime(step) {
+   const minutes = Math.round(Math.abs(step.desfase_horas) * 60);
+-  if (!minutes) return 'A la hora de la cirugía';
++  if (!minutes) return "At the time of surgery";
+   const hours = Math.floor(minutes / 60);
+   const days = hours / 24;
+   const duration =
+     minutes % 1440 === 0
+-      ? days + (days === 1 ? ' día' : ' días')
+-      : [hours && hours + (hours === 1 ? ' hora' : ' horas'), minutes % 60 && (minutes % 60) + ' min']
++      ? days + (days === 1 ? " day" : " days")
++      : [hours && hours + (hours === 1 ? " hour" : " hours"), minutes % 60 && (minutes % 60) + ' min']
+           .filter(Boolean)
+-          .join(' y ');
+-  return duration + (step.desfase_horas < 0 ? ' antes' : ' después') + ' de la cirugía';
++          .join(" and ");
++  return duration + (step.desfase_horas < 0 ? " before" : " after") + " surgery";
+ }
+ function Schedule({ step, featured = false }) {
+   if (step.before != null && step.at !== step.before)
+     return (
+       <span className="changed">
+-        <span>Antes · {fmt(step.before)}</span>
+-        <strong>Ahora · {fmt(step.at)}</strong>
++        <span>Before · {fmt(step.before)}</span>
++        <strong>Now · {fmt(step.at)}</strong>
+       </span>
+     );
+   if (featured)
+@@ -85,7 +85,7 @@ function Schedule({ step, featured = false }) {
+   if (step.paso_id === 'S4')
+     return (
+       <span className="row-date">
+-        Desde las {displayTime(step.at)} del {displayDay(step.at)} sin comer.
++        From {displayTime(step.at)} on {displayDay(step.at)} · do not eat.
+       </span>
+     );
+   return <span className="row-date">{fmt(step.at)}</span>;
+@@ -100,10 +100,10 @@ function NextStep({ step, onToggle, nextRef, undo }) {
+         </div>
+         <div className="next-label">
+           <i />
+-          {step ? 'Próximo paso' : 'Plan completo'}
++          {step ? "Next step" : "Plan complete"}
+         </div>
+         <h2 ref={nextRef} tabIndex={-1}>
+-          {step ? step.titulo : '¡Todo listo!'}
++          {step ? step.titulo : "You're all set!"}
+         </h2>
+         {step ? (
+           <>
+@@ -112,19 +112,18 @@ function NextStep({ step, onToggle, nextRef, undo }) {
+             <p>{instruction(step)}</p>
+             <Button onClick={() => onToggle(step, true)}>
+               <CircleCheck size={21} />
+-              Marcar como hecho
++              Mark as done
+             </Button>
+-            <small className="example-note">Ejemplo ficticio sin validez médica.</small>
++            <small className="example-note">Fictional example. Not medical advice.</small>
+           </>
+         ) : (
+           <>
+             <p>
+-              Completaste todos los pasos de tu preparación. Puedes revisar el traslado y los detalles de
+-              tu cirugía.
++              You've completed every preparation step. You can review your trip and surgery details.
+             </p>
+             <Button onClick={undo} variant="outline">
+               <Undo2 size={19} />
+-              Deshacer el último paso
++              Undo last step
+             </Button>
+           </>
+         )}
+@@ -144,14 +143,14 @@ function Step({ step, onToggle }) {
+               {step.titulo}
+             </span>
+             {step.critico && !step.done && (
+-              <span className="important" title="Paso crítico">
++              <span className="important" title="Critical step">
+                 <CircleAlert size={16} />
+-                <span>Paso crítico</span>
++                <span>Critical step</span>
+               </span>
+             )}
+           </span>
+           <Schedule step={step} />
+-          {step.done && <span className="completed-text">Hecho</span>}
++          {step.done && <span className="completed-text">Done</span>}
+         </span>
+       </AccordionTrigger>
+       <AccordionContent>
+@@ -160,15 +159,14 @@ function Step({ step, onToggle }) {
+           {step.paso_id === 'S4' && step.before != null && (
+             <p>
+               <b>
+-                Desde las {displayTime(step.at)} del {displayDay(step.at)} sin comer.
++                From {displayTime(step.at)} on {displayDay(step.at)} · do not eat.
+               </b>
+             </p>
+           )}
+           <p>{step.texto_simple}</p>
+           {step.paso_id === 'S1' && (
+             <p className="small">
+-              En esta demostración, «anticoagulante» se refiere a un medicamento que ayuda a evitar
+-              coágulos de sangre.
++              In this demo, a blood thinner is a medication that helps prevent blood clots.
+             </p>
+           )}
+         </div>
+@@ -177,9 +175,9 @@ function Step({ step, onToggle }) {
+             <Checkbox
+               checked={step.done}
+               onCheckedChange={() => onToggle(step)}
+-              aria-label={(step.done ? 'Marcar como pendiente: ' : 'Marcar como hecho: ') + step.titulo}
++              aria-label={(step.done ? "Mark as pending: " : "Mark as done: ") + step.titulo}
+             />
+-            {step.done ? 'Hecho · Desmarcar' : 'Marcar este paso'}
++            {step.done ? "Done · Uncheck" : "Mark this step"}
+           </label>
+         )}
+       </AccordionContent>
+@@ -204,12 +202,12 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+     else if (hero) setOpenSteps([id]);
+     announce(
+       step.titulo +
+-        (step.done ? ' pendiente. ' : ' completado. ') +
++        (step.done ? ' pending. ' : ' completed. ') +
+         marks.length +
+-        ' de ' +
++        " of " +
+         steps.length +
+         '. ' +
+-        (upcoming ? 'Próximo paso, ' + upcoming.titulo + ' ' + fmt(upcoming.at) : 'Plan completo.'),
++        (upcoming ? "Next step, " + upcoming.titulo + ' ' + fmt(upcoming.at) : "Plan complete."),
+     );
+     if (!hero && !step.done && upcoming) {
+       requestAnimationFrame(() => {
+@@ -248,14 +246,14 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+           <CalendarDays />
+           <div>
+             <strong>
+-              {companion ? 'Cambió la fecha de la cirugía' : 'Cambió la fecha de tu cirugía'}
++              {companion ? "The surgery was rescheduled" : "Your surgery was rescheduled"}
+             </strong>
+             <p>
+-              Antes · {fmt(chileInstant(saved.anterior))} / Ahora · {fmt(chileInstant(saved.inicio))}
++              Before · {fmt(chileInstant(saved.anterior))} / Now · {fmt(chileInstant(saved.inicio))}
+             </p>
+             <p>
+-              Se actualizaron los horarios.{' '}
+-              {companion ? 'Revisen juntos los cambios.' : 'Revisa y confirma cada paso otra vez.'}
++              The times have changed.{' '}
++              {companion ? "Review the changes together." : "Review and confirm each step again."}
+             </p>
+           </div>
+         </div>
+@@ -266,15 +264,14 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+             <section className="next-card companion blue">
+               <div className="next-label">
+                 <Users size={20} />
+-                Para acompañar
++                For caregivers
+               </div>
+-              <h2>Organiza el traslado</h2>
++              <h2>Plan the trip</h2>
+               <p>
+-                Lleguen al centro el {displayDay(steps.find((s) => s.paso_id === 'S5').at)} a las{' '}
+-                <strong>{displayTime(steps.find((s) => s.paso_id === 'S5').at)}</strong>. Coordinen
+-                también la vuelta a casa.
++                Arrive at the center on {displayDay(steps.find((s) => s.paso_id === 'S5').at)} at{' '}
++                <strong>{displayTime(steps.find((s) => s.paso_id === 'S5').at)}</strong>. Plan the trip home, too.
+               </p>
+-              <Button onClick={() => go('cirugia')}>Ver el recorrido</Button>
++              <Button onClick={() => go('cirugia')}>View the route</Button>
+             </section>
+           ) : (
+             <NextStep step={next} nextRef={nextRef} onToggle={toggle} undo={undo} />
+@@ -282,19 +279,19 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+         </div>
+         <section className="steps-section">
+           <div className="section-title">
+-            <h2>{companion ? 'Pasos del paciente' : 'Mi preparación'}</h2>
++            <h2>{companion ? "Patient's steps" : "My preparation"}</h2>
+             <span className="counter">
+-              {count} de {steps.length} completos
++              {count} of {steps.length} complete
+             </span>
+           </div>
+           <div
+             role="progressbar"
+             className="segments"
+-            aria-label="Pasos completados"
++            aria-label="Completed steps"
+             aria-valuenow={count}
+             aria-valuemin="0"
+             aria-valuemax={steps.length}
+-            aria-valuetext={count + ' de ' + steps.length + ' completados'}
++            aria-valuetext={count + " of " + steps.length + ' completed'}
+           >
+             {steps.map((step, i) => (
+               <i key={step.paso_id} data-filled={i < count} />
+@@ -305,14 +302,14 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+               <span>
+                 <Check size={18} />
+                 {sync.sending
+-                  ? 'Guardando…'
++                  ? 'Saving…'
+                   : sync.connection === 'online'
+-                    ? 'Paso sincronizado'
+-                    : 'Paso completado'}
++                    ? "Step synced"
++                    : "Step completed"}
+               </span>
+               <button onClick={undo}>
+                 <Undo2 size={17} />
+-                Deshacer
++                Undo
+               </button>
+             </div>
+           )}
+@@ -321,7 +318,7 @@ export function Plan({ sync, steps, patient, setSaved, saved, go, announce, comp
+           ) : (
+             <Accordion type="single" collapsible>
+               <AccordionItem value="all">
+-                <AccordionTrigger>Ver pasos completados ({count})</AccordionTrigger>
++                <AccordionTrigger>View completed steps ({count})</AccordionTrigger>
+                 <AccordionContent className="completed-rows">{rows}</AccordionContent>
+               </AccordionItem>
+             </Accordion>
+diff --git a/src/Trip.jsx b/src/Trip.jsx
+index d56b616..cd5994d 100644
+--- a/src/Trip.jsx
++++ b/src/Trip.jsx
+@@ -16,10 +16,10 @@ import { displayDay, displayTime, chileInstant } from '../public/assets/plan.mjs
+ import { fmt, key } from './model.js';
+ 
+ const modes = [
+-  { name: 'Auto', icon: Car, minutes: 18, route: 'M58 139L116 132 110 85 265 65 357 76' },
++  { name: "Car", icon: Car, minutes: 18, route: 'M58 139L116 132 110 85 265 65 357 76' },
+   { name: 'Bus', icon: BusFront, minutes: 32, route: 'M58 139L116 132 218 122 210 72 265 65 357 76' },
+   {
+-    name: 'A pie',
++    name: "Walk",
+     icon: Footprints,
+     minutes: 46,
+     route: 'M58 139L116 132 110 85 210 72 218 122 302 112 308 70 357 76',
+@@ -64,7 +64,7 @@ function RouteMap({ mode }) {
+         d={mode.route}
+         stroke="var(--blue)"
+         pathLength="1"
+-        strokeDasharray={mode.name === 'A pie' ? '.018 .028' : '1'}
++        strokeDasharray={mode.name === "Walk" ? '.018 .028' : '1'}
+         fill="none"
+         strokeLinecap="round"
+         strokeLinejoin="round"
+@@ -90,10 +90,10 @@ export function TripPreview({ steps, patient, onClick }) {
+       <RouteMap mode={mode} />
+       <span className="preview-info">
+         <span>
+-          <strong>Cómo llegar</strong>
++          <strong>Getting there</strong>
+           <span className="muted">
+-            Llega a las {displayTime(arrival)} · {mode.minutes} min{' '}
+-            {mode.name === 'A pie' ? 'a pie' : 'en ' + mode.name.toLowerCase()}
++            Arrive at {displayTime(arrival)} · {mode.minutes} min{' '}
++            {mode.name === "Walk" ? "on foot" : "by " + mode.name.toLowerCase()}
+           </span>
+         </span>
+         <ChevronRight size={21} />
+@@ -112,12 +112,12 @@ export function Trip({ steps, patient, data, saved, companion }) {
+   return (
+     <div className="layout trip-layout">
+       <section>
+-        <h2>Cómo llegar</h2>
++        <h2>Getting there</h2>
+         <div className="map-large">
+           <RouteMap mode={mode} />
+         </div>
+-        <p className="map-note">Ruta simulada desde casa · 3,6 km</p>
+-        <div className="transport" role="group" aria-label="Medio de transporte">
++        <p className="map-note">Sample route from home · 3.6 km</p>
++        <div className="transport" role="group" aria-label="Transportation">
+           {modes.map(({ name, icon: Icon, minutes }, index) => (
+             <button key={name} onClick={() => select(index)} aria-pressed={mode.name === name}>
+               <Icon />
+@@ -129,8 +129,8 @@ export function Trip({ steps, patient, data, saved, companion }) {
+         </div>
+         <div className="times" role="status">
+           {[
+-            ['Salida de casa', departure],
+-            ['Llegada al centro', arrival],
++            ["Leave home", departure],
++            ["Arrive at the center", arrival],
+           ].map(([label, time]) => (
+             <div key={label}>
+               <span>{label}</span>
+@@ -140,10 +140,10 @@ export function Trip({ steps, patient, data, saved, companion }) {
+           ))}
+         </div>
+         <p className="muted small">
+-          Horarios simulados. La dirección es ficticia y puede no aparecer en el mapa.
++          Simulated times. The address is fictional and may not appear on the map.
+         </p>
+         <div className="map-links">
+-          <strong>Consultar la ruta</strong>
++          <strong>See directions</strong>
+           <a
+             target="_blank"
+             rel="noopener noreferrer"
+@@ -175,19 +175,19 @@ export function Trip({ steps, patient, data, saved, companion }) {
+         </div>
+       </section>
+       <section className="details">
+-        <h2>Datos de la cirugía</h2>
++        <h2>Surgery details</h2>
+         <div className="fact">
+           <CalendarDays />
+           <div>
+             <strong>{displayDay(surgery, true)}</strong>
+-            <p>{displayTime(surgery)} · Hora de Chile continental</p>
+-            {saved.anterior && <p>Antes · {fmt(chileInstant(saved.anterior))}</p>}
++            <p>{displayTime(surgery)} · Mainland Chile time</p>
++            {saved.anterior && <p>Before · {fmt(chileInstant(saved.anterior))}</p>}
+           </div>
+         </div>
+         <div className="fact">
+           <MapPin />
+           <div>
+-            <strong>{data.center.nombre.replace(' (ficticio)', '')}</strong>
++            <strong>{data.center.nombre.replace(' (fictional)', '')}</strong>
+             <p>{data.address}</p>
+             <p>{data.center.recepcion}</p>
+           </div>
+@@ -195,9 +195,9 @@ export function Trip({ steps, patient, data, saved, companion }) {
+         <div className="fact">
+           <Hospital />
+           <div>
+-            <h3>Ingreso y equipo</h3>
+-            <p>En admisión, pregunta por la sala 3B. La enfermera Camila Torres te recibirá allí.</p>
+-            <p className="muted small">Equipo ficticio · Centro DEIS {data.center.codigo_deis}</p>
++            <h3>Check-in and care team</h3>
++            <p>At check-in, ask for room 3B. Nurse Camila Torres will meet you there.</p>
++            <p className="muted small">Fictional care team · Facility ID {data.center.codigo_deis}</p>
+           </div>
+         </div>
+         {!companion && (
+@@ -206,14 +206,14 @@ export function Trip({ steps, patient, data, saved, companion }) {
+               <AccordionTrigger>
+                 <span>
+                   <Users />
+-                  Acompañante
++                  Caregiver
+                 </span>
+               </AccordionTrigger>
+               <AccordionContent>
+                 <p>
+                   {patient.acompanante.nombre.split(' (')[0]} · {patient.acompanante.parentesco}
+                 </p>
+-                <p>Comparte el plan para coordinar la llegada y la vuelta a casa.</p>
++                <p>Share the plan to coordinate arrival and the trip home.</p>
+               </AccordionContent>
+             </AccordionItem>
+           </Accordion>
+diff --git a/src/app.jsx b/src/app.jsx
+index bbdc55d..a3e1e7e 100644
+--- a/src/app.jsx
++++ b/src/app.jsx
+@@ -43,14 +43,14 @@ import { Trip, tripFor } from './Trip.jsx';
+ import { Nurse, DocumentList } from './Documents.jsx';
+ 
+ const sections = [
+-  ['guia', 'Mi plan', House],
+-  ['cirugia', 'Mi cirugía', MapPin],
+-  ['documentos', 'Documentos', Folder],
++  ['guia', "My plan", House],
++  ['cirugia', "My surgery", MapPin],
++  ['documentos', "Documents", Folder],
+ ];
+ const roles = [
+-  ['paciente', 'Paciente', UserRound],
+-  ['acompanante', 'Acompañante', Users],
+-  ['enfermeria', 'Enfermería', Stethoscope],
++  ['paciente', "Patient", UserRound],
++  ['acompanante', "Caregiver", Users],
++  ['enfermeria', "Nursing", Stethoscope],
+ ];
+ function Modal({ title, close, children }) {
+   const dialog = useRef(null);
+@@ -71,7 +71,7 @@ function Modal({ title, close, children }) {
+       <div className="sheet">
+         <div className="section-title">
+           <h2 id="modal-title">{title}</h2>
+-          <button aria-label="Cerrar" className="round" onClick={close}>
++          <button aria-label="Close" className="round" onClick={close}>
+             <X />
+           </button>
+         </div>
+@@ -87,7 +87,7 @@ function Entry({ data, open }) {
+     e.preventDefault();
+     const found = data.patients.find((p) => p.codigo_cirugia === code.trim().toUpperCase());
+     if (!found) {
+-      setError('No encontramos ese código. Revísalo e inténtalo de nuevo.');
++      setError("We couldn't find that code. Check it and try again.");
+       return;
+     }
+     open(found);
+@@ -97,10 +97,10 @@ function Entry({ data, open }) {
+       <span className="step-icon blue">
+         <ClipboardList />
+       </span>
+-      <h1>Abre tu guía</h1>
+-      <p className="muted">Ingresa el código de cirugía que te entregó el centro.</p>
++      <h1>Open your guide</h1>
++      <p className="muted">Enter the surgery code provided by the center.</p>
+       <form onSubmit={submit}>
+-        <label htmlFor="code">Código de cirugía</label>
++        <label htmlFor="code">Surgery code</label>
+         <Input
+           id="code"
+           autoComplete="off"
+@@ -121,12 +121,12 @@ function Entry({ data, open }) {
+           </p>
+         )}
+         <Button type="submit">
+-          Ver mi guía <ArrowRight size={20} />
++          View my guide <ArrowRight size={20} />
+         </Button>
+       </form>
+       <Accordion type="single" collapsible>
+         <AccordionItem value="samples">
+-          <AccordionTrigger>Códigos de ejemplo</AccordionTrigger>
++          <AccordionTrigger>Sample codes</AccordionTrigger>
+           <AccordionContent>
+             {data.patients.map((p) => (
+               <button className="menu-link" key={p.paciente_id} onClick={() => open(p)}>
+@@ -147,24 +147,24 @@ function Entry({ data, open }) {
+ function shareText({ patient, steps, data, saved, procedure }) {
+   const { arrival, departure, mode } = tripFor(steps, patient);
+   return [
+-    'Aurora · Demostración ficticia. No son indicaciones médicas.',
++    "Aurora · Fictional demo. Not medical advice.",
+     procedure.nombre,
+-    'Cirugía · ' + fmt(chileInstant(saved.inicio)) + ' (hora de Chile continental)',
++    "Surgery · " + fmt(chileInstant(saved.inicio)) + " (mainland Chile time)",
+     data.center.nombre,
+     data.address,
+     data.center.recepcion,
+-    'Traslado en la simulación · ' + mode.name + ' · ' + mode.minutes + ' min',
+-    'Salida · ' + fmt(departure),
+-    'Llegada · ' + fmt(arrival),
++    "Simulated trip · " + mode.name + ' · ' + mode.minutes + ' min',
++    "Departure · " + fmt(departure),
++    "Arrival · " + fmt(arrival),
+     '',
+     ...steps.map(
+       (s) =>
+-        (s.done ? 'Hecho' : 'Pendiente') +
++        (s.done ? "Done" : "Pending") +
+         ' · ' +
+         s.titulo +
+-        (s.critico ? ' (crítico)' : '') +
++        (s.critico ? " (critical)" : '') +
+         ' · ' +
+-        (s.before ? 'Antes ' + fmt(s.before) + ' / Ahora ' : '') +
++        (s.before ? "Before " + fmt(s.before) + " / Now " : '') +
+         fmt(s.at) +
+         '\n' +
+         instruction(s),
+@@ -211,12 +211,12 @@ function SharePanel({ plan, go, companion }) {
+       !copied
+         ? 'manual'
+         : fromShare
+-          ? 'Resumen copiado. Pégalo en el mensaje que quieras enviar.'
+-          : 'Resumen copiado.',
++          ? "Summary copied. Paste it into your message."
++          : "Summary copied.",
+     );
+   }
+   async function share() {
+-    const payload = { title: 'Mi preparación · Aurora', text };
++    const payload = { title: "My preparation · Aurora", text };
+     const canNativeShare =
+       window.isSecureContext &&
+       typeof navigator.share === 'function' &&
+@@ -234,21 +234,21 @@ function SharePanel({ plan, go, companion }) {
+   return (
+     <>
+       <p className="muted">
+-        El resumen incluye los pasos, sus horarios y el traslado. Tu código y tus archivos quedan fuera.
++        The summary includes steps, timing, and travel. It does not include your code or files.
+       </p>
+       <div className="actions">
+         <Button onClick={share}>
+           <Share />
+-          Compartir resumen
++          Share summary
+         </Button>
+         <Button variant="outline" onClick={() => copy()}>
+           <Copy />
+-          Copiar resumen
++          Copy summary
+         </Button>
+         {!companion && (
+           <Button variant="outline" onClick={() => go('acompanante')}>
+             <Users />
+-            Vista de acompañante
++            Caregiver view
+           </Button>
+         )}
+       </div>
+@@ -256,10 +256,10 @@ function SharePanel({ plan, go, companion }) {
+         <div className="manual-copy">
+           <p role="alert" className="modal-info">
+             <Info size={20} />
+-            <span>El navegador bloqueó la copia. Selecciona el resumen y usa Copiar.</span>
++            <span>Your browser blocked copying. Select the summary and copy it manually.</span>
+           </p>
+           <textarea
+-            aria-label="Resumen para copiar"
++            aria-label="Summary to copy"
+             rows={5}
+             readOnly
+             value={text}
+@@ -293,17 +293,17 @@ function Documents({ items, download, plan }) {
+           <FileText />
+         </span>
+         <div>
+-          <h2>Resumen de preparación</h2>
+-          <p className="muted">Horarios, pasos y traslado · TXT</p>
++          <h2>Preparation summary</h2>
++          <p className="muted">Timing, steps, and travel · TXT</p>
+         </div>
+         <Button onClick={summary}>
+           <Download size={18} />
+-          Descargar resumen
++          Download summary
+         </Button>
+       </div>
+       <section className="center-files">
+         <div className="section-title">
+-          <h2>Archivos del centro</h2>
++          <h2>Files from the center</h2>
+           <span className="file-count">{items.length}</span>
+         </div>
+         <DocumentList items={items} download={download} />
+@@ -352,11 +352,11 @@ function Application({ data }) {
+   const nurseTab = route === 'enfermeria/documentos' ? 'publish' : 'queue';
+   const links = nurse
+     ? [
+-        ['enfermeria', 'Procedimientos', ClipboardList],
+-        ['enfermeria/documentos', 'Documentos', Folder],
++        ['enfermeria', "Procedures", ClipboardList],
++        ['enfermeria/documentos', "Documents", Folder],
+       ]
+     : companion
+-      ? [['guia', 'Guía', House], ['cirugia', 'Cirugía', MapPin], sections[2]]
++      ? [['guia', "Guide", House], ['cirugia', "Surgery", MapPin], sections[2]]
+       : sections;
+   const entry = route === 'inicio';
+   const section = companion ? route.split('/')[1] || 'guia' : route;
+@@ -369,20 +369,20 @@ function Application({ data }) {
+   const home = entry ? 'inicio' : companion ? 'acompanante' : 'guia';
+   const patientItems = items.filter((item) => item.patientId === patient.paciente_id);
+   const heading = nurse
+-    ? 'Enfermería'
++    ? "Nursing"
+     : entry
+-      ? 'Abre tu guía'
++      ? "Open your guide"
+       : section === 'cirugia'
+         ? companion
+-          ? 'Cirugía de ' + name
+-          : 'Mi cirugía'
++          ? "Surgery for " + name
++          : "My surgery"
+         : section === 'documentos'
+           ? companion
+-            ? 'Documentos de ' + name
+-            : 'Documentos'
++            ? "Documents for " + name
++            : "Documents"
+           : companion
+-            ? 'Guía para acompañar a ' + name
+-            : 'Hola, ' + name.split(' ')[0];
++            ? "Caregiver guide for " + name
++            : "Hello, " + name.split(' ')[0];
+   useEffect(() => {
+     const updateRoute = () => {
+       setModal('');
+@@ -450,7 +450,7 @@ function Application({ data }) {
+       a.click();
+       setTimeout(() => URL.revokeObjectURL(url), 60000);
+     } catch {
+-      announce('No se pudo descargar el documento.');
++      announce("The document could not be downloaded.");
+     }
+   }
+   const close = () => setModal('');
+@@ -465,11 +465,11 @@ function Application({ data }) {
+           main.current.scrollIntoView();
+         }}
+       >
+-        Saltar al contenido
++        Skip to content
+       </a>
+       <header className={zoom > 100 && !entry ? 'app-header compact-header' : 'app-header'}>
+         <div className="header-inner">
+-          <a className="brand" aria-label="Aurora · Inicio" href={'#' + home}>
++          <a className="brand" aria-label="Aurora · Home" href={'#' + home}>
+             <img src="./assets/aurora-logo.png" width="110" height="38" alt="" />
+             <span className="demo">Demo</span>
+           </a>
+@@ -481,11 +481,11 @@ function Application({ data }) {
+               aria-expanded={modal === 'menu'}
+             >
+               <Menu />
+-              Menú
++              Menu
+             </button>
+           )}
+           {zoom === 100 && !nurse && !entry && (
+-            <nav aria-label="Guía de preparación">
++            <nav aria-label="Preparation guide">
+               {links.map(([id, label, Icon]) => (
+                 <a
+                   key={id}
+@@ -498,14 +498,14 @@ function Application({ data }) {
+               ))}
+               <button className="mobile-share" onClick={() => setModal('share')}>
+                 <Share />
+-                Compartir
++                Share
+               </button>
+             </nav>
+           )}
+           <div className="header-actions">
+             <button
+               className="text-size"
+-              aria-label={'Accesibilidad para baja visión. Tamaño del texto ' + zoom + ' %'}
++              aria-label={"Low-vision accessibility. Text size " + zoom + ' %'}
+               onClick={() => setModal('zoom')}
+             >
+               A<span>a</span>
+@@ -513,7 +513,7 @@ function Application({ data }) {
+             <button
+               className="profile"
+               onClick={() => setModal('profile')}
+-              aria-label="Perfil y opciones"
++              aria-label="Profile and options"
+               aria-haspopup="dialog"
+             >
+               <span>
+@@ -540,14 +540,14 @@ function Application({ data }) {
+           <p className="sync-alert" role="status">
+             <Info size={20} />
+             {sync.sending
+-              ? 'Sin conexión. Enviaremos los cambios al reconectar.'
+-              : 'Sin conexión al servidor. Se muestran los datos de este dispositivo.'}
++              ? "Offline. Changes will be sent when you reconnect."
++              : "Can't connect. Showing the data saved on this device."}
+           </p>
+         )}
+         {sync.conflict && (
+           <p className="sync-alert" role="alert">
+             <Info size={20} />
+-            El caso cambió en otro dispositivo. Revisa sus pasos actualizados.
++            The case changed on another device. Review the updated steps.
+           </p>
+         )}
+         {entry ? (
+@@ -569,13 +569,13 @@ function Application({ data }) {
+                   <span>{procedure.nombre}</span>
+                   <span className="surgery-date">
+                     <CalendarDays size={17} />
+-                    {displayDay(surgery)} de {saved.inicio.slice(0, 4)} · {displayTime(surgery)}
++                    {displayDay(surgery)} {saved.inicio.slice(0, 4)} · {displayTime(surgery)}
+                   </span>
+                 </div>
+               </div>
+               <Button className="desktop-share" variant="outline" onClick={() => setModal('share')}>
+                 <Share size={19} />
+-                Compartir plan
++                Share plan
+               </Button>
+             </div>
+             {companion && (
+@@ -583,15 +583,15 @@ function Application({ data }) {
+                 <span>
+                   <Users size={19} />
+                   <span>
+-                    Acompañante · <strong>{patient.acompanante.nombre.split(' (')[0]}</strong> (
++                    Caregiver · <strong>{patient.acompanante.nombre.split(' (')[0]}</strong> (
+                     {patient.acompanante.parentesco})
+                   </span>
+                 </span>
+                 <span className="role-details">
+                   <Eye size={19} aria-hidden="true" />
+                   <span>
+-                    <strong>Solo lectura.</strong> Si necesitas hacer un cambio, pídele a{' '}
+-                    {name.split(' ')[0]} que lo haga.
++                    <strong>Read-only.</strong> If something needs to change, ask{' '}
++                    {name.split(' ')[0]} to update it.
+                   </span>
+                 </span>
+               </div>
+@@ -609,11 +609,11 @@ function Application({ data }) {
+       <footer className="app-footer">
+         <span>
+           <Info size={16} />
+-          Demo con datos ficticios. No son indicaciones médicas.
++          Fictional demo. Not medical advice.
+         </span>
+       </footer>
+       {modal === 'menu' && (
+-        <Modal title="Menú" close={close}>
++        <Modal title="Menu" close={close}>
+           {links.map(([id, label, Icon]) => (
+             <a
+               key={id}
+@@ -630,22 +630,22 @@ function Application({ data }) {
+           {!nurse && (
+             <button className="menu-link" onClick={() => setModal('share')}>
+               <Share />
+-              <span>Compartir</span>
++              <span>Share</span>
+             </button>
+           )}
+           <button className="menu-link" onClick={() => setModal('zoom')}>
+             <Type />
+-            <span>Tamaño del texto</span>
++            <span>Text size</span>
+           </button>
+           <button className="menu-link" onClick={() => setModal('profile')}>
+             <UserRound />
+-            <span>Perfil y opciones</span>
++            <span>Profile and options</span>
+           </button>
+         </Modal>
+       )}
+       {modal === 'zoom' && (
+-        <Modal title="Tamaño del texto" close={close}>
+-          <p className="muted">Elige el tamaño que te resulte más cómodo.</p>
++        <Modal title="Text size" close={close}>
++          <p className="muted">Choose the size that's most comfortable for you.</p>
+           {[100, 125, 150, 200].map((n) => (
+             <button
+               className="menu-link"
+@@ -653,7 +653,7 @@ function Application({ data }) {
+               aria-pressed={n === zoom}
+               onClick={() => {
+                 setZoom(n);
+-                announce('Texto al ' + n + ' %.');
++                announce("Text at " + n + ' %.');
+                 close();
+               }}
+             >
+@@ -664,9 +664,9 @@ function Application({ data }) {
+         </Modal>
+       )}
+       {modal === 'profile' && (
+-        <Modal title={nurse || entry ? 'Opciones' : name} close={close}>
+-          {!entry && <p className="muted">{patient.codigo_cirugia} · Demostración</p>}
+-          <div role="group" aria-label="Cambiar vista">
++        <Modal title={nurse || entry ? "Options" : name} close={close}>
++          {!entry && <p className="muted">{patient.codigo_cirugia} · Demo</p>}
++          <div role="group" aria-label="Switch view">
+             {roles.map(([id, label, Icon]) => (
+               <button
+                 key={id}
+@@ -682,18 +682,18 @@ function Application({ data }) {
+           </div>
+           <button className="menu-link" onClick={toggleSchedule}>
+             <CalendarDays />
+-            <span>{changed ? 'Volver a la fecha original' : 'Cambio de fecha'}</span>
++            <span>{changed ? "Return to original date" : "Simulate rescheduling"}</span>
+             <ChevronRight />
+           </button>
+           <button className="menu-link" onClick={() => go('inicio')}>
+             <LogIn />
+-            <span>Ingresar otro código</span>
++            <span>Enter another code</span>
+             <ChevronRight />
+           </button>
+         </Modal>
+       )}
+       {modal === 'share' && (
+-        <Modal title="Compartir plan" close={close}>
++        <Modal title="Share plan" close={close}>
+           <SharePanel plan={plan} go={go} companion={companion} />
+         </Modal>
+       )}
+@@ -707,19 +707,17 @@ function App() {
+     loadData()
+       .then(setData)
+       .catch(() => setFailed(true));
+-    if (location.protocol !== 'file:' && 'serviceWorker' in navigator)
+-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+   }, []);
+   if (!data)
+     return (
+       <main>
+         {failed ? (
+           <>
+-            <h1>No pudimos abrir la guía</h1>
+-            <Button onClick={() => location.reload()}>Reintentar</Button>
++            <h1>We couldn't open your guide</h1>
++            <Button onClick={() => location.reload()}>Try again</Button>
+           </>
+         ) : (
+-          <p role="status">Cargando tu guía…</p>
++          <p role="status">Loading your guide…</p>
+         )}
+       </main>
+     );
+diff --git a/src/model.js b/src/model.js
+index 747ebd6..3978d58 100644
+--- a/src/model.js
++++ b/src/model.js
+@@ -1,7 +1,7 @@
+ import { guides } from '../public/assets/follow-up.mjs';
+ import { centerAddress, displayDay, displayTime, readCatalog } from '../public/assets/plan.mjs';
+ export const people = { 'PAC-061': 'Elena Morales', 'PAC-062': 'Ana Silva', 'PAC-064': 'Carlos Rojas' };
+-export const key = 'aurora-v1';
++export const key = 'aurora-portfolio-en-v1';
+ const path = './datos/';
+ export const fmt = (date) => `${displayDay(date)} · ${displayTime(date)}`;
+ export const changed =
+@@ -11,7 +11,7 @@ async function readFile(name, type = 'json') {
+   const embedded = document.getElementById('demo-data');
+   if (embedded) return JSON.parse(embedded.textContent)[name];
+   const response = await fetch(path + name);
+-  if (!response.ok) throw new Error('No se pudieron cargar los datos');
++  if (!response.ok) throw new Error("The demo data could not be loaded");
+   return response[type]();
+ }
+ export async function loadData() {
+diff --git a/src/reader.js b/src/reader.js
+index 8aa33ef..dac0c80 100644
+--- a/src/reader.js
++++ b/src/reader.js
+@@ -1,4 +1,5 @@
+-const base = new URL('./reader/', location.href).href;
++const base = new URL('../reader/', location.href).href;
++const language = new URL('./eng.traineddata.gz', location.href).href;
+ async function recognize(image) {
+   if (!window.Tesseract)
+     await new Promise((resolve, reject) => {
+@@ -8,10 +9,10 @@ async function recognize(image) {
+       s.onerror = reject;
+       document.head.append(s);
+     });
+-  const worker = await window.Tesseract.createWorker('spa', 1, {
++  const worker = await window.Tesseract.createWorker('eng', 1, {
+     workerPath: base + 'worker.min.js',
+     corePath: base + 'tesseract-core-lstm.wasm.js',
+-    langPath: base.slice(0, -1),
++    langPath: language.slice(0, -'/eng.traineddata.gz'.length),
+     workerBlobURL: false,
+   });
+   try {

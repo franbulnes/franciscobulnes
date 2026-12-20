@@ -29,6 +29,13 @@ import auroraPhone from './assets/projects/aurora-phone.mp4';
 import auroraPhonePoster from './assets/projects/aurora-phone-poster.webp';
 import auroraDesktop from './assets/projects/aurora-imac.mp4';
 import auroraDesktopPoster from './assets/projects/aurora-imac-poster.webp';
+import auroraCoverEn from './assets/projects/aurora-cover-en.webp?progressive';
+import auroraChangeEn from './assets/projects/aurora-change-en.webp?progressive';
+import auroraTripEn from './assets/projects/aurora-trip-en.webp?progressive';
+import auroraPhoneEn from './assets/projects/aurora-phone-en.mp4';
+import auroraPhonePosterEn from './assets/projects/aurora-phone-poster-en.webp';
+import auroraDesktopEn from './assets/projects/aurora-imac-en.mp4';
+import auroraDesktopPosterEn from './assets/projects/aurora-imac-poster-en.webp';
 
 const auroraProject = {
   id: 'aurora',
@@ -105,8 +112,8 @@ const auroraEn = {
   ...auroraProject,
   category: 'Product Design & Accessibility in Healthcare',
   skills: ['UX/UI', 'Interaction design', 'Accessibility', 'Prototyping', 'Front-end'],
-  cover: { image: auroraCover, alt: 'Aurora and Elena’s preparation guide on a phone' },
-  website: { label: 'Try Aurora with sample data (in Spanish)', href: 'https://franciscobulnes.cl/aurora/' },
+  cover: { image: auroraCoverEn, alt: 'Aurora and Elena’s preparation guide on a phone' },
+  website: { label: 'Try Aurora with sample data', href: '/aurora/en/' },
   body: 'If my surgery is at 8:30 a.m. on January 12 and I need to stop eating eight hours earlier, when can I have my last meal? That question was the starting point for Aurora, a guide I designed for people preparing for outpatient surgery. I wanted someone who rarely uses a smartphone to open their guide and see exactly when to stop eating, down to the date and time. In Elena’s example, that’s 12:30 a.m. on January 12.',
   sections: [
     {
@@ -116,7 +123,7 @@ const auroraEn = {
         'My first idea was a weekly calendar. Then I pictured Elena opening the guide the day before surgery. How would she know to look back a week for a step she’d missed?',
         'I gave the earliest unfinished task the most space on the screen. Checking it off crosses it out and opens the next one. I kept the steps in order and left the times visible so Elena could easily go back and correct a mistake.',
       ],
-      video: { ...auroraPhoneVideo, caption: 'Elena’s guide on a phone, from the first step to planning the trip with her daughter, Rosa.' },
+      video: { ...auroraPhoneVideo, src: auroraPhoneEn, poster: auroraPhonePosterEn, width: 396, height: 756, caption: 'Elena’s guide on a phone: complete a step, simulate a schedule change and plan the trip as Rosa.' },
     },
     {
       anchor: 'fecha',
@@ -124,7 +131,7 @@ const auroraEn = {
       paragraphs: [
         'Moving Elena’s surgery to 10 a.m. the following day changed times she might already have written down. I put both dates in a notice and carried the comparison through to each step. When she checked her arrival time, she could see it had moved from 6:30 to 8 a.m. without digging up the original message.',
       ],
-      image: { image: auroraChange, alt: 'The fasting time moves from 12:30 to 2 a.m. and arrival from 6:30 to 8 a.m. the following day.', caption: 'Two steps recalculated when the surgery moves to a new date.' },
+      image: { image: auroraChangeEn, alt: 'The fasting time moves from 12:30 to 2 a.m. and arrival from 6:30 to 8 a.m. the following day.', caption: 'Two steps recalculated when the surgery moves to a new date.' },
     },
     {
       anchor: 'traslado',
@@ -133,7 +140,7 @@ const auroraEn = {
         'Elena’s daughter, Rosa, had a different question. What time do we need to leave home? I put the trip first in her guide. Choosing between driving, taking the bus and walking changes the departure time while keeping the arrival time fixed.',
         'I made the checklist read-only for Rosa so only Elena could confirm what she’d done. I also separated the shareable summary from the clinic’s files. The access code and documents stay out of the summary.',
       ],
-      image: { image: auroraTrip, alt: 'Rosa’s guide alongside a map, transport options and departure and arrival times.', caption: 'The companion view and a trip planned with simulated travel times.' },
+      image: { image: auroraTripEn, alt: 'Rosa’s guide alongside a map, transport options and departure and arrival times.', caption: 'The companion view and a trip planned with simulated travel times.' },
     },
     {
       anchor: 'enfermeria',
@@ -142,7 +149,7 @@ const auroraEn = {
         'I designed the nursing board around a decision the team faces at the start of the day. Who should we call first? I highlighted patients with surgery less than 24 hours away who still had a critical step to confirm.',
         'I kept patient confirmations separate from the team’s reviews. When Isabel confirms her last critical step, for example, her case moves to Resolved even if she still has other tasks left. Nurses can follow the same cases in a list or move cards between columns.',
       ],
-      video: { ...auroraDesktopVideo, caption: 'The desktop workflow. The list and board reflect the same progress.' },
+      video: { ...auroraDesktopVideo, src: auroraDesktopEn, poster: auroraDesktopPosterEn, width: 1200, height: 750, caption: 'The desktop nursing workflow, switching between the board and list views.' },
     },
     {
       anchor: 'documentos',
@@ -156,7 +163,7 @@ const auroraEn = {
       title: 'Testing the design',
       paragraphs: [
         'I built the React prototype with Codex. On a 360-pixel screen with text at 200%, the navigation took up too much space. I collapsed it into a single button that stays within reach as the person scrolls. I also tested the flow with a keyboard and ran accessibility checks with axe.',
-        'To try the Spanish demo, open “Códigos de ejemplo” and choose Elena. Her profile menu lets you switch roles or simulate a change of date. Progress stays in your browser. The patients are fictional and the sample instructions are for demonstration only.',
+        'To try the demo, open the sample codes and choose Elena. Her profile menu lets you switch roles or simulate a change of date. Progress stays in your browser. The patients are fictional and the sample instructions are for demonstration only.',
       ],
     },
   ],
