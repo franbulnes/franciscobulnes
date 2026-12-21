@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { InstagramLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 import { siX } from 'simple-icons';
@@ -18,6 +18,61 @@ const CLOCK_FLIP_STEPS = 4;
 const CLOCK_FLIP_INTERVAL = 75;
 const avatar = Object.values(import.meta.glob('./assets/photos/avatar.webp', { eager: true, query: '?progressive', import: 'default' }))[0];
 const homeBanner = Object.values(import.meta.glob('./assets/photos/home-banner.webp', { eager: true, query: '?progressive', import: 'default' }))[0];
+
+function revealWords(text, sequence = { index: 0 }) {
+  return text.split(/(\s+)/).map((part, i) => {
+    if (!part || /^\s+$/.test(part)) return part;
+    const delay = Math.min(144, sequence.index++ * 24);
+    return <span className="reveal-word" key={i} style={{ '--word-delay': delay + 'ms' }}>{part}</span>;
+  });
+}
+
+function useTextReveal(scopeRef, active = true, nestedScroll = false) {
+  useLayoutEffect(() => {
+    if (!active || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let observer;
+    let frame;
+    let retries = 4;
+    const connect = () => {
+      const scope = scopeRef.current;
+      // The dialog portal may mount after its parent layout effect.
+      if (!scope) {
+        if (retries-- > 0) frame = requestAnimationFrame(connect);
+        return;
+      }
+
+      const root = nestedScroll ? scope : null;
+      const bounds = root?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight };
+      const reveal = element => {
+        element.dataset.focusedText = 'true';
+        delete element.dataset.focusPending;
+      };
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        }
+      }, { root, rootMargin: '32px 0px', threshold: 0 });
+
+      for (const element of scope.querySelectorAll('[data-text-reveal]')) {
+        if (element.dataset.focusedText) continue;
+        const rect = element.getBoundingClientRect();
+        const visible = Math.min(bounds.bottom, rect.bottom) - Math.max(bounds.top, rect.top);
+        if (rect.height > 0 && visible > 0) reveal(element);
+        else {
+          // Prime offscreen text so it never flashes sharp and then blurs.
+          element.dataset.focusPending = 'true';
+          observer.observe(element);
+        }
+      }
+    };
+    connect();
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); };
+  }, [active, nestedScroll, scopeRef]);
+}
 
 function LanguageSwitch({ language, onChange, label, className = '' }) {
   return (
@@ -106,6 +161,7 @@ function ProjectVideo({ video }) {
 
 function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
   const { scrollRef, sections, activeSection, navigate } = useProjectIndex(entry, open, copy);
+  useTextReveal(scrollRef, open, true);
   return (
     <DialogContent lang={entry.language}>
       <DialogClose asChild><button className="dialog-close" aria-label={copy.closeDialog}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10 M15 5 5 15" /></svg></button></DialogClose>
@@ -116,13 +172,13 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
           <article className="dialog-article">
             <header id={sections[0].id} tabIndex={-1} className="dialog-anchor">
               <p className="eyebrow">{entry.category}{entry.year && ` · ${entry.year}`}</p>
-              <DialogTitle asChild><h2>{entry.title}</h2></DialogTitle>
+              <DialogTitle asChild><h2 data-text-reveal>{revealWords(entry.title)}</h2></DialogTitle>
               {entry.cover && <ProgressiveImage {...entry.cover} className="project-cover" loading="eager" fallback={copy.projectImageUnavailable} />}
             </header>
             <div className="dialog-doodles" aria-hidden="true">
               {entry.doodles?.map((doodle, index) => <Sketch key={doodle.kind} kind={doodle.kind} className={`dialog-doodle doodle-slot-${index + 1} doodle-${doodle.tone}`} />)}
             </div>
-            <DialogDescription asChild><p className="dialog-lead">{entry.body}</p></DialogDescription>
+            <DialogDescription asChild><p className="dialog-lead" data-text-reveal>{revealWords(entry.body)}</p></DialogDescription>
             {entry.skills?.length > 0 && (
               <div className="project-skills">
                 <h3 id={`${entry.id}-skills`}>{copy.projectSkills}</h3>
@@ -134,8 +190,8 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
             {entry.sections?.map((section, index) => (
               <section className="dialog-section dialog-anchor" id={sections[index + 1].id} tabIndex={-1} key={section.anchor}>
-                <h3>{section.title}</h3>
-                {section.paragraphs.map(text => <p key={text}>{text}</p>)}
+                <h3 data-text-reveal>{revealWords(section.title)}</h3>
+                {section.paragraphs.map(text => <p key={text} data-text-reveal>{revealWords(text)}</p>)}
                 {section.image && (
                   <figure className={section.image.image.height > section.image.image.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
                     <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
@@ -160,6 +216,8 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
 
 function App() {
   const [language, setLanguage] = useState(() => window.localStorage.getItem('site-language-choice') || 'en');
+  const homeRef = useRef(null);
+  useTextReveal(homeRef);
   const copy = content[language];
   const updatedDate = new Intl.DateTimeFormat(language === 'es' ? 'es-CL' : 'en-US', { dateStyle: 'long', timeZone: copy.timeZone }).format(new Date(__SITE_UPDATED_AT__));
   const [active, setActive] = useState(null);
@@ -178,7 +236,7 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#contenido">{copy.skipLink}</a>
-      <div className="site-wrap" id="inicio">
+      <div className="site-wrap" id="inicio" ref={homeRef}>
         <div className="site-topbar" aria-hidden="true" />
         <div className="home-cover">
           {homeBanner && <ProgressiveImage image={homeBanner} alt="" className="home-cover-image" loading="eager" fetchPriority="high" />}
@@ -198,25 +256,29 @@ function App() {
         <div className="home-copy">
           <header className="site-header">
             {avatar && <div className="avatar-scene"><img src={sleepingMaltese} className="avatar-sleeping-dog" alt="" aria-hidden="true" /><ProgressiveImage image={avatar} alt={`${copy.avatarAlt} ${copy.name}`} className="site-avatar" loading="eager" fetchPriority="high" fallback="FB" /></div>}
-            <div className="profile-copy"><h1>{copy.name}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
+            <div className="profile-copy"><h1 data-text-reveal>{revealWords(copy.name)}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
           </header>
           <main id="contenido">
           <section className="intro" aria-label={copy.sectionLabel}>
             <div className="intro-copy">
-              <p className="intro-lead">{copy.introduction}</p>
-              {copy.biography.map((paragraph, index) => <p key={index}>{paragraph.map((segment, part) => {
-                if (!segment.href) return <React.Fragment key={part}>{segment.text}</React.Fragment>;
-                const isEmail = segment.href === 'mailto:';
-                const href = isEmail
-                  ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(copy.email)}`
-                  : segment.href;
-                return <a key={part} href={href} target="_blank" rel="noreferrer">{segment.text}</a>;
-              })}</p>)}
+              <p className="intro-lead" data-text-reveal>{revealWords(copy.introduction)}</p>
+              {copy.biography.map((paragraph, index) => {
+                const sequence = { index: 0 };
+                return <p key={index} data-text-reveal>{paragraph.map((segment, part) => {
+                  const label = revealWords(segment.text, sequence);
+                  if (!segment.href) return <React.Fragment key={part}>{label}</React.Fragment>;
+                  const isEmail = segment.href === 'mailto:';
+                  const href = isEmail
+                    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(copy.email)}`
+                    : segment.href;
+                  return <a key={part} href={href} target="_blank" rel="noreferrer">{label}</a>;
+                })}</p>;
+              })}
             </div>
           </section>
 
           <section className="projects section" id="proyectos" aria-labelledby="projects-title">
-            <div className="section-heading"><h2 id="projects-title">{copy.projectsTitle}</h2></div>
+            <div className="section-heading"><h2 id="projects-title" data-text-reveal>{revealWords(copy.projectsTitle)}</h2></div>
             {copy.projects.length === 0 ? <div className="projects-empty" aria-label={copy.projectsEmptyAria}>
               <div className="project-list project-list-blurred" aria-hidden="true">
                 {[0, 1, 2].map((row) => <div className="project-row project-row-skeleton" key={row}><span className="skeleton-year" /><div className="project-text"><span className="skeleton-title" /><span className="skeleton-category" /></div><span className="skeleton-date" /></div>)}
@@ -228,7 +290,7 @@ function App() {
                   {p.year && <time dateTime={p.year}>{p.year}</time>}
                   {p.logo && <img className="project-logo" src={p.logo} alt="" width="32" height="32" />}
                 </span>
-                <div className="project-text"><h3>{p.title}</h3><p>{p.category}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
+                <div className="project-text" data-text-reveal><h3>{revealWords(p.title)}</h3><p>{revealWords(p.category)}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>
               <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={setLanguage} />
             </Dialog>)}</div>}

@@ -313,4 +313,48 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
   .entry-dialog h2 { font-size: 19px; }
   .entry-dialog p:not(.eyebrow) { font-size: 13px; }
 }
+
+
+
+/* Keep unseen text in the first animation pose until it reaches view.
+   This avoids a sharp-to-blurred flash as the observer fires. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-word { display: inline-block; }
+
+  [data-focus-pending="true"] .reveal-word {
+    filter: blur(var(--word-focus-blur, 3.5px));
+    opacity: var(--word-focus-opacity, .62);
+    transform: translateY(var(--word-focus-rise, 2.5px));
+  }
+
+  [data-focused-text="true"] .reveal-word {
+    animation: word-focus var(--word-focus-duration, 540ms) cubic-bezier(.28, .22, .44, 1) backwards;
+    animation-delay: var(--word-delay, 0ms);
+  }
+
+  :is(.intro-copy > p, .dialog-article p, .project-text > p) {
+    --word-focus-blur: 2.25px;
+    --word-focus-rise: 2px;
+    --word-focus-opacity: .74;
+    --word-focus-duration: 460ms;
+  }
+
+  [data-text-reveal]:focus-within .reveal-word,
+  .project-row:focus-visible .reveal-word {
+    animation: none;
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes word-focus {
+    from {
+      filter: blur(var(--word-focus-blur, 3.5px));
+      opacity: var(--word-focus-opacity, .62);
+      transform: translateY(var(--word-focus-rise, 2.5px));
+    }
+    to { filter: blur(0); opacity: 1; transform: translateY(0); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
