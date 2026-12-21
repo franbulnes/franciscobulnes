@@ -22,7 +22,7 @@ const homeBanner = Object.values(import.meta.glob('./assets/photos/home-banner.w
 function revealWords(text, sequence = { index: 0 }) {
   return text.split(/(\s+)/).map((part, i) => {
     if (!part || /^\s+$/.test(part)) return part;
-    const delay = Math.min(144, sequence.index++ * 24);
+    const delay = Math.round(120 * (1 - Math.exp(-sequence.index++ / 7)));
     return <span className="reveal-word" key={i} style={{ '--word-delay': delay + 'ms' }}>{part}</span>;
   });
 }
@@ -45,25 +45,37 @@ function useTextReveal(scopeRef, active = true, nestedScroll = false) {
 
       const root = nestedScroll ? scope : null;
       const bounds = root?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight };
-      const reveal = element => {
-        element.dataset.focusedText = 'true';
-        delete element.dataset.focusPending;
+      const groups = new Map();
+      const nodes = scope.querySelectorAll('[data-text-reveal]');
+      const groupKey = element => element.dataset.textReveal || element;
+      for (const element of nodes) {
+        const key = groupKey(element);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(element);
+      }
+
+      const reveal = group => {
+        for (const element of group) {
+          element.dataset.focusedText = 'true';
+          delete element.dataset.focusPending;
+          observer.unobserve(element);
+        }
       };
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          reveal(entry.target);
-          observer.unobserve(entry.target);
+          if (entry.isIntersecting) reveal(groups.get(groupKey(entry.target)));
         }
       }, { root, rootMargin: '32px 0px', threshold: 0 });
 
-      for (const element of scope.querySelectorAll('[data-text-reveal]')) {
-        if (element.dataset.focusedText) continue;
-        const rect = element.getBoundingClientRect();
-        const visible = Math.min(bounds.bottom, rect.bottom) - Math.max(bounds.top, rect.top);
-        if (rect.height > 0 && visible > 0) reveal(element);
-        else {
-          // Prime offscreen text so it never flashes sharp and then blurs.
+      for (const group of groups.values()) {
+        if (group.every(element => element.dataset.focusedText)) continue;
+        const inView = group.some(element => {
+          const rect = element.getBoundingClientRect();
+          return rect.height > 0 && Math.min(bounds.bottom, rect.bottom) > Math.max(bounds.top, rect.top);
+        });
+        // Siblings share a start time, even when a paragraph is below the fold.
+        if (inView) reveal(group);
+        else for (const element of group) {
           element.dataset.focusPending = 'true';
           observer.observe(element);
         }
@@ -172,13 +184,13 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
           <article className="dialog-article">
             <header id={sections[0].id} tabIndex={-1} className="dialog-anchor">
               <p className="eyebrow">{entry.category}{entry.year && ` · ${entry.year}`}</p>
-              <DialogTitle asChild><h2 data-text-reveal>{revealWords(entry.title)}</h2></DialogTitle>
+              <DialogTitle asChild><h2 data-text-reveal="dialog-intro">{revealWords(entry.title)}</h2></DialogTitle>
               {entry.cover && <ProgressiveImage {...entry.cover} className="project-cover" loading="eager" fallback={copy.projectImageUnavailable} />}
             </header>
             <div className="dialog-doodles" aria-hidden="true">
               {entry.doodles?.map((doodle, index) => <Sketch key={doodle.kind} kind={doodle.kind} className={`dialog-doodle doodle-slot-${index + 1} doodle-${doodle.tone}`} />)}
             </div>
-            <DialogDescription asChild><p className="dialog-lead" data-text-reveal>{revealWords(entry.body)}</p></DialogDescription>
+            <DialogDescription asChild><p className="dialog-lead" data-text-reveal="dialog-intro">{revealWords(entry.body)}</p></DialogDescription>
             {entry.skills?.length > 0 && (
               <div className="project-skills">
                 <h3 id={`${entry.id}-skills`}>{copy.projectSkills}</h3>
@@ -190,8 +202,10 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
             {entry.sections?.map((section, index) => (
               <section className="dialog-section dialog-anchor" id={sections[index + 1].id} tabIndex={-1} key={section.anchor}>
-                <h3 data-text-reveal>{revealWords(section.title)}</h3>
-                {section.paragraphs.map(text => <p key={text} data-text-reveal>{revealWords(text)}</p>)}
+                <div data-text-reveal>
+                  <h3>{revealWords(section.title)}</h3>
+                  {section.paragraphs.map(text => <p key={text}>{revealWords(text)}</p>)}
+                </div>
                 {section.image && (
                   <figure className={section.image.image.height > section.image.image.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
                     <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
@@ -256,15 +270,15 @@ function App() {
         <div className="home-copy">
           <header className="site-header">
             {avatar && <div className="avatar-scene"><img src={sleepingMaltese} className="avatar-sleeping-dog" alt="" aria-hidden="true" /><ProgressiveImage image={avatar} alt={`${copy.avatarAlt} ${copy.name}`} className="site-avatar" loading="eager" fetchPriority="high" fallback="FB" /></div>}
-            <div className="profile-copy"><h1 data-text-reveal>{revealWords(copy.name)}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
+            <div className="profile-copy"><h1 data-text-reveal="home-intro">{revealWords(copy.name)}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
           </header>
           <main id="contenido">
           <section className="intro" aria-label={copy.sectionLabel}>
             <div className="intro-copy">
-              <p className="intro-lead" data-text-reveal>{revealWords(copy.introduction)}</p>
+              <p className="intro-lead" data-text-reveal="home-intro">{revealWords(copy.introduction)}</p>
               {copy.biography.map((paragraph, index) => {
                 const sequence = { index: 0 };
-                return <p key={index} data-text-reveal>{paragraph.map((segment, part) => {
+                return <p key={index} data-text-reveal="home-intro">{paragraph.map((segment, part) => {
                   const label = revealWords(segment.text, sequence);
                   if (!segment.href) return <React.Fragment key={part}>{label}</React.Fragment>;
                   const isEmail = segment.href === 'mailto:';

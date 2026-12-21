@@ -322,24 +322,24 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
   .reveal-word { display: inline-block; }
 
   [data-focus-pending="true"] .reveal-word {
-    filter: blur(var(--word-focus-blur, 3.5px));
-    opacity: var(--word-focus-opacity, .62);
+    filter: blur(var(--word-focus-blur, 4.5px));
+    opacity: var(--word-focus-opacity, .25);
     transform: translateY(var(--word-focus-rise, 2px));
   }
 
   [data-focused-text="true"] .reveal-word {
     /* Settle the position first; let the blur resolve at its own pace. */
     animation:
-      word-focus var(--word-focus-duration, 540ms) cubic-bezier(.28, .22, .44, 1) backwards,
-      word-settle 170ms cubic-bezier(.18, .72, .34, 1) backwards;
+      word-focus var(--word-focus-duration, 325ms) cubic-bezier(.22, .52, .35, 1) backwards,
+      word-settle 150ms cubic-bezier(.18, .72, .34, 1) backwards;
     animation-delay: var(--word-delay, 0ms), var(--word-delay, 0ms);
   }
 
   :is(.intro-copy > p, .dialog-article p, .project-text > p) {
-    --word-focus-blur: 2.25px;
+    --word-focus-blur: 3.25px;
     --word-focus-rise: 1.5px;
-    --word-focus-opacity: .74;
-    --word-focus-duration: 460ms;
+    --word-focus-opacity: .39;
+    --word-focus-duration: 300ms;
   }
 
   [data-text-reveal]:focus-within .reveal-word,
@@ -352,8 +352,8 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 
   @keyframes word-focus {
     from {
-      filter: blur(var(--word-focus-blur, 3.5px));
-      opacity: var(--word-focus-opacity, .62);
+      filter: blur(var(--word-focus-blur, 4.5px));
+      opacity: var(--word-focus-opacity, .25);
     }
     to { filter: blur(0); opacity: 1; }
   }
