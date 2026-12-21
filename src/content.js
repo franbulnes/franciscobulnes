@@ -123,7 +123,7 @@ const auroraEn = {
         'My first idea was a weekly calendar. Then I pictured Elena opening the guide the day before surgery. How would she know to look back a week for a step she’d missed?',
         'I gave the earliest unfinished task the most space on the screen. Checking it off crosses it out and opens the next one. I kept the steps in order and left the times visible so Elena could easily go back and correct a mistake.',
       ],
-      video: { ...auroraPhoneVideo, src: auroraPhoneEn, poster: auroraPhonePosterEn, width: 396, height: 756, caption: 'Elena’s guide on a phone: complete a step, simulate a schedule change and plan the trip as Rosa.' },
+      video: { ...auroraPhoneVideo, src: auroraPhoneEn, poster: auroraPhonePosterEn, caption: 'Elena’s preparation on a phone, from checking off the first step to planning the trip with Rosa.' },
     },
     {
       anchor: 'fecha',
@@ -149,7 +149,7 @@ const auroraEn = {
         'I designed the nursing board around a decision the team faces at the start of the day. Who should we call first? I highlighted patients with surgery less than 24 hours away who still had a critical step to confirm.',
         'I kept patient confirmations separate from the team’s reviews. When Isabel confirms her last critical step, for example, her case moves to Resolved even if she still has other tasks left. Nurses can follow the same cases in a list or move cards between columns.',
       ],
-      video: { ...auroraDesktopVideo, src: auroraDesktopEn, poster: auroraDesktopPosterEn, width: 1200, height: 750, caption: 'The desktop nursing workflow, switching between the board and list views.' },
+      video: { ...auroraDesktopVideo, src: auroraDesktopEn, poster: auroraDesktopPosterEn, caption: 'The nursing team switches between list and board views, reviews Elena’s checklist and resolves her case.' },
     },
     {
       anchor: 'documentos',
