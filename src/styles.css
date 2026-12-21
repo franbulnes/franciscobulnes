@@ -76,7 +76,7 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
 .intro .intro-lead { max-width: 490px; }
 .inline-link { color: var(--hyperlink-color); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hyperlink-color) 45%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
 .inline-link:hover { text-decoration-color: var(--hyperlink-color); }
-.intro a { color: var(--body-color); text-decoration: underline; text-decoration-color: #c7c7c7; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
+.intro a { color: var(--body-color); text-decoration: underline; text-decoration-color: #969696; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
 .intro a:hover { text-decoration-color: var(--body-color); }
 .sketch { display: block; width: 100%; height: auto; overflow: visible; }
 .section { margin-top: 45px; scroll-margin-top: 35px; }
@@ -320,6 +320,13 @@ button svg, a > svg { height: 14px; width: 14px; flex-shrink: 0; }
    This avoids a sharp-to-blurred flash as the observer fires. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-word { display: inline-block; }
+
+  /* Text decoration on the anchor does not reach inline-block words. */
+  .intro a .reveal-word {
+    text-decoration-line: underline;
+    text-decoration-color: inherit;
+    text-decoration-thickness: inherit;
+  }
 
   [data-focus-pending="true"] .reveal-word {
     filter: blur(var(--word-focus-blur, 4.5px));
