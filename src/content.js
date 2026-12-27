@@ -249,6 +249,7 @@ const justoEn = {
       title: 'AI-powered inventory',
       paragraphs: [
         'I visited La Birra and Just Burger to understand how each team kept track of stock during a shift. At Mama Chau’s I had a more specific question. Where in that routine did the team run into problems that Justo’s AI could help solve?',
+        'Take a stock count entered after the shift. In Justo, the time the team counted an ingredient matters. If a delivery came in between the count and the moment someone entered it, the system needs to keep that purchase in the balance. In that situation, an AI suggestion would only be useful if the team could check which point in time the number refers to.',
         'The visits gave me a way to assess design proposals for the inventory tool. Before adding an AI feature, I wanted to be able to explain which part of taking inventory it would make easier for the person running the shift.',
       ],
       diagram: {
@@ -338,6 +339,7 @@ const justoEs = {
       title: 'Inventario con IA',
       paragraphs: [
         'Para trabajar en el diseño del inventario fui a La Birra y a Just Burger. Quería entender cómo llevaba el control de las existencias cada equipo durante la jornada. En Mama Chau’s llevé una pregunta más específica. ¿En qué parte de esa rutina se encontraban con dificultades que la IA de Justo podía ayudar a resolver?',
+        'Un ejemplo es el recuento que se ingresa al terminar el turno. En Justo importa la hora en que se contó cada insumo. Si entre el recuento y el registro llegó una compra, el sistema debe conservar ese ingreso al calcular el saldo. En un caso así, una sugerencia de la IA solo sería útil si el equipo pudiera revisar a qué hora corresponde la cifra.',
         'Las visitas me dieron un criterio para evaluar las propuestas. Antes de sumar una función de IA, tenía que poder explicar qué parte del trabajo de inventario le facilitaría a la persona a cargo del turno.',
       ],
       diagram: {
@@ -422,6 +424,7 @@ const cornershopEn = {
       title: 'Four ways into sign-in',
       paragraphs: [
         'I reviewed the sign-in funnel with one question in mind. What was someone trying to do when we asked them to sign in? Mapping the paths from onboarding, stores, the cart and the account screen showed how a single verification step had to accommodate several intentions.',
+        'In 2020, Cornershop brought its web storefront, originally built for desktop, into Uber Eats on mobile. Two years later, designing verification for the web also meant thinking about someone halfway through checkout on a phone.',
         'I agreed on the scope with design and product leads. Our team of four included a design assistant, a product manager, an engineer and me. I used Figma and Maze to work through the flow and its components.',
       ],
       image: { image: cornershopFlow, alt: 'Flow map from onboarding, store, cart, and account screens through email verification', caption: 'Entry points and paths through email verification' },
@@ -501,6 +504,7 @@ const cornershopEs = {
       title: 'Cuatro puntos de entrada',
       paragraphs: [
         'Revisé el embudo de inicio de sesión con una pregunta en mente. ¿Qué estaba tratando de hacer cada persona cuando le pedíamos entrar a su cuenta? Al trazar el recorrido desde la bienvenida, las tiendas, el carrito y la cuenta, vi que un mismo paso de verificación tenía que dar continuidad a intenciones distintas.',
+        'En 2020, Cornershop adaptó su tienda web, pensada originalmente para computadores, para que las personas pudieran hacer sus compras de supermercado desde Uber Eats. Dos años después, al diseñar la verificación para la web, también había que pensar en quien estaba a punto de pagar desde el celular.',
         'Acordé el alcance con los responsables de diseño y producto. En el equipo de cuatro trabajé junto a un asistente de diseño, un product manager y un desarrollador. Usé Figma y Maze para trabajar en el flujo y los componentes.',
       ],
       image: { image: cornershopFlow, alt: 'Mapa del flujo desde la bienvenida, la tienda, el carrito y la cuenta hasta la verificación por correo', caption: 'Puntos de entrada y recorridos de la verificación por correo' },
@@ -603,6 +607,7 @@ const topsortEn = {
       title: 'Choosing a campaign objective',
       paragraphs: [
         'Sponsored listings, banners and reporting had grown at different speeds. To bring the new identity into the product, I focused on one decision in campaign setup. After preparing the creative, the advertiser needs to tell the automated bidding system what to optimize for.',
+        'With manual bidding, an advertiser sets the most they’ll pay in an auction. With automated bidding, Topsort adjusts bids to pursue a goal. That changes what the screen needs to explain. Someone introducing a new product may care about getting it seen, while someone promoting a familiar item may want shoppers to take a specific action.',
         'The design gives three options equal weight until the advertiser picks one. Choosing impressions puts a blue outline around the selection. A panel alongside it explains that the campaign will prioritize exposure. The progress indicator above shows that launch is still a step away.',
       ],
       image: { image: topsortDashboard, alt: 'Topsort dashboard concept with navigation and a campaign setup flow', caption: 'Applying the new visual direction to a campaign workflow' },
@@ -623,6 +628,7 @@ const topsortEn = {
       paragraphs: [
         'At sign-in, the person has one immediate task. I left room for Tomi and soft gradients beside the form. The other side groups the ways to sign in, including Google or Microsoft, email and enterprise single sign-on.',
         'Once inside, the question changes. To understand how a campaign is doing, an advertiser needs to read the clicks chart alongside spend, sales and the status of recent campaigns. On that screen I reserved color for distinguishing data and actions.',
+        'Reading those figures together takes some care. A shopper can click an ad today and buy days later. Topsort lets teams set an attribution window for each ad format, so a sale can still count toward the campaign after the day of the click.',
       ],
       image: { image: topsortExperience, alt: 'Topsort dashboard and sign-in screen with the Tomi character', caption: 'The visual system across sign-in and the dashboard' },
       diagram: {
@@ -697,6 +703,7 @@ const topsortEs = {
       title: 'Elegir el objetivo de campaña',
       paragraphs: [
         'Los anuncios patrocinados, los banners y los reportes habían crecido a ritmos distintos. Para llevar la nueva identidad al producto, trabajé sobre una decisión concreta del flujo de creación de campañas. Después de preparar las piezas, el anunciante tiene que decirle al sistema de pujas automáticas qué quiere optimizar.',
+        'En una puja manual, el anunciante fija cuánto está dispuesto a pagar como máximo en una subasta. En una automática, Topsort ajusta las pujas según la meta. Eso cambia lo que la pantalla tiene que explicar. Al lanzar un producto puede interesar que más personas lo vean, mientras que para uno conocido puede importar que hagan una compra.',
         'En el diseño, las tres opciones tienen el mismo peso hasta que se elige una. Al seleccionar impresiones, el borde azul identifica la elección y el panel lateral explica que la campaña priorizará la exposición del anuncio. El indicador superior deja claro que todavía falta el lanzamiento.',
       ],
       image: { image: topsortDashboard, alt: 'Concepto del dashboard de Topsort con navegación y un flujo de configuración de campaña', caption: 'La nueva dirección visual aplicada a un flujo de campañas' },
@@ -717,6 +724,7 @@ const topsortEs = {
       paragraphs: [
         'Al iniciar sesión, la persona tiene una tarea acotada. Dejé espacio para Tomi y los degradados junto al formulario. Las opciones de acceso se agrupan en el otro lado, donde se puede elegir una cuenta de Google o Microsoft, ingresar con correo o usar el acceso corporativo.',
         'Una vez dentro, la pregunta cambia. Para saber cómo va una campaña hay que relacionar el gráfico de clics con el gasto, las ventas y el estado de las campañas recientes. En esa pantalla reservé el color para distinguir los datos y las acciones.',
+        'Para interpretar esas cifras importa el tiempo. Alguien puede hacer clic en un anuncio hoy y comprar varios días después. Topsort permite definir para cada formato de anuncio durante cuántos días se puede atribuir esa compra a la campaña.',
       ],
       image: { image: topsortExperience, alt: 'Dashboard y pantalla de inicio de sesión de Topsort con el personaje Tomi', caption: 'El sistema visual en el inicio de sesión y el dashboard' },
       diagram: {
