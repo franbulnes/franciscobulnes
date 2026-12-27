@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/project-pages.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "preview:export": "npm run build && node scripts/export-preview.mjs",
     "preview:review": "vite build --mode review --outDir dist-review && node scripts/export-preview.mjs dist-review review.html"

@@ -1,0 +1,106 @@
+.project-detail { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
+.project-diagram {
+  container-type: inline-size;
+  --map-ink: #244976;
+  --map-accent: #306caf;
+  --map-paper: #f1f7fc;
+}
+.diagram-aurora { --map-ink: #0d5366; --map-accent: #087689; --map-paper: #eef9fa; }
+.diagram-justo { --map-ink: #183876; --map-accent: #195bc6; --map-paper: #f0f5ff; }
+.diagram-cornershop { --map-ink: #812033; --map-accent: #cb2643; --map-paper: #fff5f5; }
+
+.case-map {
+  display: grid;
+  justify-items: center;
+  padding: clamp(20px, 6cqi, 36px) clamp(8px, 4cqi, 24px);
+  border-radius: 12px;
+  background-color: var(--map-paper);
+  background-image: radial-gradient(rgb(41 55 73 / .09) .7px, transparent .8px);
+  background-size: 14px 14px;
+  color: #4d5765;
+  line-height: 1.4;
+  font-size: 12px;
+  letter-spacing: -.1px;
+  text-align: center;
+}
+.map-hub, .map-path {
+  border: 1px solid color-mix(in srgb, var(--map-ink) 12%, white);
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(25 46 73 / .04);
+}
+.map-hub {
+  border-radius: 25px;
+  color: var(--map-ink);
+  font-weight: 550;
+  padding: 9px 18px;
+}
+.map-outcome { position: relative; color: #fff; background: var(--map-ink); border-color: transparent; }
+.map-lines { display: block; width: 100%; height: 28px; color: var(--map-accent); opacity: .68; }
+.map-merge { transform: rotate(180deg); }
+.map-hub + .map-lines + .map-paths .map-path::before,
+.map-outcome::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid var(--map-accent);
+  border-width: 0 1px 1px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.map-paths { width: 100%; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+.map-path {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 1cqi;
+  padding: 17px 8px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.map-path svg { color: var(--map-accent); margin-bottom: 6px; }
+.map-path strong { font-weight: 600; color: #1b2638; font-size: 13px; }
+.map-sequence .map-path { margin-inline: 2.4cqi; }
+.map-sequence .map-path + .map-path::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: calc(4.8cqi + 2px);
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--map-accent);
+}
+.map-estimates { grid-template-columns: 1fr 1fr; gap: 7cqi; padding-inline: 7cqi; text-align: left; }
+.estimate { display: flex; flex-direction: column; gap: 8px; }
+.estimate strong { font-size: 32px; font-weight: 550; letter-spacing: -1.4px; color: var(--map-ink); }
+.estimate svg { display: block; margin-top: auto; width: 100%; color: var(--map-accent); }
+
+@container (max-width: 400px) {
+  .map-path { padding: 14px 4px; margin-inline: .6cqi; }
+  .map-path strong { font-size: 12px; }
+  .map-sequence .map-paths { grid-template-columns: 1fr; row-gap: 24px; }
+  .map-sequence .map-path { display: grid; grid-template-columns: 34px 1fr; text-align: left; padding: 12px; }
+  .map-sequence .map-path svg { grid-row: span 2; margin: 0; }
+  .map-sequence .map-path + .map-path::before { content: '↓'; right: 50%; top: -13px; transform: translate(50%, -50%); }
+  .map-estimates { grid-template-columns: 1fr; }
+  .estimate { width: 100%; display: grid; grid-template-columns: 64px 1fr; align-items: center; }
+  .estimate strong { font-size: 28px; }
+  .estimate svg { grid-column: 1 / -1; }
+}
+@container (max-width: 315px) {
+  .map-paths { grid-template-columns: 1fr; gap: 6px; }
+  .map-path { display: grid; grid-template-columns: 28px 1fr; text-align: left; padding: 10px; }
+  .map-path svg { grid-row: span 2; margin: 0; }
+  .map-lines { height: 16px; width: 1px; background: currentColor; }
+  .map-lines path,
+  .map-hub + .map-lines + .map-paths .map-path::before { display: none; }
+  .case-map:not(.map-sequence) .map-paths {
+    padding: 5px 10px;
+    border-radius: 12px;
+    border: 1px dashed color-mix(in srgb, var(--map-accent) 40%, transparent);
+  }
+}
