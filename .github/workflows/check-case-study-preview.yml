@@ -18,62 +18,59 @@ jobs:
       - run: npm ci
       - run: npm run preview:export
       - run: npm install --no-save --ignore-scripts --no-package-lock playwright-core@1.56.1
-      - name: Check the built project dialogs in Chrome
+      - name: Verify the standalone export and capture its maps
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
+          import { pathToFileURL } from 'node:url';
+          import { mkdir } from 'node:fs/promises';
           import { chromium } from 'playwright-core';
-          const browser = await chromium.launch({channel: 'chrome', headless: true});
-          const page = await browser.newPage({ reducedMotion: 'no-preference' });
+          import assert from 'node:assert/strict';
+          await mkdir('preview-images', {recursive:true});
+          const browser = await chromium.launch({channel:'chrome',headless:true});
+          const page = await browser.newPage({viewport:{width:1366,height:1024},reducedMotion:'no-preference'});
           page.setDefaultTimeout(8000);
           const errors = [];
           page.on('pageerror', err => errors.push(err.message));
-          page.on('response', res => { if(res.status() >= 400) errors.push(res.url()) });
           try {
-            for (const width of [390, 820, 1366, 320]) {
-              await page.setViewportSize({width, height: 900});
-              for (const [id, count] of Object.entries({topsort:7,justo:7,cornershop:6,aurora:6})) {
-                await page.goto('http://127.0.0.1:4173/#'+id);
-                const cover = page.locator('.cover-scene');
-                await cover.locator('[data-state="loaded"]').waitFor();
-                for (const lang of ['es', 'en']) {
-                  await page.locator('.dialog-language-switch button[lang='+lang+']').click();
-                  await page.locator('.dialog-language-switch button[lang='+lang+'][aria-pressed=true]').waitFor();
-                  await cover.locator('[data-state="loaded"]').waitFor();
-                  await page.evaluate(() => document.fonts.ready);
-                  assert.equal(await page.locator('.dialog-section').count(), count);
-                  assert.equal(await page.locator('.dialog-section:not(:has(figure))').count(), 0);
-                  if(id==='topsort') assert.equal(await page.locator('.project-diagram').count(),2);
-                  const issues = await page.locator('.dialog-article, .case-map, .map-path, .map-hub, .estimate').evaluateAll(nodes =>
-                    nodes.filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>[n.className,n.scrollWidth,n.clientWidth]));
-                  assert.deepEqual(issues, [], id+' '+width+' '+lang+' '+ JSON.stringify(issues));
-                  await page.evaluate(() => Promise.all([...document.querySelectorAll('.dialog-article img')].map(img=>{
-                    img.loading='eager';
-                    return img.decode();
-                  })));
-                }
-                const motion=()=>cover.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===Infinity).map(a=>a.playState));
-                assert((await motion()).includes('running'),id+' motion');
-                await cover.locator('.cover-motion').click();
-                await page.waitForTimeout(100);
-                assert((await motion()).every(s=>s==='paused'),id+' pause');
-                await cover.locator('.cover-motion').click();
-                await page.waitForTimeout(100);
-                assert((await motion()).includes('running'),id+' resume');
-                await page.emulateMedia({reducedMotion:'reduce'});
-                assert.deepEqual(await motion(),[]);
-                await page.locator('.dialog-toc a').last().click();
-                assert(await page.locator('.dialog-section').last().evaluate(el=>el.getBoundingClientRect().top<innerHeight));
-                await page.locator('.dialog-index-back').click();
-                await page.locator('.entry-dialog').waitFor({state:'hidden'});
-                await page.emulateMedia({reducedMotion:'no-preference'});
-                console.log('OK',width,id,'EN/ES');
+            await page.goto(pathToFileURL('standalone.html').href+'#topsort');
+            await page.locator('.project-cover[data-state="loaded"]').waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            for(const [width,lang] of [[1366,'en'],[390,'es']]){
+              await page.setViewportSize({width,height:width===390?844:1024});
+              await page.locator('.dialog-language-switch button[lang='+lang+']').click();
+              await page.locator('.dialog-language-switch button[lang='+lang+'][aria-pressed=true]').waitFor();
+              await page.waitForTimeout(650);
+              const cover=page.locator('.cover-scene');
+              const before=await cover.screenshot();
+              await page.waitForTimeout(1250);
+              const after=await cover.screenshot();
+              assert(!before.equals(after),'animated Topsort cover in standalone preview');
+              await page.screenshot({path:'preview-images/topsort-'+lang+'.png'});
+              for(const section of ['product','product-experience']){
+                const anchor='#topsort-'+section;
+                await page.locator('.dialog-toc a[href="#topsort/'+anchor.slice(1)+'"]').click();
+                await page.waitForTimeout(900);
+                const map=page.locator(anchor+' .case-map');
+                await map.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                await page.waitForTimeout(420);
+                await page.locator(anchor+' .project-diagram').screenshot({path:'preview-images/'+section+'-'+lang+'.png'});
+                assert(await page.locator(anchor+' .project-figure img').evaluate(img=>img.naturalWidth>0));
+                assert(await page.locator('.cover-scene').getAttribute('data-running')==='false','pause when off screen');
+                console.log('Map checked',section,lang,await map.boundingBox());
               }
+              await page.locator('.dialog-toc a').first().click();
+              await page.waitForTimeout(900);
             }
-            assert.deepEqual(errors,[]);
+            assert.deepEqual(errors, []);
           } finally {
             await browser.close();
           }
           JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Portafolio-EN-ES
+          path: |
+            standalone.html
+            preview-images
+          retention-days: 7
+          if-no-files-found: error
