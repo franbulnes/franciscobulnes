@@ -1,0 +1,79 @@
+name: Check case study preview
+on:
+  push:
+    branches: [codex/project-motion-and-case-studies]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run preview:export
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright-core@1.56.1
+      - name: Check the built project dialogs in Chrome
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright-core';
+          const browser = await chromium.launch({channel: 'chrome', headless: true});
+          const page = await browser.newPage({ reducedMotion: 'no-preference' });
+          page.setDefaultTimeout(8000);
+          const errors = [];
+          page.on('pageerror', err => errors.push(err.message));
+          page.on('response', res => { if(res.status() >= 400) errors.push(res.url()) });
+          try {
+            for (const width of [390, 820, 1366, 320]) {
+              await page.setViewportSize({width, height: 900});
+              for (const [id, count] of Object.entries({topsort:7,justo:7,cornershop:6,aurora:6})) {
+                await page.goto('http://127.0.0.1:4173/#'+id);
+                const cover = page.locator('.cover-scene');
+                await cover.locator('[data-state="loaded"]').waitFor();
+                for (const lang of ['es', 'en']) {
+                  await page.locator('.dialog-language-switch button[lang='+lang+']').click();
+                  await page.locator('.dialog-language-switch button[lang='+lang+'][aria-pressed=true]').waitFor();
+                  await cover.locator('[data-state="loaded"]').waitFor();
+                  await page.evaluate(() => document.fonts.ready);
+                  assert.equal(await page.locator('.dialog-section').count(), count);
+                  assert.equal(await page.locator('.dialog-section:not(:has(figure))').count(), 0);
+                  if(id==='topsort') assert.equal(await page.locator('.project-diagram').count(),2);
+                  const issues = await page.locator('.dialog-article, .case-map, .map-path, .map-hub, .estimate').evaluateAll(nodes =>
+                    nodes.filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>[n.className,n.scrollWidth,n.clientWidth]));
+                  assert.deepEqual(issues, [], id+' '+width+' '+lang+' '+ JSON.stringify(issues));
+                  await page.evaluate(() => Promise.all([...document.querySelectorAll('.dialog-article img')].map(img=>{
+                    img.loading='eager';
+                    return img.decode();
+                  })));
+                }
+                const motion=()=>cover.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===Infinity).map(a=>a.playState));
+                assert((await motion()).includes('running'),id+' motion');
+                await cover.locator('.cover-motion').click();
+                await page.waitForTimeout(100);
+                assert((await motion()).every(s=>s==='paused'),id+' pause');
+                await cover.locator('.cover-motion').click();
+                await page.waitForTimeout(100);
+                assert((await motion()).includes('running'),id+' resume');
+                await page.emulateMedia({reducedMotion:'reduce'});
+                assert.deepEqual(await motion(),[]);
+                await page.locator('.dialog-toc a').last().click();
+                assert(await page.locator('.dialog-section').last().evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+                await page.locator('.dialog-index-back').click();
+                await page.locator('.entry-dialog').waitFor({state:'hidden'});
+                await page.emulateMedia({reducedMotion:'no-preference'});
+                console.log('OK',width,id,'EN/ES');
+              }
+            }
+            assert.deepEqual(errors,[]);
+          } finally {
+            await browser.close();
+          }
+          JS
