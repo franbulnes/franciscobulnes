@@ -1,0 +1,87 @@
+.cover-scene { position: relative; }
+.cover-motion { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-motion {
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 12px;
+    background: transparent;
+    color: #fff;
+    border-radius: 12px;
+  }
+  .cover-motion svg {
+    width: 28px;
+    height: 28px;
+    padding: 7px;
+    border-radius: 50%;
+    background: rgb(15 20 31 / .65);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .cover-motion:is(:hover, :focus-visible, [data-paused="true"]) svg { opacity: 1; }
+
+  /* Move the subject independently of the cloud or wordmark. The masks
+     feather out within the empty sky and the space beside the phone. */
+  :is(.cover-topsort, .cover-aurora) .project-cover[data-state="loaded"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cover-photo) center / cover no-repeat;
+  }
+  .cover-topsort .project-cover::after {
+    mask-image: linear-gradient(90deg, transparent 21%, #000 29% 74%, transparent 81%);
+    animation: cover-float 8s ease-in-out infinite;
+  }
+  .cover-aurora .project-cover::after {
+    mask-image: linear-gradient(90deg, transparent 45%, #000 50%);
+    transform-origin: 70% 0;
+    animation: cover-lift 10s ease-in-out infinite;
+  }
+
+  .cover-justo .project-cover[data-state="loaded"] img {
+    transform-origin: 48% 24%;
+    animation: cover-road 14s ease-in-out infinite;
+  }
+  .cover-justo .project-cover[data-state="loaded"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 35% 70% at 50% 0%, #ffedbd5c, transparent);
+    animation: cover-sunlight 14s ease-in-out infinite;
+  }
+  .cover-cornershop .project-cover[data-state="loaded"] img {
+    animation: cover-orbit 12s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+
+  .cover-scene[data-running="false"] .project-cover img,
+  .cover-scene[data-running="false"] .project-cover::after { animation-play-state: paused; }
+
+  @keyframes cover-float {
+    0%, 100% { transform: translateY(1.1%) scale(1.032); }
+    50% { transform: translate(.45%, -1.65%) scale(1.04); }
+  }
+  @keyframes cover-lift {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(-2.4%) scale(1.03); }
+  }
+  @keyframes cover-road {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(-1.6%) scale(1.075); }
+  }
+  @keyframes cover-sunlight {
+    0%, 100% { transform: translateX(-9%); opacity: .12; }
+    50% { transform: translateX(7%); opacity: .85; }
+  }
+  @keyframes cover-orbit {
+    0%, 100% { transform: none; }
+    36% { transform: translate(.6%, -.6%) scale(1.036); }
+    67% { transform: translate(-.45%, .4%) scale(1.025); }
+  }
+}

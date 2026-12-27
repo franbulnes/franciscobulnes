@@ -6,6 +6,8 @@ import { content } from './content';
 import { Agentation } from 'agentation';
 import Sketch from './components/Sketch';
 import ProgressiveImage from './components/ProgressiveImage';
+import ProjectCover from './components/ProjectCover';
+import ProjectDiagram from './components/ProjectDiagram';
 import ProjectIndex, { useProjectIndex } from './components/ProjectIndex';
 import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog';
 import './styles.css';
@@ -185,7 +187,7 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
             <header id={sections[0].id} tabIndex={-1} className="dialog-anchor">
               <p className="eyebrow">{entry.category}{entry.year && ` · ${entry.year}`}</p>
               <DialogTitle asChild><h2 data-text-reveal="dialog-intro">{revealWords(entry.title)}</h2></DialogTitle>
-              {entry.cover && <ProgressiveImage {...entry.cover} className="project-cover" loading="eager" fallback={copy.projectImageUnavailable} />}
+              {entry.cover && <ProjectCover project={entry.id} cover={entry.cover} copy={copy} />}
             </header>
             <div className="dialog-doodles" aria-hidden="true">
               {entry.doodles?.map((doodle, index) => <Sketch key={doodle.kind} kind={doodle.kind} className={`dialog-doodle doodle-slot-${index + 1} doodle-${doodle.tone}`} />)}
@@ -208,10 +210,17 @@ function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
                 </div>
                 {section.image && (
                   <figure className={section.image.image.height > section.image.image.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
-                    <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
+                    {section.image.viewBox ? (
+                      <svg className="project-detail" viewBox={section.image.viewBox} role="img" aria-label={section.image.alt}>
+                        <image href={section.image.image.src} width={section.image.image.width} height={section.image.image.height} />
+                      </svg>
+                    ) : (
+                      <ProgressiveImage image={section.image.image} alt={section.image.alt} fallback={copy.projectImageUnavailable} />
+                    )}
                     <figcaption>{section.image.caption}</figcaption>
                   </figure>
                 )}
+                {section.diagram && <ProjectDiagram project={entry.id} diagram={section.diagram} />}
                 {section.video && (
                   <figure className={!section.video.device && section.video.height > section.video.width ? 'project-figure project-figure-portrait' : 'project-figure'}>
                     <ProjectVideo video={section.video} />
