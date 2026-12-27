@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { InstagramLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 import { siX } from 'simple-icons';
+import { plainClick, projectPath, readRoute, writePath } from './routes';
 import { content } from './content';
 import { Agentation } from 'agentation';
 import Sketch from './components/Sketch';
@@ -173,8 +174,8 @@ function ProjectVideo({ video }) {
   );
 }
 
-function EntryDialog({ entry, open, copy, language, onLanguageChange }) {
-  const { scrollRef, sections, activeSection, navigate } = useProjectIndex(entry, open, copy);
+function EntryDialog({ entry, open, path, copy, language, onLanguageChange }) {
+  const { scrollRef, sections, activeSection, navigate } = useProjectIndex(entry, open, copy, path);
   useTextReveal(scrollRef, open, true);
   return (
     <DialogContent lang={entry.language}>
@@ -243,22 +244,30 @@ function App() {
   useTextReveal(homeRef);
   const copy = content[language];
   const updatedDate = new Intl.DateTimeFormat(language === 'es' ? 'es-CL' : 'en-US', { dateStyle: 'long', timeZone: copy.timeZone }).format(new Date(__SITE_UPDATED_AT__));
-  const [active, setActive] = useState(null);
+  const [path, setPath] = useState(() => readRoute(content.en.projects));
+  const active = copy.projects.find(p => path.startsWith(projectPath(p.id)));
   useEffect(() => {
-    const sync = () => setActive(content[language].projects.find(e => e.id === window.location.hash.slice(1).split('/')[0]) || null);
-    sync(); window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, [language]);
+    const sync = () => setPath(readRoute(content.en.projects));
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
+  function changePath(next, push = false) {
+    writePath(next, push);
+    setPath(next);
+  }
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem('site-language-choice', language);
     document.title = copy.pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', copy.pageDescription);
   }, [language, copy]);
-  const close = () => { setActive(null); window.history.replaceState(null, '', window.location.pathname + window.location.search); };
   return (
     <>
-      <a className="skip-link" href="#contenido">{copy.skipLink}</a>
+      <a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido').focus(); }}>{copy.skipLink}</a>
       <div className="site-wrap" id="inicio" ref={homeRef}>
         <div className="site-topbar" aria-hidden="true" />
         <div className="home-cover">
@@ -281,7 +290,7 @@ function App() {
             {avatar && <div className="avatar-scene"><img src={sleepingMaltese} className="avatar-sleeping-dog" alt="" aria-hidden="true" /><ProgressiveImage image={avatar} alt={`${copy.avatarAlt} ${copy.name}`} className="site-avatar" loading="eager" fetchPriority="high" fallback="FB" /></div>}
             <div className="profile-copy"><h1 data-text-reveal="home-intro">{revealWords(copy.name)}</h1><p className="updated">{copy.updated} {updatedDate}</p></div>
           </header>
-          <main id="contenido">
+          <main id="contenido" tabIndex={-1}>
           <section className="intro" aria-label={copy.sectionLabel}>
             <div className="intro-copy">
               <p className="intro-lead" data-text-reveal="home-intro">{revealWords(copy.introduction)}</p>
@@ -307,15 +316,19 @@ function App() {
                 {[0, 1, 2].map((row) => <div className="project-row project-row-skeleton" key={row}><span className="skeleton-year" /><div className="project-text"><span className="skeleton-title" /><span className="skeleton-category" /></div><span className="skeleton-date" /></div>)}
               </div>
               <div className="projects-empty-label">{copy.projectsEmptyLabel}</div>
-            </div> : <div className="project-list">{copy.projects.map((p) => <Dialog key={p.id} open={active?.id === p.id} onOpenChange={open => open ? setActive(p) : close()}>
-              <DialogTrigger asChild><a className="project-row" href={`#${p.id}`} lang={p.language}>
+            </div> : <div className="project-list">{copy.projects.map((p) => <Dialog key={p.id} open={active?.id === p.id} onOpenChange={open => { if (!open) changePath('/'); }}>
+              <DialogTrigger asChild><a className="project-row" href={projectPath(p.id)} lang={p.language} onClick={event => {
+                if (!plainClick(event)) return;
+                event.preventDefault();
+                changePath(projectPath(p.id), true);
+              }}>
                 <span className="project-number">
                   {p.year && <time dateTime={p.year}>{p.year}</time>}
                   {p.logo && <img className="project-logo" src={p.logo} alt="" width="32" height="32" />}
                 </span>
                 <div className="project-text" data-text-reveal><h3>{revealWords(p.title)}</h3><p>{revealWords(p.category)}</p></div>{p.date && <time className="project-date" dateTime={p.dateISO}>({p.date})</time>}
               </a></DialogTrigger>
-              <EntryDialog entry={p} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={setLanguage} />
+              <EntryDialog entry={p} path={path} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={next => { setPath(readRoute(copy.projects)); setLanguage(next); }} />
             </Dialog>)}</div>}
           </section>
           </main>

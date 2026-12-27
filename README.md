@@ -4,7 +4,7 @@ Sitio personal estático con versiones en inglés y español, una biografía edi
 
 ## Desarrollo
 
-Requisitos: Node.js 22.12+ o 24 y npm.
+Requisitos: Node.js 22.15+ o 24 y npm.
 
 ```bash
 npm ci
@@ -46,3 +46,10 @@ npm run preview
 La demo de Aurora en español vive en `public/aurora/index.html`; su edición en inglés vive en `public/aurora/en/index.html`. En el caso Aurora, cada versión del portafolio enlaza a su propia demo. No sobreescribas la versión en español al actualizar la versión en inglés. El parche de localización y los pasos para regenerarla están en [scripts/aurora-en/REBUILD.md](scripts/aurora-en/REBUILD.md).
 
 El workflow de `.github/workflows` compila y despliega `dist` al subir cambios a `main`. GitHub Pages sirve el sitio como archivos estáticos. El dominio configurado en `public/CNAME` es `franciscobulnes.cl` y la base actual es `/`.
+
+## Enlaces de proyectos
+
+Cada proyecto y sección tiene una ruta propia, por ejemplo `/justo/inventory/`.
+El mapa de nombres está en `src/routes.js`. Al agregar un proyecto, registra ahí su ruta y conserva los identificadores de sección anteriores para que funcionen los enlaces compartidos.
+`npm run build` genera los directorios con su propio HTML para GitHub Pages.
+El caso de Aurora vive en `/aurora-design/` y la demo sigue en `/aurora/`.
