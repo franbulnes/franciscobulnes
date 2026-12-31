@@ -12,6 +12,7 @@ import ProjectDiagram from './components/ProjectDiagram';
 import ProjectIndex, { useProjectIndex } from './components/ProjectIndex';
 import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog';
 import './styles.css';
+import { Company, ToolsBio, Stack } from './components/Tools';
 import resumeEnUrl from './assets/francisco-bulnes-resume-en.pdf?url';
 import cvEsUrl from './assets/francisco-bulnes-cv-es.pdf?url';
 import sleepingMaltese from './assets/photos/sleeping-maltese.webp';
@@ -296,7 +297,10 @@ function App() {
               <p className="intro-lead" data-text-reveal="home-intro">{revealWords(copy.introduction)}</p>
               {copy.biography.map((paragraph, index) => {
                 const sequence = { index: 0 };
-                return <p key={index} data-text-reveal="home-intro">{paragraph.map((segment, part) => {
+                return <React.Fragment key={index}>
+                  {index === 2 && <ToolsBio language={language} reveal={revealWords} />}
+                  <p data-text-reveal="home-intro">{paragraph.map((segment, part) => {
+                  if (segment.company) return <Company key={part} segment={segment} delay={Math.round(120 * (1 - Math.exp(-sequence.index++ / 7)))} />;
                   const label = revealWords(segment.text, sequence);
                   if (!segment.href) return <React.Fragment key={part}>{label}</React.Fragment>;
                   const isEmail = segment.href === 'mailto:';
@@ -304,7 +308,7 @@ function App() {
                     ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(copy.email)}`
                     : segment.href;
                   return <a key={part} href={href} target="_blank" rel="noreferrer">{label}</a>;
-                })}</p>;
+                })}</p></React.Fragment>;
               })}
             </div>
           </section>
@@ -331,6 +335,7 @@ function App() {
               <EntryDialog entry={p} path={path} open={active?.id === p.id} copy={content[p.language] ?? copy} language={language} onLanguageChange={next => { setPath(readRoute(copy.projects)); setLanguage(next); }} />
             </Dialog>)}</div>}
           </section>
+          <Stack language={language} reveal={revealWords} />
           </main>
           <footer className="site-footer"><LocalClock locale={language} /><WeatherCloud /></footer>
         </div>

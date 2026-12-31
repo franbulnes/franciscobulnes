@@ -769,18 +769,18 @@ export const content = {
     biography: [
       [
         { text: 'Nací y crecí en Santiago de Chile, donde sigo viviendo. Mi último rol fue en ' },
-        { text: 'Topsort', href: 'https://www.topsort.com' },
+        { text: 'Topsort', company: 'topsort', href: 'https://www.topsort.com' },
         { text: ' como líder de diseño, donde lideré un equipo de cuatro diseñadores.' },
       ],
       [
         { text: 'Anteriormente trabajé en ' },
-        { text: 'Get Justo', href: 'https://www.getjusto.com' },
+        { text: 'Get Justo', company: 'justo', href: 'https://www.getjusto.com' },
         { text: ', ' },
-        { text: 'Cornershop', href: 'https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/' },
+        { text: 'Cornershop', company: 'cornershop', href: 'https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/' },
         { text: ' y en otros proyectos como ' },
-        { text: 'Itaú Chile', href: 'https://www.itau.cl/personas' },
+        { text: 'Itaú Chile', company: 'itau', href: 'https://www.itau.cl/personas' },
         { text: ' e ' },
-        { text: 'I MILLE Italia', href: 'https://imille.co/' },
+        { text: 'I MILLE Italia', company: 'imille', href: 'https://imille.co/' },
         { text: '.' },
       ],
       [
@@ -835,18 +835,18 @@ export const content = {
     biography: [
       [
         { text: 'Born and raised in Santiago, Chile, where I still live. Most recently, I worked at ' },
-        { text: 'Topsort', href: 'https://www.topsort.com' },
+        { text: 'Topsort', company: 'topsort', href: 'https://www.topsort.com' },
         { text: ' as Design Lead, where I led a team of four designers.' },
       ],
       [
         { text: 'Previously, I worked at ' },
-        { text: 'Get Justo', href: 'https://www.getjusto.com' },
+        { text: 'Get Justo', company: 'justo', href: 'https://www.getjusto.com' },
         { text: ', ' },
-        { text: 'Cornershop', href: 'https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/' },
+        { text: 'Cornershop', company: 'cornershop', href: 'https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/' },
         { text: ', and on other projects with ' },
-        { text: 'Itaú Chile', href: 'https://www.itau.cl/personas' },
+        { text: 'Itaú Chile', company: 'itau', href: 'https://www.itau.cl/personas' },
         { text: ' and ' },
-        { text: 'I MILLE Italy', href: 'https://imille.co/' },
+        { text: 'I MILLE Italy', company: 'imille', href: 'https://imille.co/' },
         { text: '.' },
       ],
       [
