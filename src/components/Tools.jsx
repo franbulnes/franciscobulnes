@@ -4,6 +4,8 @@ import cornershop from '../assets/projects/cornershop-logo.webp';
 
 const icons = import.meta.glob('../assets/tools/*.png', { eager: true, import: 'default' });
 const tools = {
+  react: ['React'],
+  v0: ['v0'],
   granola: ['Granola', '#aec040', 'www.granola.ai', '#202218'],
   mixpanel: ['Mixpanel', '#6843e8', 'mixpanel.com'],
   maze: ['Maze', '#111', 'maze.co'],
@@ -25,7 +27,6 @@ const groups = [
 const design = ['figma','claude','chatgpt','framer','cursor','lovable','magic'];
 const text = {
   es: {
-    bio: ['En las entrevistas tomo notas con ', ' Diseño en ', ' y programo con ', ' y '],
     title: 'Mi stack',
     rows: [
       ['Entrevistas e investigación', 'Comparo lo que escucho en las entrevistas con lo que observo en las pruebas y los datos de uso.'],
@@ -35,7 +36,6 @@ const text = {
     dock: 'Herramientas de diseño que uso',
   },
   en: {
-    bio: ['I take interview notes with ', ' design in ', ' and turn prototypes into code with ', ' and '],
     title: 'My stack',
     rows: [
       ['Interviews & research', 'I compare what people tell me in interviews with what I see in usability tests and product data.'],
@@ -67,21 +67,15 @@ function Mark({ id }) {
   return <span className="tool-mark"><img src={id === 'cornershop' ? cornershop : icons['../assets/tools/' + id + '.png']} alt="" /></span>;
 }
 
-export function ToolsBio({language, reveal}) {
-  const sequence = { index: 0 };
-  const punctuation = language === 'es' ? ['.', '', '', '.'] : [',', ',', '', '.'];
-  return <p className="tools-bio" data-text-reveal="home-intro">
-    {['granola','figma','codex','cursor'].map((id,i) => {
-      const [name, color, domain, ink = 'white'] = tools[id];
-      return <React.Fragment key={id}>
-        {reveal(text[language].bio[i],sequence)}
-        <span className="tool-phrase"><a className="bio-tool reveal-word" href={'https://' + domain} target="_blank" rel="noreferrer"
-          style={{'--brand':color, '--ink-on-brand':ink,'--word-delay': (60+i*20)+'ms'}}>
-          <Mark id={id}/><span className="tool-name">{name}</span>
-        </a>{punctuation[i]}</span>
-      </React.Fragment>;
-    })}
-  </p>;
+export function ProjectStack({entry}) {
+  const heading = entry.id + '-stack';
+  return <div className="project-skills project-stack">
+    <h3 id={heading}>Stack</h3>
+    <ul aria-labelledby={heading}>
+      {entry.stack.map(id => <li key={id}><Mark id={id}/>{tools[id][0]}</li>)}
+      {entry.stackExtras?.map(label => <li key={label}>{label}</li>)}
+    </ul>
+  </div>;
 }
 
 function ToolGroup({ids, dock = false}) {

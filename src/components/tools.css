@@ -5,8 +5,9 @@
 }
 .tool-mark::after { content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .065); }
 .tool-mark img { width:100%; height:100%; object-fit:contain; }
-.intro .tools-bio, .intro p:has(.company) { line-height:1.78; text-wrap:pretty; }
-.tool-phrase { white-space:nowrap; }
+.intro p:has(.company) { line-height:1.78; text-wrap:pretty; }
+.intro .personal-link { white-space:nowrap; }
+.intro .personal-link .personal-emoji { display:inline-block; margin-right:.25em; text-decoration:none; }
 .intro .intro-copy a.bio-tool {
   display:inline-block; --size:1.27em; white-space:nowrap; text-decoration:none;
 }
@@ -19,10 +20,6 @@
 .bio-tool:is(:hover,:focus-visible,:active) .tool-name::before { opacity:1; transform:scale(1); }
 .bio-tool:is(:hover,:focus-visible,:active) .tool-name { color:var(--ink-on-brand); }
 .bio-tool:is(:hover,:focus-visible,:active) .tool-mark { transform:translateY(-1px) rotate(-5deg); }
-.bio-tool[href*="figma"]:is(:hover,:focus-visible,:active) .tool-name {
-  background:linear-gradient(90deg,#ff7045 18%,#ff9389 22% 32%,#c18aff 36% 53%,#54cdfc 57% 77%,#3fe2ad 82%);
-  background-clip:text; -webkit-text-fill-color:transparent;
-}
 .stack { container-type:inline-size; }
 .stack-row { display:grid; grid-template-columns:226px 1fr; gap:14px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); }
 .stack h3 { font-size:13px; font-weight:480; line-height:1.45; }
@@ -80,3 +77,4 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
+.project-stack li { display:inline-flex; align-items:center; gap:6px; --size:16px; }

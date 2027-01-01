@@ -12,7 +12,7 @@ import ProjectDiagram from './components/ProjectDiagram';
 import ProjectIndex, { useProjectIndex } from './components/ProjectIndex';
 import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog';
 import './styles.css';
-import { Company, ToolsBio, Stack } from './components/Tools';
+import { Company, ProjectStack, Stack } from './components/Tools';
 import resumeEnUrl from './assets/francisco-bulnes-resume-en.pdf?url';
 import cvEsUrl from './assets/francisco-bulnes-cv-es.pdf?url';
 import sleepingMaltese from './assets/photos/sleeping-maltese.webp';
@@ -203,6 +203,7 @@ function EntryDialog({ entry, open, path, copy, language, onLanguageChange }) {
                 </ul>
               </div>
             )}
+            {entry.stack?.length > 0 && <ProjectStack entry={entry} />}
             {entry.website && <p><a className="inline-link" href={entry.website.href} target="_blank" rel="noreferrer">{entry.website.label}</a></p>}
             {entry.sections?.map((section, index) => (
               <section className="dialog-section dialog-anchor" id={sections[index + 1].id} tabIndex={-1} key={section.anchor}>
@@ -297,9 +298,7 @@ function App() {
               <p className="intro-lead" data-text-reveal="home-intro">{revealWords(copy.introduction)}</p>
               {copy.biography.map((paragraph, index) => {
                 const sequence = { index: 0 };
-                return <React.Fragment key={index}>
-                  {index === 2 && <ToolsBio language={language} reveal={revealWords} />}
-                  <p data-text-reveal="home-intro">{paragraph.map((segment, part) => {
+                return <p key={index} data-text-reveal="home-intro">{paragraph.map((segment, part) => {
                   if (segment.company) return <Company key={part} segment={segment} delay={Math.round(120 * (1 - Math.exp(-sequence.index++ / 7)))} />;
                   const label = revealWords(segment.text, sequence);
                   if (!segment.href) return <React.Fragment key={part}>{label}</React.Fragment>;
@@ -307,8 +306,11 @@ function App() {
                   const href = isEmail
                     ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(copy.email)}`
                     : segment.href;
-                  return <a key={part} href={href} target="_blank" rel="noreferrer">{label}</a>;
-                })}</p></React.Fragment>;
+                  return <a key={part} href={href} target="_blank" rel="noreferrer" className={segment.emoji ? 'personal-link' : undefined}>
+                    {segment.emoji && <span aria-hidden="true" className="personal-emoji reveal-word">{segment.emoji}</span>}
+                    {label}
+                  </a>;
+                })}</p>;
               })}
             </div>
           </section>

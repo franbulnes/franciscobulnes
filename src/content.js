@@ -41,6 +41,7 @@ import auroraDesktopEn from './assets/projects/aurora-imac-en.mp4';
 import auroraDesktopPosterEn from './assets/projects/aurora-imac-poster-en.webp';
 
 const auroraProject = {
+  stack: ['codex', 'react'],
   id: 'aurora',
   title: 'Aurora',
   year: '2026',
@@ -203,6 +204,7 @@ const justoStandaloneAppVideo = { src: justoStandaloneApp, poster: justoStandalo
 const justoKioskVideo = { src: justoKiosk, poster: justoKioskPoster, width: 480, height: 848 };
 
 const justoProject = {
+  stack: ['cursor', 'v0', 'react'],
   id: 'justo',
   title: 'Justo',
   year: '2025',
@@ -390,6 +392,7 @@ const justoEs = {
 };
 
 const cornershopProject = {
+  stack: ['figma', 'maze'],
   id: 'cornershop',
   title: 'Cornershop by Uber',
   year: '2022',
@@ -556,10 +559,14 @@ const cornershopEs = {
   ],
 };
 
-const topsortProject = { id: 'topsort', title: 'Topsort', year: '2026', logo: topsortLogo };
+const topsortProject = {
+  stack: ['figma'],
+  id: 'topsort', title: 'Topsort', year: '2026', logo: topsortLogo,
+};
 
 const topsortEn = {
   ...topsortProject,
+  stackExtras: ['Design tokens', 'Component library'],
   category: 'Design Leadership · Brand & Product Systems',
   skills: ['Design leadership', 'Brand strategy', 'Product design', 'Design systems'],
   cover: { image: topsortCover, alt: 'Person jumping against a blue sky with pink balloons' },
@@ -656,6 +663,7 @@ const topsortEn = {
 
 const topsortEs = {
   ...topsortProject,
+  stackExtras: ['Tokens de diseño', 'Biblioteca de componentes'],
   category: 'Liderazgo de diseño · Marca y sistemas de producto',
   skills: ['Liderazgo de diseño', 'Estrategia de marca', 'Diseño de producto', 'Sistemas de diseño'],
   cover: { image: topsortCover, alt: 'Persona saltando con globos rosados sobre un cielo azul' },
@@ -785,16 +793,16 @@ export const content = {
       ],
       [
         { text: 'En mi tiempo libre me gusta crear música con mi ' },
-        { text: 'alterego', href: 'https://music.apple.com/cl/artist/franentrenubes/1821644643' },
+        { text: 'alterego', emoji: '🎤', href: 'https://music.apple.com/cl/artist/franentrenubes/1821644643' },
         { text: '. Estoy en ' },
-        { text: 'Instagram', href: 'https://www.instagram.com/franentrenubes/' },
+        { text: 'Instagram', emoji: '📷', href: 'https://www.instagram.com/franentrenubes/' },
         { text: ' y en ' },
         { text: 'X', href: 'https://x.com/franentrenubes' },
         { text: '.' },
       ],
       [
         { text: 'Puedes escribirme a mi ' },
-        { text: 'email', href: 'mailto:' },
+        { text: 'email', emoji: '✉️', href: 'mailto:' },
         { text: ', o simplemente quedarte un rato por aquí.' },
       ],
     ],
@@ -851,16 +859,16 @@ export const content = {
       ],
       [
         { text: 'In my free time, I like making music with my ' },
-        { text: 'alter ego', href: 'https://music.apple.com/cl/artist/franentrenubes/1821644643' },
+        { text: 'alter ego', emoji: '🎤', href: 'https://music.apple.com/cl/artist/franentrenubes/1821644643' },
         { text: '. Find me on ' },
-        { text: 'Instagram', href: 'https://www.instagram.com/franentrenubes/' },
+        { text: 'Instagram', emoji: '📷', href: 'https://www.instagram.com/franentrenubes/' },
         { text: ' and ' },
         { text: 'X', href: 'https://x.com/franentrenubes' },
         { text: '.' },
       ],
       [
         { text: 'You can reach me by ' },
-        { text: 'email', href: 'mailto:' },
+        { text: 'email', emoji: '✉️', href: 'mailto:' },
         { text: ', or just stay a while.' },
       ],
     ],
