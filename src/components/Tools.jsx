@@ -115,7 +115,6 @@ function useStackEntrance(ref) {
 
     const blocks = [...section.children];
     blocks.forEach(block => { block.dataset.entrance = 'waiting'; });
-    let started = false;
     let nextStart = 0;
     const observer = new IntersectionObserver(entries => {
       const now = performance.now();
@@ -130,34 +129,16 @@ function useStackEntrance(ref) {
       }
     }, { rootMargin: '0px 0px -36px 0px', threshold: 0.12 });
 
-    const resize = window.ResizeObserver ? new ResizeObserver(start) : null;
-    function stopWaiting() {
-      window.removeEventListener('scroll', start);
-      window.removeEventListener('resize', start);
-      resize?.disconnect();
-    }
-    function start() {
-      if (started) return;
-      // A tall screen may fit the entire page without any scrolling.
-      if (window.scrollY <= 0 && document.documentElement.scrollHeight > window.innerHeight + 1) return;
-      started = true;
-      stopWaiting();
-      blocks.forEach(block => observer.observe(block));
-    }
     function showAll() {
-      stopWaiting();
       observer.disconnect();
       blocks.forEach(block => {
         delete block.dataset.entrance;
         block.style.removeProperty('--entry-delay');
       });
     }
-    window.addEventListener('scroll', start, { passive: true });
-    window.addEventListener('resize', start);
-    resize?.observe(document.body);
     section.addEventListener('focusin', showAll);
     motion.addEventListener('change', showAll);
-    start();
+    blocks.forEach(block => observer.observe(block));
     return () => {
       showAll();
       section.removeEventListener('focusin', showAll);
